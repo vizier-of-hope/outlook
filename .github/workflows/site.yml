@@ -29,6 +29,9 @@ jobs:
           python-version: "3.12"
       - name: Test
         run: python -m unittest discover -s tests
+      - name: Keep the history saved on the live site
+        # Stops here if it can't, because publishing without it would lose those days.
+        run: python scripts/update.py --history-only
       - name: Read the latest SEC filings
         # If SEC is unreachable the site still publishes with the committed data.
         continue-on-error: true

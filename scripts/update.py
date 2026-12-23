@@ -39,6 +39,26 @@ REVENUE = [
 GROSS_PROFIT = ["GrossProfit"]
 COST = ["CostOfRevenue", "CostOfGoodsAndServicesSold"]
 OPERATING_INCOME = ["OperatingIncomeLoss"]
+OPERATING_CASH = ["NetCashProvidedByUsedInOperatingActivities",
+                  "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]
+CAPEX = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
+         "PaymentsToAcquireOilAndGasPropertyAndEquipment", "PaymentsToExploreAndDevelopOilAndGasProperties"]
+CASH = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"]
+INVESTMENTS = ["MarketableSecuritiesCurrent", "ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+               "OtherShortTermInvestments", "HeldToMaturitySecuritiesCurrent"]
+# Companies tag debt in many ways: as one total, or as a long-term and a current part.
+DEBT_TOTAL = ["LongTermDebt", "DebtInstrumentCarryingAmount", "DebtLongtermAndShorttermCombinedAmount",
+              "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities", "ConvertibleNotesPayable",
+              "ConvertibleDebt", "NotesPayable", "SeniorNotes", "SecuredDebt", "UnsecuredDebt", "LoansPayable",
+              "NotesAndLoansPayable", "LineOfCredit", "ShortTermBorrowings"]
+DEBT_LATER = ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "ConvertibleLongTermNotesPayable",
+              "ConvertibleNotesPayableNoncurrent", "ConvertibleDebtNoncurrent", "LongTermNotesPayable",
+              "LongTermLoansPayable", "LongTermLineOfCredit", "SeniorLongTermNotes", "SecuredLongTermDebt",
+              "UnsecuredLongTermDebt", "OtherLongTermDebtNoncurrent"]
+DEBT_NOW = ["DebtCurrent", "LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent",
+            "ConvertibleNotesPayableCurrent", "ConvertibleDebtCurrent", "NotesPayableCurrent", "LoansPayableCurrent",
+            "LinesOfCreditCurrent"]
+MONEY = OPERATING_CASH + CAPEX + CASH + INVESTMENTS + DEBT_TOTAL + DEBT_LATER + DEBT_NOW
 
 
 def get(path):
@@ -269,6 +289,7 @@ MIN_REVENUE = 25e6     # a quarter
 MIN_BASE = 10e6        # the same quarter a year ago, so growth is not from almost nothing
 MIN_FLOAT = 300e6      # value of publicly held shares at the last annual report
 TOP = 12
+POOL = 27  # companies the panel of judges covers, besides the watchlist
 PER_SECTOR = 3         # so one hot industry cannot fill the whole list
 MERGER_FORMS = {"DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "SC 14D9"}
 MEETING_FORMS = {"PRE 14A", "PRER14A", "DEF 14A", "DEFR14A", "PREC14A", "DEFC14A"}
@@ -407,6 +428,79 @@ def goodwill_added(gaap, since):
     return now - then
 
 
+def on(gaap, concepts, end):
+    """The largest value any of the concepts has on a balance-sheet date, or None."""
+    rows = [max((f for f in gaap[c]["units"].get("USD", []) if f["end"] == end and "start" not in f),
+                key=lambda f: f["filed"], default=None) for c in concepts if c in gaap]
+    return max((f["val"] for f in rows if f), default=None)
+
+
+def flow(gaap, concepts, end):
+    """(total, months) for the 12 months to `end`, or for the year so far when a
+    company hasn't filed four quarters yet."""
+    q = pick(gaap, concepts)
+    ends = [e for e in sorted(q) if e <= end]
+    if ends and ends[-1] == end and (total := year_total(q, ends[-4:])) is not None:
+        return total, 12
+    rows = [(day(end) - day(f["start"]), f["filed"], f["val"]) for c in concepts if c in gaap
+            for f in gaap[c]["units"].get("USD", []) if f["end"] == end and "start" in f]
+    if not rows:
+        return None, None
+    span, _, total = max(r for r in rows if r[0].days < 380)
+    return total, round(span.days / 30.4)
+
+
+def debt(gaap, end):
+    """What a company owes in loans, bonds and notes, or None if none was found."""
+    tagged = lambda names: {c: v for c in names if (v := on(gaap, [c], end)) is not None}
+    total, later, soon = tagged(DEBT_TOTAL), tagged(DEBT_LATER), tagged(DEBT_NOW)
+    most, now = max(later.values(), default=0), max(soon.values(), default=0)
+    plain = max((v for c, v in later.items() if "Convertible" not in c), default=0)
+    notes = max((v for c, v in {**total, **later}.items() if "Convertible" in c), default=0)
+    # A "long-term" tag sometimes holds the whole total, with this year's part already inside.
+    inside = any(v < most and abs(v + now - most) <= 0.005 * most for v in later.values())
+    parts = most if inside else most + now
+    # Convertible notes listed on their own line, next to other long-term debt, are extra.
+    if plain and notes and abs(plain - notes) > 0.01 * notes:
+        parts = max(parts, plain + notes + now)
+    found = [*total.values(), *([parts] if later or soon else [])]
+    return max(found, default=None)
+
+
+def money(gaap, end):
+    """Cash, debt and cash flow at the end of the latest quarter. None means the
+    figure wasn't found in the filing data, which isn't the same as zero."""
+    # Plain cash if it is reported: the other tags can include money that is set aside.
+    cash = next((v for c in CASH if (v := on(gaap, [c], end)) is not None), None)
+    made, months = flow(gaap, OPERATING_CASH, end)
+    spent, spent_months = flow(gaap, CAPEX, end)
+    return {"cash": None if cash is None else cash + (on(gaap, INVESTMENTS, end) or 0), "debt": debt(gaap, end),
+            "fromOperations": made, "months": months, "capex": spent if spent_months == months else None}
+
+
+def money_points(c):
+    """(points for, points against, warning names) from cash, debt and cash flow."""
+    up, down, flags = [], [], []
+    cash, owed, made, spent = c["cash"], c["debt"], c["fromOperations"], c["capex"]
+    if cash is None or made is None:
+        return up, down, flags
+    year, span = made * 12 / c["months"], f"in the past {c['months']} months"
+    if year < 0 and cash < -2 * year:
+        flags.append("cash")
+        down.append(f"It is using up cash: operations took {usd(-made)} {span}, and it has {usd(cash)} left.")
+    elif year > 0 and spent and spent > 1.25 * made:
+        flags.append("spending")
+        down.append(f"It spends more than it brings in: {usd(spent)} on equipment and buildings {span}, against {usd(made)} from operations.")
+    if owed and owed > 25e6 and (owed - cash > 4 * year if year > 0 else owed > 1.25 * cash):
+        flags.append("debt")
+        down.append(f"Its debt is heavy: {usd(owed)}, against {usd(cash)} in cash"
+                    + (f" and {usd(made)} brought in by operations {span}." if made > 0 else " and no cash coming in from operations."))
+    if not flags and year > 0 and cash > (owed or 0):
+        up.append(f"Operations bring in cash, and it holds {usd(cash)} "
+                  + (f"against {usd(owed)} of debt." if owed else "with no debt found in its filings."))
+    return up, down, flags
+
+
 def usd(v):
     """A dollar amount as the page writes it."""
     return f"${v / 1e9:.2f}B" if v >= 1e9 else f"${v / 1e6:.{0 if v >= 10e6 else 1}f}M"
@@ -432,9 +526,9 @@ def steps(quarters):
     return (last[2] / last[1] - 1) * 100, (last[1] / last[0] - 1) * 100
 
 
-def signals(m, gaap, dei, sic=0):
-    """Plain points each way, all from the filings, most telling first. The cards
-    show two of each. Every line has to hold in dollars, not only in percentages."""
+def signals(m, gaap, dei, sic=0, cash=None):
+    """Plain points each way, all from the filings, most telling first. Every line
+    has to hold in dollars, not only in percentages."""
     up, down = [], []
     g, was, om = m["growth"], m["growthBefore"], m["operatingMargin"]
     streak = 0
@@ -447,11 +541,13 @@ def signals(m, gaap, dei, sic=0):
     shares, shares_then = (latest(dei, "EntityCommonStockSharesOutstanding", "shares", d)
                            for d in ("9999", year_ago_end))
     loss, step = losses(m), steps(m["quarters"])
+    money_up, money_down, _ = money_points(cash) if cash else ([], [], [])
 
     if was is not None and g - was >= 5:
         up.append(f"Growth on a year ago sped up to {g:,.0f}%, from {was:,.0f}% the quarter before.")
     if streak >= 4:
         up.append(f"Sales have grown more than {MIN_GROWTH}% for {'at least ' if streak == len(m['quarters']) else ''}{streak} quarters in a row.")
+    up += money_up
     if om is not None and om >= 3:
         up.append(f"It made an operating profit last quarter: {om:.0f}% of sales.")
     if loss and loss[0] < 0.9 * loss[1]:
@@ -468,6 +564,7 @@ def signals(m, gaap, dei, sic=0):
     elif om is not None and om < 3:
         down.append(f"Profit is thin: operating profit was {om:.1f}% of sales last quarter."
                     if om >= 0.1 else "It only broke even on operations last quarter.")
+    down += money_down
     if sector(sic) in ("Oil and gas", "Mining and metals") or sic == 4412:
         down.append("Its sales depend on prices it doesn't set, such as oil, metals or shipping rates. Those can fall quickly.")
     if g >= 100 and step and step[0] < step[1] and step[1] > 0 and (1 + step[0] / 100) ** 4 - 1 < g / 200:
@@ -483,24 +580,56 @@ def signals(m, gaap, dei, sic=0):
     if m["grossMargin"] is not None and m["grossMargin"] < 25:
         down.append(f"Margins are thin: it keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs."
                     if m["grossMargin"] > 0 else "It sells at a loss: direct costs alone were more than its sales.")
-    return {"for": up[:3], "against": down[:4]}
+    return {"for": up[:4], "against": down[:5]}
 
 
-def featured(rows):
+def featured(rows, size=None, per_sector=None):
     """Tickers of the best-scoring fast growers: no speculative or watchlist
     companies, none scored on fewer than three of the four measures, and at most
-    three from one industry."""
+    three from one industry unless told otherwise."""
+    size, per_sector = size or TOP, per_sector or PER_SECTOR
     chosen, seen = [], {}
     for r in sorted(rows, key=lambda r: (-r["score"], -r["growth"], r["ticker"])):
         if r["stance"] == "Speculative" or r.get("yourPick") or (r["float"] or MIN_FLOAT) < MIN_FLOAT:
             continue
-        if len(r["scoreParts"]) < 3 or not steady(r) or seen.get(r["sector"], 0) >= PER_SECTOR:
+        if len(r["scoreParts"]) < 3 or not steady(r) or seen.get(r["sector"], 0) >= per_sector:
             continue
         chosen.append(r["ticker"])
         seen[r["sector"]] = seen.get(r["sector"], 0) + 1
-        if len(chosen) == TOP:
+        if len(chosen) == size:
             break
     return chosen
+
+
+def judged(rows):
+    """The companies the panel of judges covers: the top 12, then the next best
+    scores with a looser limit on each industry."""
+    top = featured(rows)
+    return top + [t for t in featured(rows, POOL, 2 * PER_SECTOR) if t not in top][:POOL - len(top)]
+
+
+def saved_days(local, live):
+    """One entry a day from both copies of the history, oldest first. The live site
+    holds the days since the repository's copy was last committed."""
+    days = {d["date"]: d for h in (local, live) for d in (h or {}).get("days", [])}
+    names = {**(local or {}).get("names", {}), **(live or {}).get("names", {})}
+    return [days[k] for k in sorted(days)], names
+
+
+def changes(top, then, since, rows, deals, names):
+    """Who joined and left the top 12 since `since`, and why the leavers left."""
+    by = {r["ticker"]: r for r in rows}
+    left = []
+    for t, score_then in then.items():
+        if t in top:
+            continue
+        r = by.get(t)
+        why = ("It is being bought." if t in deals else
+               "Its sales growth fell below the site's 20% limit." if not r else
+               f"Its growth score fell to {r['score']} from {score_then}." if r["score"] < score_then else
+               "Other companies now score higher, or its industry already has three.")
+        left.append({"ticker": t, "name": r["name"] if r else names.get(t, t), "why": why})
+    return {"since": since, "joined": [t for t in top if t not in then], "left": left}
 
 
 def steady(r):
@@ -524,11 +653,46 @@ def trends(market, industry):
             "sectors": sorted(rows, key=lambda r: -r["median"])}
 
 
+HISTORY = ROOT / "site/data/history.json"
+
+
+def live_history(site):
+    """The history file on the live site, or None if there isn't one yet."""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(f"{site}data/history.json?t={int(time.time())}", timeout=30) as res:
+                return json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            error = e
+        except (OSError, ValueError) as e:
+            error = e
+        time.sleep(3)
+    raise OSError(f"the live history couldn't be read: {error}")
+
+
+def write_history(days, names):
+    HISTORY.write_text('{\n "days": [\n' + ",\n".join("  " + json.dumps(d, separators=(",", ":")) for d in days)
+                       + '\n ],\n "names": ' + json.dumps(names, ensure_ascii=False) + "\n}\n")
+
+
+def keep_history(site):
+    """Add the days saved on the live site to the local file. The workflow does this
+    before anything else and stops if it fails, so publishing can't lose them."""
+    days, names = saved_days(json.loads(HISTORY.read_text()) if HISTORY.exists() else None, live_history(site))
+    write_history(days, names)
+    return days, names
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--history-only", action="store_true", help="only copy the live site's saved history, then stop")
     ap.add_argument("--out", default=ROOT / "site/data/fundamentals.json")
     args = ap.parse_args()
     config = json.loads((ROOT / "config/watchlist.json").read_text())
+    if args.history_only:
+        return print(f"History: {len(keep_history(config['liveSite'])[0])} days")
     store = ROOT / "config/industries.json"
     industry = json.loads(store.read_text())
     picks = {c["cik"]: c for c in config["watchlist"]}
@@ -567,7 +731,7 @@ def main():
 
     month_ago = (today - dt.timedelta(days=30)).isoformat()
     path = "/api/xbrl/companyfacts/CIK{:010d}.json".format
-    concepts = REVENUE + GROSS_PROFIT + COST + OPERATING_INCOME + ["Goodwill"]
+    concepts = REVENUE + GROSS_PROFIT + COST + OPERATING_INCOME + ["Goodwill"] + MONEY
     rows, before, failed = [], [], []
 
     def one(c):
@@ -586,7 +750,9 @@ def main():
             gaap = {k: facts["us-gaap"][k] for k in concepts if k in facts["us-gaap"]}
             base["float"] = latest(dei, "EntityPublicFloat", "USD")
             m = analyse(gaap)
-            row = {**base, **m, "signals": signals(m, gaap, dei, industry[str(c)])}
+            cash = money(gaap, m["quarterEnd"])
+            row = {**base, **m, "money": {**cash, "flags": money_points(cash)[2]},
+                   "signals": signals(m, gaap, dei, industry[str(c)], cash)}
         except Exception as e:  # one bad filing must not blank the whole site
             return {**base, "reason": str(e)}, None
         try:
@@ -608,23 +774,44 @@ def main():
         sys.exit("Too many companies failed; keeping the existing data file.")
 
     rows.sort(key=lambda r: (-r["score"], -r["growth"], r["ticker"]))
-    top, top_then = featured(rows), set(featured(before))
+    top = featured(rows)
+
+    # Compare with the list saved about a month ago. Until the history goes back that
+    # far, rebuild it from the filings that were public then.
+    try:
+        days, names = keep_history(config["liveSite"])
+    except OSError as e:
+        print(f"Warning: {e}. Using the local copy, which may be missing days.", file=sys.stderr)
+        days, names = saved_days(json.loads(HISTORY.read_text()) if HISTORY.exists() else None, None)
+    score_then = {r["ticker"]: r["score"] for r in before}
+    then, since = {t: score_then[t] for t in featured(before)}, month_ago
+    if old := [d for d in days if d["date"] <= (today - dt.timedelta(days=28)).isoformat()]:
+        then, since = dict(old[-1]["top"]), old[-1]["date"]
+    by = {r["ticker"]: r for r in rows}
+    days = [d for d in days if d["date"] != today.isoformat()] + [
+        {"date": today.isoformat(), "top": [[t, by[t]["score"]] for t in top]}]
+    names.update({t: by[t]["name"] for t in top})
     out = {
         "updated": today.isoformat(),
         "source": "SEC EDGAR company facts",
         "scanned": len(market),
         "market": trends(market, industry),
         "yourPicks": [r["ticker"] for c in picks for r in rows if r["cik"] == c],
-        "top": [{"ticker": t, "new": t not in top_then} for t in top],
+        "top": [{"ticker": t, "new": t not in then} for t in top],
+        "judged": judged(rows),
+        "changes": changes(top, then, since, rows, deals, names),
         "companies": rows,
         "failed": failed,
     }
     body = ",\n".join(f' "{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in out.items() if k != "companies")
     lines = ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in rows)
     pathlib.Path(args.out).write_text(f'{{\n{body},\n "companies": [\n{lines}\n ]\n}}\n')
-    for t in top:
-        r = next(r for r in rows if r["ticker"] == t)
-        print(f"{t:6}{r['score']:4} {r['growth']:6.0f}%  {r['sector']:26}{r['name']}{'  NEW' if t not in top_then else ''}")
+    write_history(days, names)
+    print(f"History: {len(days)} days, from {days[0]['date']}")
+    for t in out["judged"]:
+        r = by[t]
+        print(f"{t:6}{r['score']:4} {r['growth']:6.0f}%  {r['sector']:26}{r['name']}"
+              f"{'  NEW' if t in top and t not in then else ''}{'' if t in top else '  (panel only)'}")
 
 
 if __name__ == "__main__":

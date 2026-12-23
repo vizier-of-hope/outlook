@@ -1,764 +1,1289 @@
 {
-  "TWST": {
-    "researched": "2026-12-23",
-    "read": "Growth is steady and picking up, but it still loses a lot of money. The share price already sits close to the average target and has been swinging wildly.",
-    "price": {
-      "value": 128.61,
-      "asOf": "2026-12-22",
-      "note": "midday",
-      "source": "https://baseballnewssource.com/2026/12/22/twist-bioscience-nasdaqtwst-shares-down-7-5-should-you-sell/11389197.html"
-    },
-    "marketCap": {
-      "value": 8770000000,
-      "note": "68.2M shares on the latest 10-K"
-    },
-    "target": {
-      "value": 133.64,
-      "note": "MarketBeat average, early December",
-      "source": "https://www.marketbeat.com/instant-alerts/price-twist-bioscience-nasdaq-twst-shares-climb-55-still-a-buy-2026-12-08/"
-    },
-    "for": [
-      {
-        "text": "Fiscal 2026 sales reached a record $459.4M, up 22%, and the last quarter grew 28%.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001581280/000158128026000053/twst-2026930xex991.htm"
-      },
-      {
-        "text": "It broke even for the first time on its own adjusted measure, which leaves out large costs such as stock pay.",
-        "source": "https://www.investing.com/news/company-news/twist-bioscience-fy2026-q4-slides-ebitda-milestone-stock-drops-19-93CH-5022298"
-      }
-    ],
-    "against": [
-      {
-        "text": "It lost $130.2M in fiscal 2026 under standard accounting.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm"
-      },
-      {
-        "text": "Its fiscal 2027 forecast of $550M to $560M means growth slowing to about 21%.",
-        "source": "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
-      },
-      {
-        "text": "It swings hard: down from a 52-week high of $219.71 in October to $98.34 in mid-December.",
-        "source": "https://6ix.com/stock/nasdaq-twst/twist-bioscience-corp"
-      }
-    ]
+ "TWST": {
+  "researched": "2026-12-23",
+  "read": "It makes custom DNA for medical research and drug makers. Growth has been picking up, but it still loses a lot of money. The share price already sits close to the average target and has been swinging wildly.",
+  "price": {
+   "value": 126.08,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-TWST/"
   },
-  "QNT": {
-    "researched": "2026-12-23",
-    "read": "A promising technology with plenty of cash and very little in sales. The headline growth flatters it: over nine months, sales actually fell. The price is nearly 600 times sales, and its biggest owner is free to sell.",
-    "price": {
-      "value": 64.71,
-      "asOf": "2026-12-22",
-      "source": "https://robinhood.com/us/en/stocks/QNT/",
-      "note": "during trading"
-    },
-    "marketCap": {
-      "value": 17200000000,
-      "note": "all share classes",
-      "source": "https://robinhood.com/us/en/stocks/QNT/"
-    },
-    "target": {
-      "value": 63.82,
-      "note": "TipRanks average, early December",
-      "source": "https://www.tipranks.com/news/quantinuum-stock-qnt-surged-12-on-december-2-heres-why"
-    },
-    "for": [
-      {
-        "text": "It raised its 2026 sales forecast to $31M to $34M and is aiming to more than double that in 2027.",
-        "source": "https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook"
-      },
-      {
-        "text": "It booked $98M of orders in one quarter, including Oracle. It holds more than $1.9B in cash with no debt, after selling $1.6B of shares this year.",
-        "source": "https://www.fool.com/earnings/call-transcripts/2026/11/07/quantinuum-qnt-q3-2026-earnings-call-transcript/",
-        "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "Sales for the first nine months fell to $22.3M from $23.9M, because early 2025 included a large one-off hardware sale.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm",
-        "also": "https://www.atlaspeakresearch.com/report/9c1600"
-      },
-      {
-        "text": "It lost $133M on operations last quarter, on about $9M of sales.",
-        "source": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
-      },
-      {
-        "text": "About 127M shares, nearly all Honeywell's, were registered in December for possible sale, just after the post-listing lock-up ended.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026077513/qnt-20261204.htm"
-      },
-      {
-        "text": "The shares had already climbed 92% in a month by December 18.",
-        "source": "https://www.gurufocus.com/news/9264341/qnt-stock-jumps-13-as-quantinuum-extends-rally"
-      }
-    ]
+  "marketCap": {
+   "value": 8599000000.0,
+   "note": "68.2M shares on the latest 10-K"
   },
-  "NTSK": {
-    "researched": "2026-12-23",
-    "read": "Recurring sales, a raised forecast and real demand for AI security. But growth is easing, and the jump since earnings has already carried it past the average target.",
-    "price": {
-      "value": 38.64,
-      "asOf": "2026-12-22",
-      "note": "a reported sale",
-      "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
-    },
-    "marketCap": {
-      "value": 16100000000,
-      "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
-    },
-    "target": {
-      "value": 32.61,
-      "note": "MarketBeat average",
-      "source": "https://marketbeat.com/instant-alerts/insider-netskope-nasdaq-ntsk-major-shareholder-sells-6403-shares-of-company-stock-2026-12-22"
-    },
-    "for": [
-      {
-        "text": "Yearly recurring revenue reached $960M, up 27%, with a record $61M added in the quarter.",
-        "source": "https://www.stocktitan.net/news/NTSK/netskope-announces-strong-third-quarter-fiscal-2027-financial-kv0qgb92yudi.html"
-      },
-      {
-        "text": "About 20% of its 100 largest deals included its AI security products, and it raised its full-year forecast.",
-        "source": "https://www.gurufocus.com/news/9236406/netskope-inc-ntsk-q3-2027-earnings-call-highlights-record-net-new-arr-raised-guidance-and-surging-ai-security-demand"
-      }
-    ],
-    "against": [
-      {
-        "text": "It lost $71M on operations last quarter, and $379M overall in nine months.",
-        "source": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/ntsk-20261031.htm"
-      },
-      {
-        "text": "Early backer Lightspeed is selling, and still holds more than 25M shares it can convert and sell.",
-        "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
-      }
-    ]
+  "target": {
+   "value": 133.64,
+   "note": "MarketBeat average, early December",
+   "source": "https://www.marketbeat.com/instant-alerts/price-twist-bioscience-nasdaq-twst-shares-climb-55-still-a-buy-2026-12-08/"
   },
-  "SITM": {
-    "researched": "2026-12-23",
-    "read": "It makes the timing chips that keep AI data centers in sync. Even without the business it bought in July, sales more than doubled. But profit is thin, and the price assumes the growth continues.",
-    "price": {
-      "value": 163.0,
-      "asOf": "2026-12-22",
-      "note": "after the split",
-      "source": "https://www.gurufocus.com/news/9268269/sitime-sitm-down-54-gf-value-23274-vs-16300"
-    },
-    "marketCap": {
-      "value": 14770000000,
-      "note": "30.2M shares on the latest 10-Q, times three for the split"
-    },
-    "target": null,
-    "targetNote": "No average target found that clearly accounts for the split.",
-    "for": [
-      {
-        "text": "Leaving out the Renesas timing business it bought, sales still rose 154% to $212.4M.",
-        "source": "https://www.benzinga.com/news/26/11/62900637/sitime-q3-2026-earnings-call-transcript"
-      },
-      {
-        "text": "It left the quarter with sales running above $1B a year, including the business it bought.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "Profit is thin under standard accounting: $0.14 a share, against $4.01 on the company's adjusted figure (both before the split).",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
-      },
-      {
-        "text": "It paid about $1.5B in cash plus 4.13M new shares (before the split) for the Renesas business. It now has $1.32B of convertible debt against $324M in cash.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm",
-        "also": "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000077/sitm-20260930.htm"
-      }
-    ]
+  "for": [
+   {
+    "text": "Fiscal 2026 sales reached a record $459.4M, up 22%, and the last quarter grew 28%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001581280/000158128026000053/twst-2026930xex991.htm"
+   },
+   {
+    "text": "It broke even for the first time on its own adjusted measure, which leaves out large costs such as stock pay.",
+    "source": "https://www.investing.com/news/company-news/twist-bioscience-fy2026-q4-slides-ebitda-milestone-stock-drops-19-93CH-5022298"
+   }
+  ],
+  "against": [
+   {
+    "text": "It lost $130.2M in fiscal 2026 under standard accounting.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm"
+   },
+   {
+    "text": "Its fiscal 2027 forecast of $550M to $560M means growth slowing to about 21%.",
+    "source": "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
+   },
+   {
+    "text": "It swings hard: down from a 52-week high of $219.71 in October to $98.34 in mid-December.",
+    "source": "https://6ix.com/stock/nasdaq-twst/twist-bioscience-corp"
+   }
+  ]
+ },
+ "QNT": {
+  "researched": "2026-12-23",
+  "read": "It builds quantum computers, a promising technology that is still being proven. It has plenty of cash and very little in sales. The headline growth flatters it: over nine months, sales actually fell. The price is nearly 600 times sales, and its biggest owner is free to sell.",
+  "price": {
+   "value": 62.96,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-QNT/"
   },
-  "MXL": {
-    "researched": "2026-12-23",
-    "read": "A smaller way into the same AI data-center demand, at a much lower price for its sales. The trade-off is a very jumpy share price.",
-    "price": {
-      "value": 46.57,
-      "asOf": "2026-12-22",
-      "note": "early trading",
-      "source": "https://marketbeat.com/instant-alerts/price-maxlinear-nasdaq-mxl-shares-gap-down-heres-why-2026-12-22"
-    },
-    "marketCap": {
-      "value": 4310000000,
-      "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
-    },
-    "target": {
-      "value": 87.78,
-      "note": "MarketBeat average",
-      "source": "https://marketbeat.com/instant-alerts/price-maxlinear-nasdaq-mxl-shares-gap-down-heres-why-2026-12-22"
-    },
-    "for": [
-      {
-        "text": "Infrastructure sales, driven by AI optical chips, rose about 210% to roughly $125M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001288469/000128846926000060/a09302026exhibit991.htm"
-      },
-      {
-        "text": "It raised its 2026 optical data-center forecast to $250M to $270M and expects a big step up in 2027.",
-        "source": "https://www.nasdaq.com/press-release/maxlinear-inc-announces-third-quarter-2026-financial-results-2026-10-22"
-      }
-    ],
-    "against": [
-      {
-        "text": "Wells Fargo cut its target from $70 to $50 on December 17, so the average target may be out of date.",
-        "source": "https://baseballnewssource.com/2026/12/17/maxlinear-nasdaqmxl-stock-price-target-lowered-at-wells-fargo-company/11386023.html"
-      },
-      {
-        "text": "Its beta is 4.04, meaning it has tended to move about four times as much as the market.",
-        "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
-      }
-    ]
+  "marketCap": {
+   "value": 17200000000,
+   "note": "all share classes",
+   "source": "https://robinhood.com/us/en/stocks/QNT/"
   },
-  "SEI": {
-    "researched": "2026-12-23",
-    "read": "It rents out power plants to data centers that cannot wait for the grid. Long contracts and actual profits set it apart, but one customer appears to matter far too much.",
-    "price": {
-      "value": 64.66,
-      "asOf": "2026-12-17",
-      "note": "open",
-      "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-has-lowered-expectations-for-solaris-energy-infrastructure-nyse-sei-stock-price-2026-12-17/"
-    },
-    "marketCap": null,
-    "marketCapNote": "Published market values range from $4B to $7.5B because of its two share classes, so no multiple is shown.",
-    "target": {
-      "value": 106.3,
-      "note": "MarketBeat average",
-      "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-has-lowered-expectations-for-solaris-energy-infrastructure-nyse-sei-stock-price-2026-12-17/"
-    },
-    "for": [
-      {
-        "text": "It signed a 15-year, 900 MW power deal and reports more than $16B of contracted work.",
-        "source": "https://www.gurufocus.com/news/9177685/solaris-energy-infrastructure-inc-sei-q3-2026-earnings-call-highlights-record-revenue-16-billion-backlog-and-a-landmark-15year-power-deal"
-      },
-      {
-        "text": "It raised its profit forecast for the next two quarters.",
-        "source": "https://www.morningstar.com/news/business-wire/20261104636686/solaris-energy-infrastructure-announces-third-quarter-2026-results-additional-power-contracts-and-increased-guidance"
-      }
-    ],
-    "against": [
-      {
-        "text": "One independent analysis puts a single customer at 59% of sales, and about $148M of the quarter down to acquired businesses.",
-        "source": "https://analysisofficial.substack.com/p/solaris-energy-infrastructure-sei"
-      },
-      {
-        "text": "Margins came under pressure as it expanded.",
-        "source": "https://stockstory.org/us/stocks/nyse/sei/news/earnings-call/sei-q3-2026-deep-dive-contract-wins-and-expansion-offset-by-margin-pressures"
-      }
-    ]
+  "target": {
+   "value": 63.82,
+   "note": "TipRanks average, early December",
+   "source": "https://www.tipranks.com/news/quantinuum-stock-qnt-surged-12-on-december-2-heres-why"
   },
-  "RKLB": {
-    "researched": "2026-12-23",
-    "read": "The clearest challenger in launch and satellites, well off its high after its big rocket slipped. The orders are real. So is the wait until 2027 to see it fly.",
-    "price": {
-      "value": 56.24,
-      "asOf": "2026-12-22",
-      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
-    },
-    "marketCap": {
-      "value": 35540000000,
-      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
-    },
-    "target": {
-      "value": 96.68,
-      "note": "MarketBeat average",
-      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
-    },
-    "for": [
-      {
-        "text": "Its order backlog is a record, at about $3.6B.",
-        "source": "https://www.aol.com/articles/rocket-lab-3-6-billion-164725000.html"
-      },
-      {
-        "text": "It won a $591M satellite deal in December.",
-        "source": "https://www.marketbeat.com/articles/rocket-lab-lands-a-591-million-satellite-dealcan-it-turn-the-stock-around/"
-      }
-    ],
-    "against": [
-      {
-        "text": "The first flight of its larger Neutron rocket has slipped to 2027 at the earliest.",
-        "source": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-down-8-today-185641185.html"
-      },
-      {
-        "text": "It has just closed its $8B purchase of Iridium, a large company to absorb while still losing money.",
-        "source": "https://www.satellitetoday.com/finance/2026/12/16/rocket-lab-set-to-close-iridium-acquisition-with-fcc-approval/"
-      }
-    ]
+  "for": [
+   {
+    "text": "It raised its 2026 sales forecast to $31M to $34M and is aiming to more than double that in 2027.",
+    "source": "https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook"
+   },
+   {
+    "text": "It booked $98M of orders in one quarter, including Oracle. It holds more than $1.9B in cash with no debt, after selling $1.6B of shares this year.",
+    "source": "https://www.fool.com/earnings/call-transcripts/2026/11/07/quantinuum-qnt-q3-2026-earnings-call-transcript/",
+    "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Sales for the first nine months fell to $22.3M from $23.9M, because early 2025 included a large one-off hardware sale.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm",
+    "also": "https://www.atlaspeakresearch.com/report/9c1600"
+   },
+   {
+    "text": "It lost $133M on operations last quarter, on about $9M of sales. Over nine months it lost $765M, including $485M of pay in shares.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
+   },
+   {
+    "text": "About 127M shares, nearly all Honeywell's, were registered in December for possible sale, just after the post-listing lock-up ended.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026077513/qnt-20261204.htm"
+   },
+   {
+    "text": "The shares had already climbed 92% in a month by December 18.",
+    "source": "https://www.gurufocus.com/news/9264341/qnt-stock-jumps-13-as-quantinuum-extends-rally"
+   }
+  ]
+ },
+ "NTSK": {
+  "researched": "2026-12-23",
+  "read": "It sells online security software. Sales mostly repeat each year, and it raised its forecast. But growth is easing, it loses money, and the jump since earnings has already carried it past the average target.",
+  "price": {
+   "value": 38.89,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-NTSK/"
   },
-  "RBRK": {
-    "researched": "2026-12-23",
-    "read": "Good company, awkward moment. Growth is strong and it makes real cash, but it rose about 40% in a week and now sits at its high, above the average target.",
-    "price": {
-      "value": 139.4,
-      "asOf": "2026-12-21",
-      "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
-    },
-    "marketCap": {
-      "value": 29160000000,
-      "note": "209.2M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 122.84,
-      "note": "MarketBeat average, early December",
-      "source": "https://www.marketbeat.com/instant-alerts/insider-insider-selling-rubrik-nyse-rbrk-director-sells-110484000-in-stock-2026-12-02/"
-    },
-    "for": [
-      {
-        "text": "Yearly recurring subscriptions grew 32% to $1.78B.",
-        "source": "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx"
-      },
-      {
-        "text": "It generated $96.3M of free cash flow in the quarter and raised its full-year forecast.",
-        "source": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-third-quarter-fiscal-year-2027-financial-results"
-      }
-    ],
-    "against": [
-      {
-        "text": "It expects next quarter's sales to be lower than this quarter's.",
-        "source": "https://finance.biggo.com/news/US_RBRK_2026-11-30"
-      },
-      {
-        "text": "The shares gained 39.6% in the week to December 21.",
-        "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
-      }
-    ]
+  "marketCap": {
+   "value": 16100000000,
+   "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
   },
-  "URGN": {
-    "researched": "2026-12-23",
-    "read": "It makes drugs for bladder and urinary tract cancer. One new drug, Zusduri, explains nearly all the growth. Its older drug is shrinking.",
-    "price": {
-      "value": 28.9,
-      "asOf": "2026-12-18",
-      "source": "https://www.defenseworld.net/2026/12/20/urogen-pharma-nasdaqurgn-stock-price-down-6-whats-next.html"
-    },
-    "marketCap": {
-      "value": 1417000000,
-      "note": "49.0M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 50.67,
-      "note": "MarketBeat average",
-      "source": "https://www.defenseworld.net/2026/12/20/urogen-pharma-nasdaqurgn-stock-price-down-6-whats-next.html"
-    },
-    "for": [
-      {
-        "text": "Zusduri sales rose 35% in a single quarter, to $68.0M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
-      },
-      {
-        "text": "It lost only $1.5M last quarter, against $33.3M a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "Sales of its older drug, Jelmyto, fell to $21.0M from $25.7M, and it cut that drug's 2026 forecast to about $90M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
-      },
-      {
-        "text": "Operations used $93.5M of cash in nine months. It has $90.5M left, even after borrowing another $75M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm",
-        "also": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
-      }
-    ]
+  "target": {
+   "value": 32.61,
+   "note": "MarketBeat average",
+   "source": "https://marketbeat.com/instant-alerts/insider-netskope-nasdaq-ntsk-major-shareholder-sells-6403-shares-of-company-stock-2026-12-22"
   },
-  "BBIO": {
-    "researched": "2026-12-23",
-    "read": "It sells a heart drug, Attruby, and has just won approval for a muscle disease drug. A one-off payment inflated last quarter, so the 193% growth overstates its pace.",
-    "price": {
-      "value": 92.05,
-      "asOf": "2026-12-18",
-      "source": "https://6ix.com/stock/nasdaq-bbio/bridgebio-pharma-inc"
-    },
-    "marketCap": {
-      "value": 17930000000,
-      "note": "194.8M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 109.6,
-      "note": "average listed by 6ix",
-      "source": "https://6ix.com/stock/nasdaq-bbio/bridgebio-pharma-inc"
-    },
-    "for": [
-      {
-        "text": "US sales of Attruby reached $253.2M, up about $145M on a year ago.",
-        "source": "https://biospace.com/press-releases/bridgebio-reports-third-quarter-2026-financial-results-and-corporate-updates"
-      },
-      {
-        "text": "The FDA approved its treatment for a form of muscular dystrophy in November.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000050/bbio-20261123.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "$75M of last quarter's sales was a one-time payment from Bayer. Without it, sales rose about 130% and the operating loss was about $87M, not $11.6M.",
-        "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas",
-        "also": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
-      },
-      {
-        "text": "Attruby's growth is slowing: 14% on the quarter before, down from 35% at the end of 2025.",
-        "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
-      },
-      {
-        "text": "It owes about $2.5B in convertible notes and $0.88B tied to royalties, against $1.5B in cash.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001743881/000174388126000034/bbio-20260930.htm"
-      }
-    ]
+  "for": [
+   {
+    "text": "Yearly recurring revenue reached $960M, up 27%, with a record $61M added in the quarter.",
+    "source": "https://www.stocktitan.net/news/NTSK/netskope-announces-strong-third-quarter-fiscal-2027-financial-kv0qgb92yudi.html"
+   },
+   {
+    "text": "About 20% of its 100 largest deals included its AI security products, and it raised its full-year forecast.",
+    "source": "https://www.gurufocus.com/news/9236406/netskope-inc-ntsk-q3-2027-earnings-call-highlights-record-net-new-arr-raised-guidance-and-surging-ai-security-demand"
+   }
+  ],
+  "against": [
+   {
+    "text": "It lost $71M on operations last quarter, and $379M overall in nine months.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/ntsk-20261031.htm"
+   },
+   {
+    "text": "Early backer Lightspeed is selling, and still holds more than 25M shares it can convert and sell.",
+    "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
+   }
+  ]
+ },
+ "SITM": {
+  "researched": "2026-12-23",
+  "read": "It makes the timing chips that keep AI data centers in sync. Even without the business it bought in July, sales more than doubled. But profit is thin, and the price assumes the growth continues.",
+  "price": {
+   "value": 163.0,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-SITM/"
   },
-  "BKSY": {
-    "researched": "2026-12-23",
-    "read": "It sells satellite images and analysis. Newer satellites have doubled its main business, but it only just breaks even once an accounting gain is set aside.",
-    "price": {
-      "value": 18.89,
-      "asOf": "2026-12-22",
-      "source": "https://www.marketbeat.com/instant-alerts/insider-blacksky-technology-nyse-bksy-stock-insider-brian-otoole-sells-20000-shares-2026-12-22/"
-    },
-    "marketCap": {
-      "value": 782110000,
-      "note": "MarketBeat",
-      "source": "https://www.marketbeat.com/instant-alerts/insider-blacksky-technology-nyse-bksy-stock-insider-brian-otoole-sells-20000-shares-2026-12-22/"
-    },
-    "target": {
-      "value": 33.0,
-      "note": "MarketBeat average, Dec 17",
-      "source": "https://www.defenseworld.net/2026/12/17/blacksky-technology-inc-nysebksy-stock-has-consensus-target-price-of-33-00.html"
-    },
-    "for": [
-      {
-        "text": "Sales from images and analysis, its main business, doubled to $32.7M from $15.8M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
-      },
-      {
-        "text": "It now expects 2026 sales of $140M to $150M, after raising the low end from $130M. That needs at least $43M in the last three months, more than any quarter in the past two years.",
-        "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results"
-      }
-    ],
-    "against": [
-      {
-        "text": "Its $18.5M profit came from a $19.7M accounting gain. Profit from the business itself was $0.4M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
-      },
-      {
-        "text": "Orders waiting to be filled slipped to $355.0M, from $378.1M three months earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
-        "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/bksy-20260630.htm"
-      }
-    ]
+  "marketCap": {
+   "value": 14768000000.0,
+   "note": "30.2M shares on the latest 10-Q, times three for the split"
   },
-  "LUNR": {
-    "researched": "2026-12-23",
-    "read": "It builds moon landers and, since January, satellites. Nearly all its growth came from buying the satellite maker Lanteris, so 414% says little about the original business.",
-    "price": {
-      "value": 10.24,
-      "asOf": "2026-12-22",
-      "source": "https://www.thelincolnianonline.com/2026/12/22/intuitive-machines-nasdaqlunr-stock-price-down-8-6-whats-next.html"
-    },
-    "marketCap": {
-      "value": 2379000000,
-      "note": "232.4M shares of both classes on the latest 10-Q"
-    },
-    "target": {
-      "value": 26.89,
-      "note": "MarketBeat average, Dec 18",
-      "source": "https://www.marketbeat.com/instant-alerts/price-intuitive-machines-nasdaq-lunr-shares-up-71-heres-why-2026-12-18/"
-    },
-    "for": [
-      {
-        "text": "Orders waiting to be filled reached $1.87B. About $613M of that came with Lanteris.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
-      },
-      {
-        "text": "It brought in $33M more cash than it spent last quarter.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "$215M of its $269M in sales came from products, which it didn't sell a year ago. The rest grew about 3%.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001844452/000162828026073512/lunr-20260930.htm"
-      },
-      {
-        "text": "Its operating loss more than doubled, to $34.2M from about $15M a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm"
-      },
-      {
-        "text": "Over nine months it still spent $112M more cash than it brought in.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
-      }
-    ]
+  "target": null,
+  "targetNote": "No average target found that clearly accounts for the split.",
+  "for": [
+   {
+    "text": "Leaving out the Renesas timing business it bought, sales still rose 154% to $212.4M.",
+    "source": "https://www.benzinga.com/news/26/11/62900637/sitime-q3-2026-earnings-call-transcript"
+   },
+   {
+    "text": "It left the quarter with sales running above $1B a year, including the business it bought.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Profit is thin under standard accounting: $0.14 a share, against $4.01 on the company's own figure (both before the split). Customers' unpaid bills rose to $203M from $23M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
+   },
+   {
+    "text": "It paid about $1.5B in cash plus 4.13M new shares (before the split) for the Renesas business. It now has $1.32B of convertible debt against $324M in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000077/sitm-20260930.htm"
+   }
+  ]
+ },
+ "MXL": {
+  "researched": "2026-12-23",
+  "read": "It sells chips that move data inside AI data centers. Sales are rising fast, but it lost $14.5M over nine months, owes twice the cash it holds, and has a very jumpy share price.",
+  "price": {
+   "value": 48.47,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-MXL/"
   },
-  "SPCX": {
-    "researched": "2026-12-23",
-    "read": "Rockets, Starlink internet and now AI computing, which brought in half of last quarter's sales. AI is behind most of the growth, and most of the worry about spending.",
-    "price": {
-      "value": 150.35,
-      "asOf": "2026-12-22",
-      "source": "https://www.investing.com/equities/spacex"
-    },
-    "marketCap": {
-      "value": 2042000000000,
-      "note": "13.58B shares of both classes on the latest 10-Q"
-    },
-    "target": {
-      "value": 251.36,
-      "note": "Investing.com average. Other services list $237 to $285",
-      "source": "https://www.investing.com/equities/spacex"
-    },
-    "for": [
-      {
-        "text": "Starlink and other connection sales rose 69% to $5.25B.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
-      },
-      {
-        "text": "It made a $2.8B operating profit, against a $0.3B loss a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "It put $19.6B into equipment and buildings in one quarter, more than its $14.6B in sales.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
-      },
-      {
-        "text": "In December it agreed to lease up to $51.3B of AI equipment, on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
-        "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
-      },
-      {
-        "text": "Over nine months it still lost $413M overall.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
-      }
-    ]
+  "marketCap": {
+   "value": 4309000000.0,
+   "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
   },
-  "DCTH": {
-    "researched": "2026-12-23",
-    "read": "It sells one treatment, for an eye cancer that has spread to the liver. It's small, profitable and free of debt, but it depends on that one product.",
-    "price": {
-      "value": 20.88,
-      "asOf": "2026-12-21",
-      "source": "https://www.defenseworld.net/2026/12/21/delcath-systems-inc-dcth-stock-bought-by-goldman-sachs-group-inc.html"
-    },
-    "marketCap": {
-      "value": 726000000,
-      "note": "34.8M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 30.5,
-      "note": "MarketBeat average",
-      "source": "https://www.defenseworld.net/2026/12/21/delcath-systems-inc-dcth-stock-bought-by-goldman-sachs-group-inc.html"
-    },
-    "for": [
-      {
-        "text": "It made a $7.0M profit last quarter and holds $104.3M in cash and investments, with no debt.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
-      },
-      {
-        "text": "It raised its 2026 sales forecast to between $115M and $117M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "That forecast implies $25.8M to $27.8M for October to December. That is down from $35.1M the quarter before, though above $20.7M a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
-      },
-      {
-        "text": "$32.7M of its $35.1M in sales came from one product, Hepzato.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
-      }
-    ]
+  "target": {
+   "value": 87.78,
+   "note": "MarketBeat average",
+   "source": "https://marketbeat.com/instant-alerts/price-maxlinear-nasdaq-mxl-shares-gap-down-heres-why-2026-12-22"
   },
-  "SNDK": {
-    "researched": "2026-12-23",
-    "read": "It makes flash memory, and a shortage sent its prices and profit soaring. Prices have now started to fall, so last quarter's profit may not last.",
-    "price": {
-      "value": 86.34,
-      "asOf": "2026-12-22",
-      "note": "after the split",
-      "source": "https://www.heygotrade.com/en/news/sandisk-sndk-stock-news-december-23-2026/"
-    },
-    "marketCap": {
-      "value": 98280000000,
-      "note": "142.3M shares on the latest 10-Q, times eight for the split"
-    },
-    "target": {
-      "value": 244.01,
-      "note": "MarketBeat average, Dec 16",
-      "source": "https://www.marketbeat.com/instant-alerts/analyst-sandisk-nasdaq-sndk-stock-price-target-cut-by-cantor-fitzgerald-2026-12-16/"
-    },
-    "for": [
-      {
-        "text": "Data center sales reached $4.8B, from $269M a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
-      },
-      {
-        "text": "It expects sales of $12.2B to $12.6B in its next quarter, up from $11.0B.",
-        "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "Contract prices for flash memory fell about 8% in November, the first drop in 23 months.",
-        "source": "https://theinference.org/article/nand-contract-prices-fell-8-in-november-the-first-drop-in-23-months-and-bnp-paribas-cuts-micron-s-target"
-      },
-      {
-        "text": "Analysts are cutting their targets, so the average shown on this site may be too high. Goldman Sachs went to $180 from $250 in December.",
-        "source": "https://price-target.com/2026/12/03/180449/"
-      }
-    ]
+  "for": [
+   {
+    "text": "Infrastructure sales, driven by AI optical chips, rose about 210% to roughly $125M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001288469/000128846926000060/a09302026exhibit991.htm"
+   },
+   {
+    "text": "It raised its 2026 optical data-center forecast to $250M to $270M and expects a big step up in 2027.",
+    "source": "https://www.nasdaq.com/press-release/maxlinear-inc-announces-third-quarter-2026-financial-results-2026-10-22"
+   }
+  ],
+  "against": [
+   {
+    "text": "Wells Fargo cut its target from $70 to $50 on December 17, so the average target may be out of date.",
+    "source": "https://baseballnewssource.com/2026/12/17/maxlinear-nasdaqmxl-stock-price-target-lowered-at-wells-fargo-company/11386023.html"
+   },
+   {
+    "text": "Its beta is 4.04, meaning it has tended to move about four times as much as the market.",
+    "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
+   }
+  ]
+ },
+ "SEI": {
+  "researched": "2026-12-23",
+  "read": "It rents out power plants to data centers that cannot wait for the grid. It has long contracts and makes a profit. But much of the latest growth may have been bought, it is borrowing heavily to expand, and it leans on one customer.",
+  "price": {
+   "value": 69.17,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-SEI/"
   },
-  "ETON": {
-    "researched": "2026-12-23",
-    "read": "It sells treatments for rare diseases, mostly in children. Sales are rising across its products, and a drug it bought this year added to the jump.",
-    "price": {
-      "value": 72.42,
-      "asOf": "2026-12-18",
-      "source": "https://www.marketbeat.com/instant-alerts/price-eton-pharmaceuticals-nasdaq-eton-hits-new-1-year-high-whats-next-2026-12-18/"
-    },
-    "marketCap": {
-      "value": 2089000000,
-      "note": "28.8M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 79.75,
-      "note": "MarketBeat average",
-      "source": "https://www.marketbeat.com/instant-alerts/price-eton-pharmaceuticals-nasdaq-eton-hits-new-1-year-high-whats-next-2026-12-18/"
-    },
-    "for": [
-      {
-        "text": "It raised its 2026 sales forecast to more than $175M, from more than $145M. That needs about $55M for October to December, just under last quarter's $57.9M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
-      },
-      {
-        "text": "It's profitable even without one-time items, by its own adjusted measure: $16.5M on $57.9M of sales.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "It bought rights to the drug Hemangeol this year and doesn't say how much of the growth that added.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
-      },
-      {
-        "text": "One pharmacy company, AnovoRx, accounted for 94% of sales over nine months.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000009/eton-20260930.htm"
-      },
-      {
-        "text": "Its reported $35.2M profit included a one-time tax gain of $12.9M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
-      }
-    ]
+  "marketCap": {
+   "value": 5545000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/sei-20260930.htm"
   },
-  "INSW": {
-    "researched": "2026-12-23",
-    "read": "It owns oil tankers. Sales jumped because daily ship rates did, and those can fall just as quickly.",
-    "price": {
-      "value": 107.22,
-      "asOf": "2026-12-22",
-      "source": "https://www.tradingview.com/symbols/NYSE-INSW/"
-    },
-    "marketCap": {
-      "value": 5485000000,
-      "note": "51.2M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 109.8,
-      "note": "MarketBeat average, Dec 21",
-      "source": "https://www.marketbeat.com/instant-alerts/consensus-international-seaways-inc-insw-what-are-brokerages-saying-about-this-stock-2026-12-21/"
-    },
-    "for": [
-      {
-        "text": "It made a record $344M profit last quarter, including a $53M gain from selling a ship.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
-      },
-      {
-        "text": "It has about $700M of debt, and $964M of cash and available credit.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "Shipping rates drive its growth. Its supertankers earned $154,597 a day, against $34,809 a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
-      },
-      "Before this run, sales had fallen from a year earlier in five quarters in a row. Last quarter they rose only 3% on the quarter before."
-    ]
+  "target": {
+   "value": 106.3,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-has-lowered-expectations-for-solaris-energy-infrastructure-nyse-sei-stock-price-2026-12-17/"
   },
-  "AMBQ": {
-    "researched": "2026-12-23",
-    "read": "It makes chips that use very little power. Sales have doubled and it has plenty of cash, but losses haven't shrunk yet.",
-    "price": {
-      "value": 49.14,
-      "asOf": "2026-12-22",
-      "source": "https://www.tradingview.com/symbols/NYSE-AMBQ/"
-    },
-    "marketCap": {
-      "value": 1223000000,
-      "note": "24.9M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 62.17,
-      "note": "MarketBeat average, Dec 16",
-      "source": "https://www.dailypolitical.com/2026/12/16/ambiq-micro-inc-nyseambq-stock-has-consensus-target-price-of-62-17-according-to-brokerages.html"
-    },
-    "for": [
-      {
-        "text": "Sales rose 110% to $38.1M. Seven customers each bought more than $1M, up from three a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
-      },
-      {
-        "text": "It holds $363.5M in cash, after raising $245M from new shares this year.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "It lost $10.0M on operations last quarter, about the same as a year earlier, although sales doubled.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
-      },
-      {
-        "text": "It has 36% more shares than a year ago, so each one owns less of the company.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
-      }
-    ]
+  "for": [
+   {
+    "text": "It signed a 15-year, 900 MW power deal and reports more than $16B of contracted work.",
+    "source": "https://www.gurufocus.com/news/9177685/solaris-energy-infrastructure-inc-sei-q3-2026-earnings-call-highlights-record-revenue-16-billion-backlog-and-a-landmark-15year-power-deal"
+   },
+   {
+    "text": "It raised its profit forecast for the next two quarters.",
+    "source": "https://www.morningstar.com/news/business-wire/20261104636686/solaris-energy-infrastructure-announces-third-quarter-2026-results-additional-power-contracts-and-increased-guidance"
+   }
+  ],
+  "against": [
+   {
+    "text": "One independent analysis says bought businesses added about $148M of the quarter's $174M rise in sales, and one customer makes up 59% of sales.",
+    "source": "https://analysisofficial.substack.com/p/solaris-energy-infrastructure-sei"
+   },
+   {
+    "text": "It spent $1.38B on equipment in nine months, against $478M from operations. It owes about $2.6B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/sei-20260930.htm"
+   }
+  ]
+ },
+ "RKLB": {
+  "researched": "2026-12-23",
+  "read": "The clearest challenger in launch and satellites, well off its high after its big rocket slipped. The orders are real. So is the wait until 2027 to see it fly.",
+  "price": {
+   "value": 56.24,
+   "asOf": "2026-12-22",
+   "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
   },
-  "VSEC": {
-    "researched": "2026-12-23",
-    "read": "It supplies and repairs aircraft parts. The business is profitable and growing, but most of its 91% growth came from buying other companies.",
-    "price": {
-      "value": 197.47,
-      "asOf": "2026-12-22",
-      "source": "https://www.tradingview.com/symbols/NASDAQ-VSEC/"
-    },
-    "marketCap": {
-      "value": 5543000000,
-      "note": "28.1M shares on the latest 10-Q"
-    },
-    "target": {
-      "value": 254.0,
-      "note": "MarketBeat average, Dec 13",
-      "source": "https://www.defenseworld.net/2026/12/13/vse-corporation-nasdaqvsec-stock-has-consensus-price-target-of-254-00.html"
-    },
-    "for": [
-      {
-        "text": "Without purchases, sales still grew about 17%. Profit reached $47.3M, from $3.9M a year earlier.",
-        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
-      },
-      {
-        "text": "It raised its 2026 growth forecast to between 65% and 66.5%, from 61% to 64%.",
-        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
-      }
-    ],
-    "against": [
-      {
-        "text": "About 74 of its 91 points of growth came from companies it bought.",
-        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
-      },
-      {
-        "text": "Debt rose to $979M, from $296M at the start of the year.",
-        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
-      },
-      {
-        "text": "Over nine months it spent $3.4M more cash than it brought in.",
-        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
-      }
-    ]
-  }
+  "marketCap": {
+   "value": 35540000000,
+   "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
+  },
+  "target": {
+   "value": 96.68,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
+  },
+  "for": [
+   {
+    "text": "Its order backlog is a record, at about $3.6B.",
+    "source": "https://www.aol.com/articles/rocket-lab-3-6-billion-164725000.html"
+   },
+   {
+    "text": "It won a $591M satellite deal in December.",
+    "source": "https://www.marketbeat.com/articles/rocket-lab-lands-a-591-million-satellite-dealcan-it-turn-the-stock-around/"
+   }
+  ],
+  "against": [
+   {
+    "text": "The first flight of its larger Neutron rocket has slipped to 2027 at the earliest.",
+    "source": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-down-8-today-185641185.html"
+   },
+   {
+    "text": "It has just closed its $8B purchase of Iridium, a large company to absorb while still losing money.",
+    "source": "https://www.satellitetoday.com/finance/2026/12/16/rocket-lab-set-to-close-iridium-acquisition-with-fcc-approval/"
+   }
+  ]
+ },
+ "RBRK": {
+  "researched": "2026-12-23",
+  "read": "Good company, awkward moment. Growth is strong and it makes real cash, but it rose about 40% in a week and now sits at its high, above the average target.",
+  "price": {
+   "value": 139.4,
+   "asOf": "2026-12-21",
+   "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
+  },
+  "marketCap": {
+   "value": 29160000000,
+   "note": "209.2M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 122.84,
+   "note": "MarketBeat average, early December",
+   "source": "https://www.marketbeat.com/instant-alerts/insider-insider-selling-rubrik-nyse-rbrk-director-sells-110484000-in-stock-2026-12-02/"
+  },
+  "for": [
+   {
+    "text": "Yearly recurring subscriptions grew 32% to $1.78B.",
+    "source": "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx"
+   },
+   {
+    "text": "It generated $96.3M of free cash flow in the quarter and raised its full-year forecast.",
+    "source": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-third-quarter-fiscal-year-2027-financial-results"
+   }
+  ],
+  "against": [
+   {
+    "text": "It expects next quarter's sales to be lower than this quarter's.",
+    "source": "https://finance.biggo.com/news/US_RBRK_2026-11-30"
+   },
+   {
+    "text": "The shares gained 39.6% in the week to December 21.",
+    "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
+   }
+  ]
+ },
+ "URGN": {
+  "researched": "2026-12-23",
+  "read": "It makes drugs for bladder and urinary tract cancer. One new drug, Zusduri, explains nearly all the growth. Its older drug is shrinking.",
+  "price": {
+   "value": 29.75,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-URGN/"
+  },
+  "marketCap": {
+   "value": 1458000000.0,
+   "note": "49.0M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 50.67,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/20/urogen-pharma-nasdaqurgn-stock-price-down-6-whats-next.html"
+  },
+  "for": [
+   {
+    "text": "Zusduri sales rose 35% in a single quarter, to $68.0M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
+   },
+   {
+    "text": "It lost only $1.5M last quarter, against $33.3M a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Sales of its older drug, Jelmyto, fell to $21.0M from $25.7M, and it cut that drug's 2026 forecast to about $90M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
+   },
+   {
+    "text": "Operations used $93.5M of cash in nine months, largely because customers' unpaid bills grew to $117M. It has $90.5M left and owes $200M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
+   }
+  ]
+ },
+ "BBIO": {
+  "researched": "2026-12-23",
+  "read": "It sells a heart drug, Attruby, and has just won approval for a muscle disease drug. A one-off payment inflated last quarter, so the 193% growth overstates its pace.",
+  "price": {
+   "value": 88.78,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-BBIO/"
+  },
+  "marketCap": {
+   "value": 17294000000.0,
+   "note": "194.8M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 109.6,
+   "note": "average listed by 6ix",
+   "source": "https://6ix.com/stock/nasdaq-bbio/bridgebio-pharma-inc"
+  },
+  "for": [
+   {
+    "text": "US sales of Attruby reached $253.2M, up about $145M on a year ago.",
+    "source": "https://biospace.com/press-releases/bridgebio-reports-third-quarter-2026-financial-results-and-corporate-updates"
+   },
+   {
+    "text": "The FDA approved its treatment for a form of muscular dystrophy in November.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000050/bbio-20261123.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "$75M of last quarter's sales was a one-time payment from Bayer. Without it, sales rose about 130% and the operating loss was about $87M, not $11.6M.",
+    "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas",
+    "also": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
+   },
+   {
+    "text": "Attruby's growth is slowing: 14% on the quarter before, down from 35% at the end of 2025.",
+    "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
+   },
+   {
+    "text": "It owes about $2.5B in convertible notes and $0.88B tied to royalties, against $1.5B in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001743881/000174388126000034/bbio-20260930.htm"
+   }
+  ]
+ },
+ "BKSY": {
+  "researched": "2026-12-23",
+  "read": "It sells satellite images and analysis. Newer satellites have doubled its main business, but it only just broke even last quarter without an accounting gain, and lost $25.9M on operations over nine months.",
+  "price": {
+   "value": 18.85,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-BKSY/"
+  },
+  "marketCap": {
+   "value": 782000000.0,
+   "note": "MarketBeat",
+   "source": "https://www.marketbeat.com/instant-alerts/insider-blacksky-technology-nyse-bksy-stock-insider-brian-otoole-sells-20000-shares-2026-12-22/"
+  },
+  "target": {
+   "value": 33.0,
+   "note": "MarketBeat average, Dec 17",
+   "source": "https://www.defenseworld.net/2026/12/17/blacksky-technology-inc-nysebksy-stock-has-consensus-target-price-of-33-00.html"
+  },
+  "for": [
+   {
+    "text": "Sales from images and analysis, its main business, doubled to $32.7M from $15.8M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
+   },
+   {
+    "text": "It now expects 2026 sales of $140M to $150M. To reach even the low end, it needs its best quarter in two years.",
+    "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results"
+   }
+  ],
+  "against": [
+   {
+    "text": "Its $18.5M profit came from a $19.7M accounting gain. Profit from the business itself was $0.4M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
+   },
+   {
+    "text": "Orders waiting to be filled slipped to $355.0M, from $378.1M three months earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/bksy-20260630.htm"
+   }
+  ]
+ },
+ "LUNR": {
+  "researched": "2026-12-23",
+  "read": "It builds moon landers and, since January, satellites. Nearly all its growth came from buying the satellite maker Lanteris, so 414% says little about the original business.",
+  "price": {
+   "value": 10.19,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-LUNR/"
+  },
+  "marketCap": {
+   "value": 2368000000.0,
+   "note": "232.4M shares of both classes on the latest 10-Q"
+  },
+  "target": {
+   "value": 26.89,
+   "note": "MarketBeat average, Dec 18",
+   "source": "https://www.marketbeat.com/instant-alerts/price-intuitive-machines-nasdaq-lunr-shares-up-71-heres-why-2026-12-18/"
+  },
+  "for": [
+   {
+    "text": "Orders waiting to be filled reached $1.87B. About $613M of that came with Lanteris.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
+   },
+   {
+    "text": "It brought in $33M more cash than it spent last quarter.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "$215M of its $269M in sales came from products, which it didn't sell a year ago. The rest grew about 3%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001844452/000162828026073512/lunr-20260930.htm"
+   },
+   {
+    "text": "Its operating loss more than doubled, to $34.2M from about $15M a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm"
+   },
+   {
+    "text": "Over nine months it spent $112M more cash than it brought in, plus $465M on buying other businesses.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
+   }
+  ]
+ },
+ "SPCX": {
+  "researched": "2026-12-23",
+  "read": "Rockets, Starlink internet and now AI computing, which brought in half of last quarter's sales. AI is behind most of the growth, and most of the worry about spending. The price is high too: about 35 times a year of sales, even at last quarter's record pace.",
+  "price": {
+   "value": 150.35,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-SPCX/"
+  },
+  "marketCap": {
+   "value": 2041753000000.0,
+   "note": "13.58B shares of both classes on the latest 10-Q"
+  },
+  "target": {
+   "value": 251.36,
+   "note": "Investing.com average. Other services list $237 to $285",
+   "source": "https://www.investing.com/equities/spacex"
+  },
+  "for": [
+   {
+    "text": "Starlink and other connection sales rose 69% to $5.25B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
+   },
+   {
+    "text": "It made a $2.8B operating profit last quarter, against a $0.3B loss a year earlier. Over nine months it was $0.7B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It put $19.6B into equipment and buildings in one quarter, more than its $14.6B in sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
+   },
+   {
+    "text": "In December it agreed to lease up to $51.3B of AI equipment, on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+   },
+   {
+    "text": "Over nine months it still lost $413M overall.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+   }
+  ]
+ },
+ "DCTH": {
+  "researched": "2026-12-23",
+  "read": "It sells one treatment, for an eye cancer that has spread to the liver. It's small, profitable and free of debt, but it depends on that one product.",
+  "price": {
+   "value": 20.51,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-DCTH/"
+  },
+  "marketCap": {
+   "value": 714000000.0,
+   "note": "34.8M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 30.5,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/21/delcath-systems-inc-dcth-stock-bought-by-goldman-sachs-group-inc.html"
+  },
+  "for": [
+   {
+    "text": "It made a $7.0M profit last quarter and holds $104.3M in cash and investments, with no debt.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+   },
+   {
+    "text": "It raised its 2026 sales forecast to between $115M and $117M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "That forecast implies $25.8M to $27.8M for October to December. That is down from $35.1M the quarter before, though above $20.7M a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+   },
+   {
+    "text": "$32.7M of its $35.1M in sales came from one product, Hepzato.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+   }
+  ]
+ },
+ "SNDK": {
+  "researched": "2026-12-23",
+  "read": "It makes flash memory, and a shortage sent its prices and profit soaring. Prices have now started to fall, so last quarter's profit may not last.",
+  "price": {
+   "value": 86.34,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-SNDK/"
+  },
+  "marketCap": {
+   "value": 98289000000.0,
+   "note": "142.3M shares on the latest 10-Q, times eight for the split"
+  },
+  "target": {
+   "value": 244.01,
+   "note": "MarketBeat average, Dec 16",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-sandisk-nasdaq-sndk-stock-price-target-cut-by-cantor-fitzgerald-2026-12-16/"
+  },
+  "for": [
+   {
+    "text": "Data center sales reached $4.8B, from $269M a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
+   },
+   {
+    "text": "It expects sales of $12.2B to $12.6B in its next quarter, up from $11.0B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Contract prices for flash memory fell about 8% in November, the first drop in 23 months.",
+    "source": "https://theinference.org/article/nand-contract-prices-fell-8-in-november-the-first-drop-in-23-months-and-bnp-paribas-cuts-micron-s-target"
+   },
+   {
+    "text": "Analysts are cutting their targets, so the average shown on this site may be too high. Goldman Sachs went to $180 from $250 in December.",
+    "source": "https://price-target.com/2026/12/03/180449/"
+   }
+  ]
+ },
+ "ETON": {
+  "researched": "2026-12-23",
+  "read": "It sells treatments for rare diseases, mostly in children. Sales are rising across its products, and a drug it bought this year added to the jump.",
+  "price": {
+   "value": 68.86,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-ETON/"
+  },
+  "marketCap": {
+   "value": 1983000000.0,
+   "note": "28.8M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 79.75,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/price-eton-pharmaceuticals-nasdaq-eton-hits-new-1-year-high-whats-next-2026-12-18/"
+  },
+  "for": [
+   {
+    "text": "It raised its 2026 sales forecast to more than $175M, from more than $145M. That needs about $55M for October to December, just under last quarter's $57.9M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
+   },
+   {
+    "text": "It's profitable even without one-time items, by its own adjusted measure: $16.5M on $57.9M of sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It bought rights to the drug Hemangeol this year and doesn't say how much of the growth that added.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
+   },
+   {
+    "text": "One pharmacy company, AnovoRx, handled 94% of sales over nine months, so a problem there would hit almost everything.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000009/eton-20260930.htm"
+   },
+   {
+    "text": "Its reported $35.2M profit included a one-time tax gain of $12.9M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
+   }
+  ]
+ },
+ "INSW": {
+  "researched": "2026-12-23",
+  "read": "It owns oil tankers. Sales jumped because daily ship rates did, and those can fall just as quickly.",
+  "price": {
+   "value": 107.22,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-INSW/"
+  },
+  "marketCap": {
+   "value": 5490000000.0,
+   "note": "51.2M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 109.8,
+   "note": "MarketBeat average, Dec 21",
+   "source": "https://www.marketbeat.com/instant-alerts/consensus-international-seaways-inc-insw-what-are-brokerages-saying-about-this-stock-2026-12-21/"
+  },
+  "for": [
+   {
+    "text": "It made a record $344M profit last quarter, including a $53M gain from selling a ship.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+   },
+   {
+    "text": "It has about $700M of debt, against $454M in cash and more it can borrow if needed.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Shipping rates drive its growth. Its supertankers earned $154,597 a day, against $34,809 a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+   },
+   "Before this run, sales had fallen from a year earlier in five quarters in a row. Last quarter they rose only 3% on the quarter before."
+  ]
+ },
+ "AMBQ": {
+  "researched": "2026-12-23",
+  "read": "It makes chips that use very little power. Sales have doubled and it has plenty of cash, but losses haven't shrunk yet.",
+  "price": {
+   "value": 49.14,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-AMBQ/"
+  },
+  "marketCap": {
+   "value": 1224000000.0,
+   "note": "24.9M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 62.17,
+   "note": "MarketBeat average, Dec 16",
+   "source": "https://www.dailypolitical.com/2026/12/16/ambiq-micro-inc-nyseambq-stock-has-consensus-target-price-of-62-17-according-to-brokerages.html"
+  },
+  "for": [
+   {
+    "text": "Sales rose 110% to $38.1M. Seven customers each bought more than $1M, up from three a year earlier.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
+   },
+   {
+    "text": "It holds $363.5M in cash, after raising $245M from new shares this year.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It lost $10.0M on operations last quarter, about the same as a year earlier, although sales doubled.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
+   },
+   {
+    "text": "It has 36% more shares than a year ago, so each one owns less of the company.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
+   }
+  ]
+ },
+ "VSEC": {
+  "researched": "2026-12-23",
+  "read": "It supplies and repairs aircraft parts. The business is profitable and growing, but most of its 91% growth came from buying other companies.",
+  "price": {
+   "value": 197.47,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-VSEC/"
+  },
+  "marketCap": {
+   "value": 5549000000.0,
+   "note": "28.1M shares on the latest 10-Q"
+  },
+  "target": {
+   "value": 254.0,
+   "note": "MarketBeat average, Dec 13",
+   "source": "https://www.defenseworld.net/2026/12/13/vse-corporation-nasdaqvsec-stock-has-consensus-price-target-of-254-00.html"
+  },
+  "for": [
+   {
+    "text": "Without purchases, sales still grew about 17%. Profit reached $47.3M, from $3.9M a year earlier, including the businesses it bought.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+   },
+   {
+    "text": "It raised its 2026 growth forecast to between 65% and 66.5%, from 61% to 64%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "About 74 of its 91 points of growth came from companies it bought.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+   },
+   {
+    "text": "Debt rose to $979M, from $296M at the start of the year.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+   },
+   {
+    "text": "It spent $1.83B on buying companies in nine months, and paid for part of that by selling $830M of new shares.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+   }
+  ]
+ },
+ "CORT": {
+  "researched": "2026-12-23",
+  "read": "It has two drugs on sale and is profitable, though most of this year's profit came last quarter. The next big event is an FDA decision, due by March 17, 2027, on a second use for its new drug.",
+  "price": {
+   "value": 79.44,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-CORT/"
+  },
+  "marketCap": {
+   "value": 8694000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069501/cort-20260930.htm"
+  },
+  "target": {
+   "value": 129.0,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-corcept-therapeutics-nasdaq-cort-given-a-17300-price-target-at-piper-sandler-2026-12-14/"
+  },
+  "for": [
+   {
+    "text": "Sales rose 64% to $340.5M, and profit rose to $126.8M from $19.7M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069494/cort110326ex991pressrelease.htm"
+   },
+   {
+    "text": "Its new ovarian cancer drug, Lifyorli, went on sale in April and brought in $91.4M in the quarter.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069494/cort110326ex991pressrelease.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "The FDA turned down the second use, a hormone disorder, a year ago. This month it put off its new decision by 90 days.",
+    "source": "https://ir.corcept.com/news-releases/news-release-details/corcept-receives-extension-fda-review-period-its-new-drug"
+   },
+   {
+    "text": "An appeals court ruled in February that Teva's generic doesn't infringe two of its patents on Korlym, still its biggest seller.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1088856/000119312526059551/d25779dex991.htm"
+   }
+  ]
+ },
+ "LSCC": {
+  "researched": "2026-12-23",
+  "read": "It makes small, low-power chips that customers can program. They are selling far faster, and most of that growth is its own. But profit is still small, and the share price already counts on a lot more growth.",
+  "price": {
+   "value": 187.38,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-LSCC/"
+  },
+  "marketCap": {
+   "value": 26650000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/855658/000119312526445613/d34154d10q.htm"
+  },
+  "target": {
+   "value": 173.58,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/22/lattice-semiconductor-nasdaqlscc-stock-price-target-raised-at-stifel-nicolaus.html"
+  },
+  "for": [
+   {
+    "text": "Sales of its own chips rose about 90%, bouncing back from a slump. AMI, a company it bought in July, added the rest of the 118%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/855658/000143774926034452/ex_1012509.htm"
+   },
+   {
+    "text": "It expects $325M to $345M of sales next quarter, up from $291M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/855658/000143774926034452/ex_1012509.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It paid about $1.6B for AMI, partly with an $875M loan, and has $128M in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/855658/000119312526445613/d34154d10q.htm"
+   },
+   {
+    "text": "Profit was only $11.2M on $291M of sales, after purchase costs and stock pay.",
+    "source": "https://www.sec.gov/Archives/edgar/data/855658/000143774926034452/ex_1012509.htm"
+   }
+  ]
+ },
+ "IOVA": {
+  "researched": "2026-12-23",
+  "read": "Its skin cancer treatment is selling well and losses are shrinking. But the shares fell hard in October, when results in lung cancer let investors down.",
+  "price": {
+   "value": 6.15,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-IOVA/"
+  },
+  "marketCap": {
+   "value": 2845000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/iova-20260930.htm"
+  },
+  "target": {
+   "value": 12.1,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/17/iovance-biotherapeutics-iova-and-its-competitors-critical-contrast.html"
+  },
+  "for": [
+   {
+    "text": "Sales rose 80% to $121.5M, and the loss shrank to $22.3M from $91.3M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926123030/tm2628901d1_ex99-1.htm"
+   },
+   {
+    "text": "It expects its $376M of cash to last well into 2029, if losses keep shrinking.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926123030/tm2628901d1_ex99-1.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "The shares fell about a third in one day on October 29, after updated lung cancer trial results.",
+    "source": "https://www.gurufocus.com/news/9152393/iovance-biotherapeutics-iova-shares-drop-34-after-phase-2-lung-cancer-trial-results"
+   },
+   {
+    "text": "It used $137M of cash on operations in nine months, and raised $236M by selling new shares.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/iova-20260930.htm"
+   }
+  ]
+ },
+ "ALAB": {
+  "researched": "2026-12-23",
+  "read": "Fast, profitable growth from chips that link AI computers together, with plenty of cash. There are two catches: one customer makes up more than half of sales, and the price is about 23 times a year of sales.",
+  "price": {
+   "value": 208.36,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-ALAB/"
+  },
+  "marketCap": {
+   "value": 36418000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/alab-20260930.htm"
+  },
+  "target": {
+   "value": 319.62,
+   "note": "MarketBeat average",
+   "source": "https://www.dailypolitical.com/2026/12/18/astera-labs-inc-nasdaqalab-stock-has-consensus-price-target-of-319-62.html"
+  },
+  "for": [
+   {
+    "text": "Sales rose 154% to $584.9M, and it kept $182.9M of that as profit.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm"
+   },
+   {
+    "text": "It expects $730M to $750M of sales next quarter, and holds about $1.4B in cash and investments.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "One customer made up 53% of sales, up from 23% a year ago.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/alab-20260930.htm"
+   },
+   {
+    "text": "Gross margin slipped to 72.3% from 76.2%, and it warns that customers make no long-term commitments.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm"
+   },
+   {
+    "text": "Customers' unpaid bills rose to $284M from $43M, and unsold stock to $201M from $52M. Both grew faster than sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/alab-20260930.htm"
+   }
+  ]
+ },
+ "NXST": {
+  "researched": "2026-12-23",
+  "read": "It owns local TV stations. It makes real money, but most of the growth was bought. It now owns its rival Tegna, and a court won't let it combine the two companies.",
+  "price": {
+   "value": 207.99,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-NXST/"
+  },
+  "marketCap": {
+   "value": 6410000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526449939/nxst-20260930.htm"
+  },
+  "target": {
+   "value": 257.5,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/22/nexstar-media-group-inc-nasdaqnxst-stock-has-average-price-target-of-257-50-according-to-brokerages.html"
+  },
+  "for": [
+   {
+    "text": "Profit rose to $250M from $65M, helped by Tegna and election advertising.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526448528/nxst-ex99_1.htm"
+   },
+   {
+    "text": "Operations brought in $1.27B of cash in nine months, and it spent only $113M of that on equipment.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526449939/nxst-20260930.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "An appeals court upheld the order keeping Tegna separate on December 11. The trial starts in July 2027.",
+    "source": "https://storage.courtlistener.com/pdf/2026/12/11/directv_llc_v._nexstar_media_group_inc..pdf",
+    "also": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526448528/nxst-ex99_1.htm"
+   },
+   {
+    "text": "It owes about $11.5B, almost twice what all its shares are worth.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526449939/nxst-20260930.htm"
+   },
+   {
+    "text": "Without Tegna, sales rose about 14%, almost all of it election advertising. That fades after the vote.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526448528/nxst-ex99_1.htm"
+   }
+  ]
+ },
+ "PLTR": {
+  "researched": "2026-12-23",
+  "read": "Its software helps governments and businesses make sense of their data. Very few companies this big grow this fast and keep this much of each sale as profit. The price assumes that will go on for years.",
+  "price": {
+   "value": 205.75,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-PLTR/"
+  },
+  "marketCap": {
+   "value": 495754000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
+  },
+  "target": {
+   "value": 216.0,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/stocks/NASDAQ/PLTR/forecast/"
+  },
+  "for": [
+   {
+    "text": "Sales rose 96% to $2.3B, and it kept 47% of that as operating profit.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+   },
+   {
+    "text": "It raised its 2026 sales forecast to about $8.53B, and has over $10B in cash and investments.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "The shares cost 68 times the past year's sales, so even a small letdown could hit them hard.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
+   },
+   {
+    "text": "Customers can end some contracts early, so not every signed deal will turn into sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+   }
+  ]
+ },
+ "RPAY": {
+  "researched": "2026-12-23",
+  "read": "It handles card and bill payments for businesses. Buying KUBRA nearly doubled its sales. Without it, its main business is barely growing. It is losing money, and owes more than twice what its shares are worth.",
+  "price": {
+   "value": 3.5,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-RPAY/"
+  },
+  "marketCap": {
+   "value": 333000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
+  },
+  "target": {
+   "value": 5.27,
+   "note": "MarketBeat average",
+   "source": "https://www.defenseworld.net/2026/12/09/repay-nasdaqrpay-price-target-cut-to-4-10-by-analysts-at-ubs-group.html"
+  },
+  "for": [
+   {
+    "text": "It expects $620M to $630M of sales in 2027. That is only slightly above last quarter's pace.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526488980/rpay-ex99_1.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm"
+   },
+   {
+    "text": "Operations brought in $66.9M of cash in nine months, and it spent only $3M of that on equipment.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "About $65M of its $153M in sales came from KUBRA. Consumer payments, its main business, grew 0.3% without it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm"
+   },
+   {
+    "text": "It owes $786M, lost $30.3M in nine months, and cut its forecast for growth without purchases.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
+   },
+   {
+    "text": "The board turned down a $5.25-a-share offer in July. The shares are now a third below that.",
+    "source": "https://www.investing.com/news/analyst-ratings/repay-stock-holds-buy-rating-at-da-davidson-after-board-rejects-bid-93CH-4793621"
+   }
+  ]
+ },
+ "CRWV": {
+  "researched": "2026-12-23",
+  "read": "Demand for its AI computing is huge, and so is the borrowing that pays for it. Interest now costs four times what the business earns from operations.",
+  "price": {
+   "value": 52.27,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-CRWV/"
+  },
+  "marketCap": {
+   "value": 29069000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+  },
+  "target": {
+   "value": 112.89,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/price-coreweave-nasdaq-crwv-shares-down-47-whats-next-2026-12-22/"
+  },
+  "for": [
+   {
+    "text": "Customers have signed up for about $132.5B of future work, though it must spend heavily to deliver it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+   },
+   {
+    "text": "Sales rose 168% to $3.7B, and it raised its 2026 forecast to between $13.0B and $13.3B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Interest cost $846M in the quarter, against $207M of operating profit. It lost $709M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+   },
+   {
+    "text": "About $10.6B of debt is due within a year, more than twice its $4.1B in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+   },
+   {
+    "text": "It spent $23.6B on equipment and buildings in nine months, against $5.6B from operations. Two customers make up 54% of sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+   }
+  ]
+ },
+ "ALGT": {
+  "researched": "2026-12-23",
+  "read": "It's a low-cost US airline. Most of the growth came from buying Sun Country in May. The two airlines together grew about 18%, but fuel costs jumped and it still lost money last quarter.",
+  "price": {
+   "value": 84.1,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-ALGT/"
+  },
+  "marketCap": {
+   "value": 2297000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/algt-20260930.htm"
+  },
+  "target": {
+   "value": 127.58,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/price-allegiant-travel-nasdaq-algt-shares-gap-down-whats-next-2026-12-16/"
+  },
+  "for": [
+   {
+    "text": "Counting both airlines in both years, sales rose 18% to $961.6M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/algt-20260930.htm"
+   },
+   {
+    "text": "It hopes to earn more than $10 a share in 2027, before some costs. Its reported profit for the first nine months of 2026 was $22.4M, under $1 a share.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000067/investordaycombineddeck.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Fuel cost 55% more per gallon than a year ago, and it expects to pay more again this quarter.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
+   },
+   {
+    "text": "It owes $2.9B and lost $15.2M in the quarter.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
+   }
+  ]
+ },
+ "GRNT": {
+  "researched": "2026-12-23",
+  "read": "It owns shares in oil and gas wells. Most of the sales growth came from higher oil and gas prices, not from producing more. If those prices fall, so will the growth.",
+  "price": {
+   "value": 5.08,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-GRNT/"
+  },
+  "marketCap": {
+   "value": 670000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000067/grnt-20260930.htm"
+  },
+  "target": {
+   "value": 9.67,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/stocks/NYSE/GRNT/forecast/"
+  },
+  "for": [
+   {
+    "text": "Production rose 9%, and it owes 1.3 times its yearly earnings by its own measure.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
+   },
+   {
+    "text": "Operations brought in $201.6M of cash in nine months, helped by higher prices.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000067/grnt-20260930.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It got 37% more for its oil and 45% more for its gas than a year ago.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
+   },
+   {
+    "text": "It lost $10.1M after a $52.7M loss on deals meant to protect it from price swings.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
+   },
+   {
+    "text": "It spent $109.9M last quarter, against $87.7M from operations. That left nothing to cover its $0.11-a-share payment to shareholders.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
+   }
+  ]
+ },
+ "COUR": {
+  "researched": "2026-12-23",
+  "read": "It sells online courses. Buying Udemy nearly doubled its sales, but the combined business is shrinking and losing money. It has cash and no debt, which gives it time.",
+  "price": {
+   "value": 4.08,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-COUR/"
+  },
+  "marketCap": {
+   "value": 1033000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm"
+  },
+  "target": {
+   "value": 6.36,
+   "note": "MarketBeat average",
+   "source": "https://www.thelincolnianonline.com/2026/12/13/coursera-inc-nysecour-stock-has-average-price-target-of-6-36-according-to-brokerages.html"
+  },
+  "for": [
+   {
+    "text": "It has $776M in cash and no debt. The whole company is worth about $1.0B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm"
+   },
+   {
+    "text": "Operations still brought in a little cash: $10.3M in nine months.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "Counting both companies in both years, sales fell about 3%. It lost $126.5M in nine months.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm"
+   },
+   {
+    "text": "It expects sales to consumers to fall by more than 10% in 2027, and sales to businesses to be flat or down slightly.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm"
+   }
+  ]
+ },
+ "KMT": {
+  "researched": "2026-12-23",
+  "read": "It makes metal-cutting tools. Profit jumped because it raised prices while still using tungsten it had bought more cheaply. The company's own forecast shows that fading.",
+  "price": {
+   "value": 24.75,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NYSE-KMT/"
+  },
+  "marketCap": {
+   "value": 1907000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm"
+  },
+  "target": {
+   "value": 27.14,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-the-goldman-sachs-group-has-lowered-expectations-for-kennametal-nyse-kmt-stock-price-2026-12-15/"
+  },
+  "for": [
+   {
+    "text": "Sales rose 54% to $768.2M without buying other companies, helped by large price rises.",
+    "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
+   },
+   {
+    "text": "It raised its profit forecast for the year to June 2027 to between $5 and $6 a share. $3.48 of that is already earned.",
+    "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "About $323M of its $379M operating profit came from that price gap. Its forecast leaves only $1.52 to $2.52 a share for the next nine months.",
+    "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
+   },
+   {
+    "text": "Pricier tungsten used up its cash. Operations took $201M in the quarter, and debt rose by about $417M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
+   }
+  ]
+ },
+ "HTFL": {
+  "researched": "2026-12-23",
+  "read": "Its software finds heart disease from ordinary scans, and more US doctors are using it. It has cash and no loans, but isn't profitable yet.",
+  "price": {
+   "value": 42.98,
+   "asOf": "2026-12-22",
+   "source": "https://www.tradingview.com/symbols/NASDAQ-HTFL/"
+  },
+  "marketCap": {
+   "value": 3777000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm"
+  },
+  "target": {
+   "value": 60.5,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/stocks/NASDAQ/HTFL/forecast/"
+  },
+  "for": [
+   {
+    "text": "Sales rose 57% to $72.9M. Its raised 2026 forecast of at least $262M needs about the same again this quarter.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm"
+   },
+   {
+    "text": "It has $253M in cash and investments, some of it longer-term, and no borrowings.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm"
+   }
+  ],
+  "against": [
+   {
+    "text": "It lost $13.8M on operations, not much better than $15.1M a year ago.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm"
+   },
+   {
+    "text": "It depends on insurers and government health plans agreeing to pay for its tests.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm"
+   }
+  ]
+ }
 }

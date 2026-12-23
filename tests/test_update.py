@@ -2,6 +2,8 @@ import datetime as dt
 import pathlib
 import sys
 import unittest
+import urllib.error
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import update as u
@@ -197,6 +199,18 @@ class Signals(unittest.TestCase):
         q = [{"growth": g} for g in (6.0, -14.0, 22.0, -11.0, -13.0, 16.0, -30.0, 50.0, 60.0)]
         self.assertTrue(any("4 of the last 9 quarters" in t for t in u.signals({**self.base, "quarters": q}, {}, {})["against"]))
 
+    def test_cash_and_debt_warnings(self):
+        def points(**k):
+            return u.money_points({"cash": 100e6, "debt": None, "fromOperations": 10e6, "months": 12, "capex": None, **k})
+        self.assertEqual(points(fromOperations=-93.5e6, cash=90.5e6, months=9)[2], ["cash"])
+        self.assertEqual(points(fromOperations=-10e6)[2], [])  # ten years of cash left
+        self.assertEqual(points(debt=979e6, cash=66e6, fromOperations=60e6)[2], ["debt"])
+        self.assertEqual(points(debt=700e6, cash=454e6, fromOperations=800e6)[2], [])
+        self.assertEqual(points(debt=226e6, cash=213e6, fromOperations=-12e6)[2], [])  # cash nearly covers it
+        self.assertEqual(points(debt=165e6, cash=81e6, fromOperations=-7e6)[2], ["debt"])
+        self.assertEqual(points(fromOperations=13e9, capex=48e9, months=9, cash=90e9)[2], ["spending"])
+        self.assertIn("no debt found", points()[0][0])
+
     def test_new_listing_is_judged_from_its_first_figure(self):
         def gaap(first_filed):
             return {"Revenues": {"units": {"USD": [fact("2025-01-01", "2025-03-31", 1, first_filed)]}},
@@ -211,6 +225,75 @@ class Signals(unittest.TestCase):
                 {"end": "2025-09-30", "val": 100, "filed": "2025-11-01"}, {"end": "2026-10-30", "val": now, "filed": "2026-11-01"}]}}}
         self.assertTrue(any("20% more shares" in t for t in u.signals(self.base, {}, shares(120))["against"]))
         self.assertFalse(any("more shares" in t for t in u.signals(self.base, {}, shares(300))["against"]))
+
+
+
+class Money(unittest.TestCase):
+    @staticmethod
+    def at(val, end="2026-09-30"):
+        return {"units": {"USD": [{"end": end, "val": val, "filed": "2026-11-01"}]}}
+
+    def test_debt_is_the_total_or_the_sum_of_its_parts(self):
+        gaap = {"LongTermDebtNoncurrent": self.at(665), "LongTermDebtCurrent": self.at(35), "LongTermDebt": self.at(700)}
+        self.assertEqual(u.money(gaap, "2026-09-30")["debt"], 700)
+        del gaap["LongTermDebt"]
+        self.assertEqual(u.money(gaap, "2026-09-30")["debt"], 700)
+
+    def test_debt_due_this_year_is_not_counted_twice(self):
+        gaap = {"LongTermDebt": self.at(2938), "SecuredLongTermDebt": self.at(2938), "LongTermDebtNoncurrent": self.at(2566),
+                "LongTermDebtCurrent": self.at(372)}
+        self.assertEqual(u.debt(gaap, "2026-09-30"), 2938)
+
+    def test_convertible_notes_on_their_own_line_are_added(self):
+        gaap = {"LongTermDebt": self.at(1716), "LongTermDebtNoncurrent": self.at(1672), "LongTermDebtCurrent": self.at(44),
+                "ConvertibleDebt": self.at(884)}
+        self.assertEqual(u.debt(gaap, "2026-09-30"), 2600)
+        self.assertEqual(u.debt({"ConvertibleLongTermNotesPayable": self.at(1319), "DebtInstrumentCarryingAmount": self.at(1319)}, "2026-09-30"), 1319)
+
+    def test_missing_debt_is_unknown_not_zero(self):
+        self.assertIsNone(u.money({"LongTermDebt": self.at(5, "2025-12-31")}, "2026-09-30")["debt"])
+
+    def test_cash_includes_short_term_investments(self):
+        gaap = {"CashAndCashEquivalentsAtCarryingValue": self.at(27), "ShortTermInvestments": self.at(185)}
+        self.assertEqual(u.money(gaap, "2026-09-30")["cash"], 212)
+
+    def test_cash_flow_uses_the_year_so_far_when_a_year_is_not_filed(self):
+        gaap = {"NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [fact("2026-01-01", "2026-09-30", 13)]}}}
+        self.assertEqual(u.flow(gaap, u.OPERATING_CASH, "2026-09-30"), (13, 9))
+
+
+class History(unittest.TestCase):
+    def test_days_from_both_copies_are_kept_once_each(self):
+        a = {"days": [{"date": "2026-12-23", "top": [["AAA", 90]]}], "names": {"AAA": "A"}}
+        b = {"days": [{"date": "2026-12-23", "top": [["AAA", 91]]}, {"date": "2026-12-24", "top": []}], "names": {"BBB": "B"}}
+        days, names = u.saved_days(a, b)
+        self.assertEqual([d["date"] for d in days], ["2026-12-23", "2026-12-24"])
+        self.assertEqual(names, {"AAA": "A", "BBB": "B"})
+        self.assertEqual(u.saved_days(None, None), ([], {}))
+
+    def test_unreadable_live_history_stops_publishing(self):
+        def refuse(*_, **__):
+            raise urllib.error.URLError("down")
+        with mock.patch.object(u.urllib.request, "urlopen", refuse), mock.patch.object(u.time, "sleep"):
+            with self.assertRaises(OSError):
+                u.live_history("https://example.com/")
+
+    def test_leavers_get_a_reason(self):
+        rows = [{"ticker": "AAA", "name": "A", "score": 95}, {"ticker": "BBB", "name": "B", "score": 70}]
+        c = u.changes(["AAA"], {"BBB": 90, "CCC": 88, "DDD": 80}, "2026-11-23", rows, ["DDD"], {"CCC": "C", "DDD": "D"})
+        self.assertEqual(c["joined"], ["AAA"])
+        self.assertEqual([x["name"] for x in c["left"]], ["B", "C", "D"])
+        self.assertIn("fell to 70 from 90", c["left"][0]["why"])
+        self.assertIn("20% limit", c["left"][1]["why"])
+        self.assertIn("being bought", c["left"][2]["why"])
+
+    def test_the_panel_covers_the_whole_top_12(self):
+        def row(i, sector):
+            return {"ticker": f"T{i}", "score": 100 - i, "growth": 50.0, "growthBefore": 50.0, "growthTTM": 50.0,
+                    "stance": "Strong growth", "sector": sector, "float": None, "scoreParts": {"a": 1, "b": 1, "c": 1}}
+        rows = [row(i, f"S{i % 6}") for i in range(60)]
+        self.assertEqual(u.judged(rows)[:12], u.featured(rows))
+        self.assertEqual(len(set(u.judged(rows))), u.POOL)
 
 
 if __name__ == "__main__":

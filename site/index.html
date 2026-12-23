@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlook stock trends</title>
-<meta name="claude:search" content="A stock trends site that scans every US-listed company's SEC filings each weekday and features the 12 fastest-growing, highest-scoring ones, with a verdict on each from five AI judges, sales trends by industry, a personal watchlist, live price charts and a searchable table. Deep green and white. Also a stock screener.">
+<meta name="claude:search" content="A stock trends site that scans every US-listed company's SEC filings each weekday and features the 12 fastest-growing, highest-scoring ones, with a verdict on each from seven AI judges, sales trends by industry, a personal watchlist, live price charts and a searchable table. Deep green and white. Also a stock screener.">
 <meta name="description" content="The fastest-growing US companies, found by scanning every company's SEC filings each weekday.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -15,7 +15,7 @@
   <nav aria-label="Sections">
     <a class="logo" href="#top">Outlook</a>
     <div class="scroll links">
-      <a href="#leaders">Top 12</a><a href="#picks">Your watchlist</a><a href="#targets">Price check</a><a href="#market">Market today</a><a href="#companies">All fast growers</a><a href="#method">Method</a>
+      <a href="#best">Best overall</a><a href="#leaders">Fastest growers</a><a href="#picks">Your watchlist</a><a href="#changes">What changed</a><a href="#companies">All companies</a><a href="#record">Track record</a><a href="#method">Method</a>
     </div>
   </nav>
   <h1 id="top">Loading the latest filings</h1>
@@ -25,26 +25,39 @@
     <figcaption id="stripnote"></figcaption>
   </figure>
   <div id="figures" class="figures"></div>
-  <p class="tested"><strong>This ranking measures growth, not value.</strong> It ignores price, debt and cash, so read the panel verdict on each company too. In a 15-year test, higher growth scores didn't lead to better share returns. <a href="#tested">See the test</a></p>
+  <p class="tested"><strong>Growth alone doesn't make a good investment.</strong> In a 15-year test, companies with higher growth scores didn't go on to give better share returns. The panel's scores are new and haven't been tested. <a href="#tested">See the test</a></p>
 </header>
 
 <main>
-  <section class="band" id="leaders">
-    <h2>Top 12 right now</h2>
-    <p class="intro" id="topintro"></p>
-    <div id="toplist" class="cards"></div>
+  <section class="band" id="best">
+    <h2>Best overall</h2>
+    <p class="intro" id="bestintro"></p>
+    <ol id="bestlist" class="rows"></ol>
+    <button id="bestmore" class="close wide" type="button">Show all</button>
   </section>
 
-  <section class="band tint" id="picks">
+  <section class="band tint" id="leaders">
+    <h2>Fastest growers</h2>
+    <p class="intro" id="topintro"></p>
+    <ol id="toplist" class="rows"></ol>
+  </section>
+
+  <section class="band" id="picks">
     <h2>Your watchlist</h2>
     <p class="intro" id="picksintro"></p>
-    <div id="picklist" class="cards"></div>
+    <ul id="picklist" class="rows"></ul>
+  </section>
+
+  <section class="band tint" id="changes">
+    <h2>What changed</h2>
+    <p class="intro" id="changesintro"></p>
+    <div id="changelist" class="thirds"></div>
   </section>
 
   <section class="band" id="targets">
     <h2>How much room analysts see</h2>
     <p class="intro" id="targetintro"></p>
-    <div id="targetbars" class="bars"></div>
+    <details class="fold"><summary>Show the gap for each company</summary><div id="targetbars" class="bars"></div></details>
   </section>
 
   <section class="band tint" id="market">
@@ -60,6 +73,7 @@
       <label for="q">Search<input id="q" type="search" placeholder="Name or ticker" autocomplete="off"></label>
       <label for="sector">Industry<select id="sector"><option value="">All industries</option></select></label>
       <label for="stance">Rating<select id="stance"><option value="">All ratings</option><option>Strong growth</option><option>Solid growth</option><option>Weaker growth</option><option>Speculative</option></select></label>
+      <label for="moneycheck">Cash and debt<select id="moneycheck"><option value="">Any</option><option value="warn">Has a warning</option><option value="ok">None of our warnings</option></select></label>
       <label for="sort" class="sort">Sort by<select id="sort"></select></label>
     </div>
     <div class="scroll"><table class="stack" id="table">
@@ -69,40 +83,44 @@
     <button id="more" class="close wide" type="button" hidden>Show all</button>
   </section>
 
-  <section class="band tint" id="method">
+  <section class="band tint" id="record">
+    <h2>Is the panel any good?</h2>
+    <p class="intro">Too early to say. Every score is logged with the share price that day, then compared with a fund that tracks the S&amp;P 500.</p>
+    <div id="recordbox"></div>
+    <p class="from">It will take a year or more, and many more companies, before the results mean much. Changes in price leave out dividends. A company that is bought or delisted keeps its last price.</p>
+  </section>
+
+  <section class="band" id="method">
     <h2>How the scores work</h2>
-    <div class="cols">
-      <div>
-        <h3>Growth score</h3>
-        <p>Each weekday the site reads the latest quarterly sales of every company that files with the SEC. It keeps those listed on NYSE or Nasdaq with sales of at least $25M a quarter, growing at least 20% in each of the last two quarters and over the past year. The same quarter a year ago must have been at least $10M, so growth isn't from almost nothing.</p>
-        <p>Those get a growth score out of 100. It covers growth and margins only, and knows nothing about price, debt or cash. The 12 best make the front page, with at most three from one industry. They need at least three of the four measures below, and publicly held shares worth $300M or more where that is reported.</p>
-        <table class="plain"><thead><tr><th>What counts</th><th>Points</th><th>Full marks at</th></tr></thead><tbody>
-          <tr><td>Sales growth on a year ago</td><td>40</td><td>80%</td></tr>
-          <tr><td>Growth speeding up on last quarter</td><td>20</td><td>20 points faster</td></tr>
-          <tr><td>Gross margin</td><td>20</td><td>80%</td></tr>
-          <tr><td>Operating margin improving on a year ago</td><td>20</td><td>20 points better</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <dl>
-          <dt>Strong growth</dt><dd>70 or more.</dd>
-          <dt>Solid growth</dt><dd>50 to 69.</dd>
-          <dt>Weaker growth</dt><dd>Under 50.</dd>
-          <dt>Speculative</dt><dd>Sales under $100M a year, or operating losses bigger than sales, whatever the score.</dd>
-        </dl>
-        <h3>Panel verdict</h3>
-        <p>Five AI judges with different outlooks read the same evidence. Each gives a score from 1 to 5 for the whole picture: the business, its finances, the share price and the risks. 5 means strong on nearly everything, 3 is evenly balanced and 1 is close to a gamble. The panel score is their average.</p>
-        <p>They judge the top 12 and the watchlist about twice a month, so a company that has just joined may have no verdict. All five are the same kind of AI working from the same evidence, so when they agree it isn't proof. Their scores haven't been tested against share returns.</p>
-        <h3>What this can't tell you</h3>
-        <ul>
-          <li>Growth includes companies they bought and one-off payments, such as a drug partner's milestone. The scan can't separate these out, so check the latest results.</li>
-          <li>Banks, insurers, property companies, and companies known to be being bought are left out. So are most foreign companies, which don't file quarterly reports.</li>
-          <li>Industries come from the SEC's own codes, which can be broad or dated.</li>
-          <li>Some companies have a research note, written with AI. Notes and the prices in them are written on a date and don't update themselves. The live charts do.</li>
-          <li>Price to sales uses the shares listed on the latest filing. It leaves out shares that staff or lenders can still claim, so the real figure can be higher.</li>
-        </ul>
-      </div>
-    </div>
+    <details class="fold"><summary>Growth score</summary>
+      <p>Each weekday the site reads the latest quarterly sales of every company that files with the SEC. It keeps those listed on NYSE or Nasdaq with sales of at least $25M a quarter, growing at least 20% in each of the last two quarters and over the past year. The same quarter a year ago must have been at least $10M, so growth isn't from almost nothing.</p>
+      <p>Those get a growth score out of 100. It covers growth and margins only, and knows nothing about price, debt or cash. The 12 best make the fastest growers list, with at most three from one industry. They need at least three of the four measures below, and publicly held shares worth $300M or more where that is reported.</p>
+      <table class="plain"><thead><tr><th>What counts</th><th>Points</th><th>Full marks at</th></tr></thead><tbody>
+        <tr><td>Sales growth on a year ago</td><td>40</td><td>80%</td></tr>
+        <tr><td>Growth speeding up on last quarter</td><td>20</td><td>20 points faster</td></tr>
+        <tr><td>Gross margin</td><td>20</td><td>80%</td></tr>
+        <tr><td>Operating margin improving on a year ago</td><td>20</td><td>20 points better</td></tr>
+      </tbody></table>
+      <p>70 or more is Strong growth, 50 to 69 is Solid growth and under 50 is Weaker growth. Speculative means sales under $100M a year, or operating losses bigger than sales, whatever the score.</p>
+    </details>
+    <details class="fold"><summary>Panel score</summary>
+      <p>Seven AI judges with different outlooks read the same evidence. Each gives a score from 1 to 5 for the whole picture: the business, its finances, the share price and the risks. 5 means strong on nearly everything, 3 is evenly balanced and 1 is close to a gamble. The panel score is their average. Where scores tie, the company with fewer cash and debt warnings comes first, then the one with the lower price for its sales.</p>
+      <p>They judge about 30 companies about twice a month: the fastest growers list, the next best growth scores and the watchlist. A company that has just joined may have no verdict. All seven are the same kind of AI working from the same evidence, so when they agree it isn't proof.</p>
+    </details>
+    <details class="fold"><summary>Cash and debt warnings</summary>
+      <p><strong>Using up cash:</strong> operations lose cash, and what's left would last less than two years at that pace. <strong>Heavy debt:</strong> debt after cash is more than four years of the cash its operations bring in, or they bring in none. <strong>Spends more than it brings in:</strong> operations bring in cash, but spending on equipment and buildings is at least a quarter more than that.</p>
+      <p>A company can lose money without a warning if it has enough cash for more than two years.</p>
+      <p>These come from standard labels in SEC filings. Some companies label their debt in their own way, so a missing figure doesn't mean there is none.</p>
+    </details>
+    <h3>What this can't tell you</h3>
+    <ul class="limits">
+      <li>Growth includes companies they bought and one-off payments, such as a drug partner's milestone. The scan can't separate these out, so check the latest results.</li>
+      <li>Banks, insurers, property companies, and companies known to be being bought are left out. So are most foreign companies, which don't file quarterly reports.</li>
+      <li>Industries come from the SEC's own codes, which can be broad or dated.</li>
+      <li>Some companies have a research note, written with AI. Notes and the prices in them are written on a date and don't update themselves. The live charts do.</li>
+      <li>"Latest quarter ×4" under price to sales means the company hasn't filed a full year, so its latest quarter is counted four times. That flatters fast growers.</li>
+      <li>Price to sales uses the shares listed on the latest filing. It leaves out shares that staff or lenders can still claim, so the real figure can be higher.</li>
+    </ul>
     <div class="finding">
     <h3 id="tested">Does a high growth score mean a better stock?</h3>
     <p>No. The growth score was tested on a random sample of US companies from 2011 to 2026, using only the filings that were public on each date. A higher score didn't go with better share returns over the next three or twelve months. High scorers also had bigger swings, both up and down.</p>

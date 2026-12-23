@@ -1,7 +1,8 @@
 # Outlook
 
 A website that scans US-listed companies' SEC filings each weekday and features the
-fastest growers, alongside your own watchlist. It has no build step and needs no API keys.
+fastest growers, alongside your own watchlist. Seven AI judges rank about 30 of them on the
+whole picture. It has no build step and needs no API keys.
 
 This is research, not financial advice.
 
@@ -17,9 +18,11 @@ Then open http://localhost:8000.
 
 | Part | Source | Updates |
 |---|---|---|
-| The top 12, industry trends, scores, and the points for and against | SEC filings, through `scripts/update.py` | Every weekday |
+| Fastest growers, industry trends, growth scores, cash and debt, and who joined or left | SEC filings, through `scripts/update.py` | Every weekday |
 | Price charts and today's movers | TradingView's embed widgets | Live |
-| Panel verdicts | `site/data/panel.json`, from five AI judges | Only when the panel is run. A company with newer results than its verdict says so |
+| Best overall, and the panel's verdicts | `site/data/panel.json`, from seven AI judges | Only when the panel is run. A company with newer results than its verdict says so |
+| Track record | `site/data/record.json`: every panel score and share price, one entry per review | Only when the panel is run |
+| Each day's top 12 | `site/data/history.json` | Every weekday, on the live site |
 | Research notes, and the prices and targets in them | `site/data/notes.json`, written by hand | Only when edited. A note older than 21 days says so on the page |
 
 Run the scan yourself (about three minutes, paced to stay inside SEC's limits):
@@ -27,6 +30,10 @@ Run the scan yourself (about three minutes, paced to stay inside SEC's limits):
 ```bash
 python3 scripts/update.py
 ```
+
+The workflow can't write to this repository, so new days of `history.json` live only on the
+published site. Every run copies them forward first, and stops if it can't read them. Commit
+the file now and then as a backup: `python3 scripts/update.py --history-only` fetches it.
 
 ## Change what it follows
 
@@ -51,20 +58,28 @@ copy an entry in `site/data/notes.json` and give every claim a `source`.
 
 ## The panel of judges
 
-The growth score ignores price, debt and cash, so five AI judges also score the top 12 and
-the watchlist from 1 to 5 on the whole picture. `config/judges.json` holds each judge's
-outlook and the brief they all get.
+The growth score ignores price, debt and cash, so seven AI judges also score about 30
+companies from 1 to 5 on the whole picture: the top 12, the next best growth scores (`POOL`
+in `scripts/update.py`) and the watchlist. `config/judges.json` holds each judge's outlook
+and the brief they all get.
 
-1. Write or refresh the research notes first. The judges read them, and prices come from them.
+1. Write or refresh the research notes first, one for every company in `judged` and
+   `yourPicks` in `site/data/fundamentals.json`. Take all prices from the same day's close.
 2. `python3 scripts/panel.py evidence DIR` gathers the figures from SEC filings into one file.
-3. Give each of five separate AI sessions the brief, one outlook and that file. None should
-   see another's answer. They write `DIR/judge1.json` to `DIR/judge5.json`.
+3. Give each of seven separate AI sessions the brief, one outlook and that file. None should
+   see another's answer. They write `DIR/judge1.json` to `DIR/judge7.json`.
 4. Check their figures and quotes, then sum up each company in one sentence in
    `DIR/verdicts.json`.
-5. `python3 scripts/panel.py publish DIR` checks nothing is missing and writes the site's file.
+5. Put that day's closing prices in `DIR/prices.json`, for SPY (a fund that tracks the S&P 500)
+   and every company ever judged: `python3 scripts/panel.py tracked` lists them. The top of
+   `scripts/panel.py` shows the format, including splits and companies that were bought.
+6. `python3 scripts/panel.py publish DIR` checks nothing is missing, asks for a reason for any
+   score that moved by 0.4 or more, and writes the panel and the track record.
 
 The judges are the same kind of AI reading the same evidence, so agreement isn't proof. Their
-scores haven't been tested against share returns.
+scores haven't been tested against share returns. The track record is there to test them, and
+needs a year or more. Adding or removing a judge makes new scores harder to compare with old
+ones. Don't change past entries or drop companies that did badly.
 
 ## Scoring
 
