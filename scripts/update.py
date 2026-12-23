@@ -43,6 +43,7 @@ OPERATING_CASH = ["NetCashProvidedByUsedInOperatingActivities",
                   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]
 CAPEX = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
          "PaymentsToAcquireOilAndGasPropertyAndEquipment", "PaymentsToExploreAndDevelopOilAndGasProperties"]
+SOFTWARE = ["PaymentsToDevelopSoftware", "PaymentsToAcquireSoftware", "PaymentsForSoftware"]
 CASH = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"]
 INVESTMENTS = ["MarketableSecuritiesCurrent", "ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
                "OtherShortTermInvestments", "HeldToMaturitySecuritiesCurrent"]
@@ -58,7 +59,7 @@ DEBT_LATER = ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"
 DEBT_NOW = ["DebtCurrent", "LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent",
             "ConvertibleNotesPayableCurrent", "ConvertibleDebtCurrent", "NotesPayableCurrent", "LoansPayableCurrent",
             "LinesOfCreditCurrent"]
-MONEY = OPERATING_CASH + CAPEX + CASH + INVESTMENTS + DEBT_TOTAL + DEBT_LATER + DEBT_NOW
+MONEY = OPERATING_CASH + CAPEX + SOFTWARE + CASH + INVESTMENTS + DEBT_TOTAL + DEBT_LATER + DEBT_NOW
 
 
 def get(path):
@@ -474,8 +475,14 @@ def money(gaap, end):
     cash = next((v for c in CASH if (v := on(gaap, [c], end)) is not None), None)
     made, months = flow(gaap, OPERATING_CASH, end)
     spent, spent_months = flow(gaap, CAPEX, end)
+    # Software has its own line next to equipment. "Productive assets" usually covers both already.
+    software, software_months = flow(gaap, SOFTWARE, end)
+    if spent is None or software_months != spent_months or flow(gaap, ["PaymentsToAcquireProductiveAssets"], end)[0] is not None:
+        software = None
+    spent = spent if not software else spent + software
     return {"cash": None if cash is None else cash + (on(gaap, INVESTMENTS, end) or 0), "debt": debt(gaap, end),
-            "fromOperations": made, "months": months, "capex": spent if spent_months == months else None}
+            "fromOperations": made, "months": months, "capex": spent if spent_months == months else None,
+            "software": bool(software) and spent_months == months}
 
 
 def money_points(c):
@@ -490,7 +497,7 @@ def money_points(c):
         down.append(f"It is using up cash: operations took {usd(-made)} {span}, and it has {usd(cash)} left.")
     elif year > 0 and spent and spent > 1.25 * made:
         flags.append("spending")
-        down.append(f"It spends more than it brings in: {usd(spent)} on equipment and buildings {span}, against {usd(made)} from operations.")
+        down.append(f"It spends more than it brings in: {usd(spent)} on {'equipment, buildings and software' if c.get('software') else 'equipment and buildings'} {span}, against {usd(made)} from operations.")
     if owed and owed > 25e6 and (owed - cash > 4 * year if year > 0 else owed > 1.25 * cash):
         flags.append("debt")
         down.append(f"Its debt is heavy: {usd(owed)}, against {usd(cash)} in cash"

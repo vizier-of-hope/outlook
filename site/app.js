@@ -144,7 +144,8 @@
     const p = panel.companies[c.ticker];
     if (!p) return [];
     return [h("h3", {}, "What each judge said"),
-      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.`),
+      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.${panel.manager ? " A separate AI manager checked the notes and verdicts, but doesn't score." : ""}`),
+      p.split && h("p", { class: "split" }, h("strong", {}, "Why they disagree: "), p.split),
       h("ul", { class: "judges" }, panel.judges.map((j, i) => h("li", {},
         h("b", { "aria-label": `${p.scores[i]} of 5` }, String(p.scores[i])),
         h("div", {}, h("strong", {}, j.name), h("span", {}, ` ${j.asks}`), h("p", {}, p.said[i])))))];
@@ -167,7 +168,7 @@
       fact("Cash", m.cash, m.flags.includes("cash") ? `about ${Math.round(m.cash / -m.fromOperations * m.months)} months' worth at the past year's pace` : "with short-term investments", m.flags.includes("cash")),
       fact("Debt", m.debt, m.flags.includes("debt") ? "heavy for its cash flow" : "borrowed money", m.flags.includes("debt")),
       fact("Cash from operations", m.fromOperations,
-        `past ${m.months} months${m.capex ? `, before ${money(m.capex)} on equipment and buildings` : ""}`, m.fromOperations < 0 || m.flags.includes("spending"))];
+        `past ${m.months} months${m.capex ? `, before ${money(m.capex)} on ${m.software ? "equipment, buildings and software" : "equipment and buildings"}` : ""}`, m.fromOperations < 0 || m.flags.includes("spending"))];
   }
 
   // Sourced research points are objects; points worked out from the filings are strings.

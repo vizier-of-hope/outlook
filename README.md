@@ -73,10 +73,19 @@ and the brief they all get.
 5. Put that day's closing prices in `DIR/prices.json`, for SPY (a fund that tracks the S&P 500)
    and every company ever judged: `python3 scripts/panel.py tracked` lists them. The top of
    `scripts/panel.py` shows the format, including splits and companies that were bought.
-6. `python3 scripts/panel.py publish DIR` checks nothing is missing, asks for a reason for any
-   score that moved by 0.4 or more, and writes the panel and the track record.
+6. `python3 scripts/panel.py review DIR` gathers everything into `DIR/review.json` for the
+   manager: one more separate AI session, using the `manager` brief in `config/judges.json`. It
+   checks the notes, verdicts and judges' answers against the filings and their sources, and
+   writes `DIR/manager.json`. It doesn't score companies or change a score. If a judge
+   misread a fact and it mattered, that judge scores the company again. If the evidence itself
+   was wrong or incomplete, all seven do, from one identical message.
+7. Fix what it found, run `review` again and have the manager check the changes, until it has
+   cleared every company.
+8. `python3 scripts/panel.py publish DIR` checks nothing is missing, asks for a reason for any
+   score that moved by 0.4 or more, and writes the panel and the track record. It stops if the
+   manager hasn't cleared a company, or if its text, links or scores changed afterwards.
 
-The judges are the same kind of AI reading the same evidence, so agreement isn't proof. Their
+The judges and the manager are the same kind of AI, so agreement isn't proof. Their
 scores haven't been tested against share returns. The track record is there to test them, and
 needs a year or more. Adding or removing a judge makes new scores harder to compare with old
 ones. Don't change past entries or drop companies that did badly.

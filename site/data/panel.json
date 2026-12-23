@@ -30,6 +30,7 @@
    "asks": "Are the sales and profit as good as they look?"
   }
  ],
+ "manager": true,
  "companies": {
   "URGN": {
    "quarterEnd": "2026-09-30",
@@ -52,6 +53,7 @@
     "Its new bladder cancer drug has passed the hard part, approval, and is selling fast, but one drug, $200M of debt and slow customer payments leave little room for error.",
     "Last quarter's loss was tiny, but $93.5M of cash went out in nine months. Unpaid customer bills rose sixfold, which can be normal after a launch but needs collecting."
    ],
+   "split": "Some judges give most weight to a fast-selling new drug at a modest price, others to how quickly cash is going out, the $200M of debt and customers' unpaid bills.",
    "was": null,
    "why": null
   },
@@ -70,12 +72,13 @@
    "said": [
     "Attruby is a real success, but its growth is slowing, losses continue and debts are heavy, while the price already assumes much more success.",
     "Its heart drug is a real success, but the price already assumes years of strong growth while sales gains slow, cash flows out and debts are large.",
-    "Its heart drug is a real success, but debts are far larger than its cash, it still loses money, and the price is about 19 times yearly sales.",
+    "Its heart drug is a real success, but debts are far larger than its cash, it still loses money, and the price is about 18 times yearly sales.",
     "The heart drug is real, but the latest jump was a one-off payment, underlying growth is slowing, and debts are large. The newer drugs have to deliver.",
     "Its heart drug is a real success and a second drug was just approved, but growth is slowing, it still loses money and it owes far more than it has.",
     "A successful heart drug plus a new approval beats what most drug makers achieve, but heavy debt and a full price leave little cushion if the heart drug keeps slowing.",
     "Heart drug sales are real and growing on their own, but a $75M one-off payment helped last quarter, and it still lost $373M in nine months with heavy debt."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -100,6 +103,7 @@
     "Its newer satellites are working and image sales have doubled, but lumpy contracts, a shrinking order book and debt slightly above its cash keep this evenly balanced.",
     "The core image business has grown by itself, but last quarter's profit came from an accounting gain, and it lost $25.9M on operations over nine months."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -118,12 +122,13 @@
    "said": [
     "A profitable seller of rare disease drugs that brings in cash and owes little; the catch is a full price for growth that was partly bought.",
     "A growing, truly profitable business with more cash than debt, at a price that is full but not extreme if its latest growth proves to be its own.",
-    "It's profitable, brings in cash and owes little, but nearly all sales go through one pharmacy and the price is about 15 times yearly sales.",
+    "It's profitable, brings in cash and owes little, but nearly all sales go through one pharmacy and the price is about 14 times yearly sales.",
     "A small, fast-growing company that makes real cash, but an unknown share of the growth was bought, and the price already pays for much of the success.",
     "Sales have doubled, profit is healthy and it has more cash than debt, but the price is full and nearly all sales go through one pharmacy.",
     "Rare-disease drugs face few rivals, and it sells several at a healthy profit with little debt, so it avoids the usual drug-maker traps, though the price already expects more growth.",
     "Profit is backed by cash, and customer bills are growing slower than sales. But a one-time gain lifted profit, and it doesn't say how much growth was bought."
    ],
+   "split": "Higher scorers weigh several profitable rare-disease drugs, real cash and little debt, while lower scorers weigh the full price, one pharmacy handling 94% of sales and growth that was partly bought.",
    "was": null,
    "why": null
   },
@@ -148,12 +153,13 @@
     "Moon missions depend on few contracts and risky launches, and its original business barely grew while losses more than doubled, so the big purchase must now prove itself.",
     "Nearly all the growth was bought: the original business grew about 3%. Losses widened and cash is still going out, though the order book is large."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "SPCX": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Strong rocket and internet businesses. But it is spending huge sums on AI, and the price already assumes that will pay off.",
+   "verdict": "A fast-growing, profitable internet business, and a rocket business that still loses money. It is spending huge sums on AI, and the price assumes that will pay off.",
    "scores": [
     2,
     2,
@@ -172,6 +178,7 @@
     "It has what most space companies lack, its own rockets and a fast-growing internet service, but the price also needs a hugely expensive move into AI computing to succeed.",
     "Last quarter made a real operating profit and customers pay quickly. But stock pay is large, spending far exceeds the cash coming in, and the price assumes a great deal."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -196,6 +203,7 @@
     "It has a profitable treatment, plenty of cash and no debt, but the cancer is rare, so there are few patients and no strong second product to lean on.",
     "The cleanest accounts here: more cash than profit, no debt, no sign of bought growth, and a moderate price. It relies on one product and forecasts a smaller next quarter."
    ],
+   "split": "Higher scorers weigh clean accounts, plenty of cash and no debt, while the lowest scorer weighs one unusually strong quarter, a lower sales forecast for the next one and dependence on one treatment.",
    "was": null,
    "why": null
   },
@@ -220,6 +228,7 @@
     "Memory shortages end when makers catch up and prices drop, and prices have started falling while profit is near a level this industry has rarely, if ever, kept.",
     "The profit is genuine and arrives as cash, with little stock pay and no debt found. But it rests on high memory prices that have started to fall."
    ],
+   "split": "Higher scorers weigh profits that arrive as cash, no debt found and a low price, while lower scorers weigh the shortage behind those profits and memory prices that are already falling.",
    "was": null,
    "why": null
   },
@@ -244,6 +253,7 @@
     "Timing chips are hard to swap out once designed in and its own growth is strong, but AI customers can cut orders suddenly and the price leaves little room.",
     "Sales more than doubled even without the business it bought. But profit almost disappears once stock pay and purchase costs count, and customer bills grew much faster than sales."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -268,12 +278,13 @@
     "Tanker rates always come back down from peaks like this, but it owns ships with resale value and has kept debt low, so it should cope with a fall.",
     "Mostly clean accounts, with tiny stock pay and bills rising in line with sales. But profit includes a ship-sale gain and rests on shipping rates that can fall quickly."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "AMBQ": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Sales have doubled, and it has plenty of cash. But its losses haven't shrunk, and customers' unpaid bills are growing faster than sales.",
+   "verdict": "Sales have doubled, and it has plenty of cash. But its loss on operations hasn't shrunk, and customers' unpaid bills are growing faster than sales.",
    "scores": [
     3,
     3,
@@ -285,13 +296,14 @@
    ],
    "said": [
     "Its growth is its own and it has plenty of cash, but sales were shrinking a year ago, it still loses money, and it isn't cheap.",
-    "Sales have doubled and cash equals about 30% of its market value, but losses haven't shrunk and it has paid its way by selling new shares.",
+    "Sales have doubled and cash equals about 30% of its market value, but its loss on operations hasn't shrunk and much of that cash came from selling new shares.",
     "Its cash would last for years and it has no debt found, but it's small, still loses money, and is priced at about 10 times yearly sales.",
-    "Growth looks like its own and cash is ample, but doubling sales hasn't reduced the loss, and new shares paid for the cushion.",
-    "Sales have doubled and it has plenty of cash with no debt found, but losses haven't shrunk and the price is about 10 times yearly sales.",
-    "It has the cash to keep going for years, but small chip makers need scale to earn money, and doubling sales hasn't made its losses any smaller.",
-    "Cash is plentiful, with no debt or bought growth found. But it loses as much as a year ago, and customers' unpaid bills are growing faster than sales."
+    "Growth looks like its own and cash is ample, but doubling sales hasn't cut the loss on operations, and most of that cash came from selling new shares.",
+    "Sales have doubled and it has plenty of cash with no debt found, but its $10.0M loss on operations hasn't shrunk and it costs about 10 times yearly sales.",
+    "It has the cash to keep going for years, but small chip makers need scale to earn money, and doubling sales hasn't reduced its loss on operations.",
+    "Cash is plentiful, with no debt or bought growth found, but sales doubled without shrinking the $10.0M quarterly operating loss, and customers' unpaid bills grew faster than sales."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -316,6 +328,7 @@
     "Aircraft need repairs in good times and bad, and its own growth is healthy, but it has bought a lot quickly and little profit has become cash.",
     "It is profitable and its own growth is decent. But most growth was bought, debt has more than tripled, and little of the profit has arrived as cash."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -340,6 +353,7 @@
     "A new cancer drug is selling fast and there's no debt, but it lost a patent case over its biggest seller and the next FDA decision could disappoint.",
     "The accounts look clean: no debt found, more cash than profit, and bills in step with sales. But profit is uneven, and patent and FDA decisions hang over it."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -358,12 +372,13 @@
    "said": [
     "A good chip maker with fast growth of its own, but at 33 times sales with little profit, the price needs years of near-perfect results.",
     "Most of its rapid growth is its own, but about 33 times sales with very small profit means a great deal of future success is already paid for.",
-    "Its own chips are selling very well and bring in good cash, but it has just borrowed $875M and is priced at about 33 times yearly sales.",
+    "Its own chips are selling very well and bring in good cash, but it still owes $875M for a purchase and is priced at about 33 times yearly sales.",
     "Growth is mostly its own and very fast, but the shares cost about 23 times the current sales pace, above the average target, with little reported profit.",
     "Sales are growing quickly and mostly on its own, but with small profits, a large new loan and a price about 33 times yearly sales, little can go wrong.",
     "These are respected chips with strong growth of their own, but this industry swings hard and the price, about 33 times yearly sales, needs years without a slump.",
     "Growth is mostly its own and brings in cash, but stock pay is nearly a fifth of sales, reported profit is tiny, and the price already assumes far more."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -388,6 +403,7 @@
     "Its approved skin cancer treatment is growing, but it costs far more to supply than most drugs, and the hoped-for step into lung cancer has disappointed.",
     "Customer bills aren't outrunning sales, and there's no sign of bought growth. But it still loses a lot, and it has been selling new shares to pay for that."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -412,12 +428,13 @@
     "AI optical chips have finally given it a fast-growing product at a more modest price than its peers, but much larger rivals want the same orders and cash is thin.",
     "Growth has brought operating profit, and bills and stock grew slower than sales. But stock pay is heavy, and it lost money and used cash over nine months."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "ALAB": {
    "quarterEnd": "2026-09-30",
-   "verdict": "The strongest growth here that it didn't buy, with real profit and no debt. But one customer brings in half of sales, and the price is steep.",
+   "verdict": "Fast growth that it didn't buy, with real profit and no debt. But one customer brings in half of sales, and the price is steep.",
    "scores": [
     4,
     3,
@@ -436,6 +453,7 @@
     "The strongest chip business here, profitable, debt-free and growing mostly on its own, but in this industry a single huge customer can redesign its systems or make the parts itself.",
     "Strong growth, profit and cash with no debt found. But customer bills and unsold stock grew much faster than sales, one customer dominates, and the price is high."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -460,6 +478,7 @@
     "Local TV is slowly losing viewers and this is an election-year peak, so $11.4B of debt and an unresolved court fight matter more than the low price.",
     "Cash is strong and stock pay is small. But most growth was bought, election advertising supplied most of the rest, debt is heavy, and a court battle continues."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -484,30 +503,32 @@
     "The business is close to the best that software gets, but at 68 times yearly sales the price leaves no room for customers to slow their spending.",
     "Among the best accounts here: more cash than profit, no debt found, hardly any new shares. But at 68 times yearly sales, the price already assumes years of success."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "RPAY": {
    "quarterEnd": "2026-09-30",
-   "verdict": "It bought nearly all its growth, still loses money, and owes more than twice what its shares are worth.",
+   "verdict": "It bought most of its growth, still loses money, and had no cash left after this year's spending to cut debts worth more than twice its shares.",
    "scores": [
+    1,
     2,
     2,
-    2,
-    2,
+    1,
     2,
     2,
     2
    ],
    "said": [
-    "Its sales growth was bought, its main business is flat, and it owes more than twice what its shares are worth, though it does bring in cash.",
-    "It is cheap against the cash it brings in, but its main business is barely growing, it makes almost no profit, and debt is over twice its market value.",
-    "It brings in steady cash and looks cheap, but its main business is flat and its debt is more than twice the value of its shares.",
-    "The growth was bought with debt, and the original main business has stalled. It does bring in cash and the price is very low, which stops it scoring lowest.",
-    "The shares look cheap, but its main business is barely growing, it owes more than twice what its shares are worth, and it cut its own growth forecast.",
-    "Payment processing is crowded and its main business is barely growing, so it borrowed to buy sales, though the cash it brings in is large next to its small value.",
-    "Buying KUBRA supplied almost all the growth, and it still reports a loss. Cash from operations is positive, but debt is more than twice what the shares are worth."
+    "Most of its growth was bought or came from election spending, its main business is flat, it loses money, and debt is more than twice its shares' value.",
+    "The price is low against sales and operations bring in cash, but most growth was bought or election-driven, operating profit is tiny, and debt is over twice its market value.",
+    "After this year's spending, nothing was left to reduce a debt over twice its share value, while most of its growth was bought and its main business is flat.",
+    "Most growth was bought and most of the rest came from election spending, no cash was left after spending this year, and debt is over twice its market value.",
+    "The shares look cheap, but most growth was bought or came from election spending, the main business is barely growing, and debt is over twice the shares' value.",
+    "Payment processing is crowded, its main business is barely growing, election money usually fades, and it owes over twice what its shares are worth, so several things must go right.",
+    "Most of its growth was bought, election spending drove much of the rest, it still loses money, and debt is over twice what its shares are worth."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -532,12 +553,13 @@
     "Renting out AI computers means borrowing for machines that age quickly, and it depends on two customers, constant new loans and AI demand that never pauses.",
     "Sales growth is real, but interest far exceeds what the business earns and equipment spending is about four times the cash coming in. It depends on lenders staying willing."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "ALGT": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Most of the growth came from buying another airline. Debt is heavy, and fuel costs pushed last quarter into a loss.",
+   "verdict": "Most of the growth came from buying another airline. Debt is heavy, fuel costs have jumped, and it lost money last quarter.",
    "scores": [
     2,
     2,
@@ -556,12 +578,13 @@
     "Airlines rarely control their two biggest swings, fuel and fares, and it is absorbing a rival with $2.9B of debt just as fuel costs jump.",
     "Most growth came from buying Sun Country. Reported profit is thin, debt is heavy, and cash from operations doesn't cover spending on equipment."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "GRNT": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Its wells bring in good cash, but it spends slightly more than that. Most of the growth came from higher oil and gas prices.",
+   "verdict": "Its wells bring in good cash, but it spends more than that. Most of the growth came from higher oil and gas prices.",
    "scores": [
     2,
     3,
@@ -580,6 +603,7 @@
     "Nobody controls oil and gas prices, and it is spending more than it brings in while prices are high, which is when producers should be building a cushion.",
     "Operations earn real cash, and price-protection deals explain last quarter's loss. But growth is mostly higher oil and gas prices, and spending exceeds the cash coming in."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -604,12 +628,13 @@
     "Online course companies struggle to keep paying learners, and free AI tools make that harder, so even a big cash pile only buys time while sales shrink.",
     "Take away the Udemy purchase and sales are shrinking. The profit it forecasts leaves out large costs, though it has plenty of cash and no borrowings."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "SEI": {
    "quarterEnd": "2026-09-30",
-   "verdict": "It sells power that data centers need now, on long contracts. But much of its growth may have been bought, with borrowed money, and it leans on one customer.",
+   "verdict": "It sells power that data centers need now, on long contracts. But it bought most of last quarter's growth, mainly with new shares, borrows heavily, and leans on one customer.",
    "scores": [
     3,
     2,
@@ -628,6 +653,7 @@
     "Data centers need power sooner than the grid can supply it, and long contracts help, but one dominant customer and heavy borrowing for equipment are serious weak spots.",
     "It earns a profit and good cash, but much of last quarter's jump may have been bought. Spending is about three times the cash coming in, and one customer dominates."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -652,6 +678,7 @@
     "This was a windfall from old, cheap tungsten, not better tools, and the same effect can turn into losses if metal prices fall while expensive stock sits on the shelves.",
     "Most of last quarter's profit came from selling products made with cheaper tungsten. Meanwhile unsold stock nearly tripled, operations used $201M of cash, and debt rose."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -676,6 +703,7 @@
     "The hardest step for a new heart test is getting insurers to pay and doctors to change habits, and use is growing faster, but losses and a high price remain.",
     "Growth is steady, with no loans and no sign of bought sales. But the loss barely improved, stock pay is sizeable, and the price is high for its sales."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
@@ -697,15 +725,16 @@
     "It has years of cash and steady growth, but it lost $130M last year and the price, about 19 times yearly sales, already assumes much better.",
     "Its growth is genuine and losses are narrowing, but at about 19 times yearly sales the price already pays for far more than its forecast promises.",
     "Growth is steady and it has plenty of cash, but it lost $130.2M last year and costs about 19 times yearly sales, a lot for 22% growth.",
-    "Growth is steady and cash is ample, but losses are large, the price is steep, and nothing provided says what it sells, so its industry risks are hard to judge.",
+    "Supplying custom DNA to labs and drug makers avoids betting on any one drug, but research budgets swing, losses are large and the price is steep for 22% growth.",
     "Growth is steady and cash is ample, but it still lost $130M last year, unsold stock grew faster than sales, and the price is steep for 22% growth."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "QNT": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Quantum computing may matter one day. But sales are tiny, losses are huge, and the price is nearly 600 times sales.",
+   "verdict": "Quantum computing may matter one day. But sales are tiny, losses are huge, and the price is about 570 times sales.",
    "scores": [
     1,
     1,
@@ -717,19 +746,20 @@
    ],
    "said": [
     "An early-stage company with plenty of cash but tiny sales and huge losses; at nearly 600 times sales, the price rests on sales that don't exist yet.",
-    "A $17.2B value rests on $29.3M of yearly sales and very large losses, so even with plenty of cash the price depends almost entirely on hope.",
+    "A $16.7B value rests on $29.3M of yearly sales and very large losses, so even with plenty of cash the price depends almost entirely on hope.",
     "It has plenty of cash, but hardly any sales, very large losses and a price near 600 times sales, so almost everything rests on hope.",
     "A gamble on a distant future: the price is nearly 600 times tiny, uneven sales, and losses are very large. Its big cash pile buys time, not proof.",
-    "A promising technology with plenty of cash, but with tiny sales, very large losses and a price near 590 times yearly sales, the outcome is close to a guess.",
+    "A promising technology with plenty of cash, but with tiny sales, very large losses and a price about 570 times yearly sales, the outcome is close to a guess.",
     "Nobody yet knows when quantum computing will earn real money, and a price of nearly 600 times yearly sales treats success as almost certain.",
     "The technology may be promising, but sales are tiny and fell over nine months. Losses are huge, and the price is nearly 600 times yearly sales."
    ],
+   "split": null,
    "was": null,
    "why": null
   },
   "NTSK": {
    "quarterEnd": "2026-10-31",
-   "verdict": "Sales grow steadily in a field customers rarely cut. But losses are large, growth is easing, and the price is high.",
+   "verdict": "Sales grow steadily and mostly repeat each year. But losses are large, growth is easing, and the price is high.",
    "scores": [
     2,
     2,
@@ -748,6 +778,7 @@
     "Security software is among the last things companies cut, but the field is crowded with bigger rivals, and it pairs slowing growth and large losses with a very high price.",
     "Sales are growing steadily and little cash is going out. But that is partly because staff are paid heavily in shares. Losses are large and the price is high."
    ],
+   "split": null,
    "was": null,
    "why": null
   }

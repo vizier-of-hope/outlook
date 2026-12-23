@@ -22,7 +22,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/0001581280/000158128026000053/twst-2026930xex991.htm"
    },
    {
-    "text": "It broke even for the first time on its own adjusted measure, which leaves out large costs such as stock pay.",
+    "text": "It broke even last quarter on its own adjusted measure, which leaves out large costs such as stock pay.",
     "source": "https://www.investing.com/news/company-news/twist-bioscience-fy2026-q4-slides-ebitda-milestone-stock-drops-19-93CH-5022298"
    }
   ],
@@ -36,23 +36,23 @@
     "source": "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
    },
    {
-    "text": "It swings hard: down from a 52-week high of $219.71 in October to $98.34 in mid-December.",
+    "text": "It swings hard: it has traded as high as $219.71 in the past year, against $126.08 on December 22.",
     "source": "https://6ix.com/stock/nasdaq-twst/twist-bioscience-corp"
    }
   ]
  },
  "QNT": {
   "researched": "2026-12-23",
-  "read": "It builds quantum computers, a promising technology that is still being proven. It has plenty of cash and very little in sales. The headline growth flatters it: over nine months, sales actually fell. The price is nearly 600 times sales, and its biggest owner is free to sell.",
+  "read": "It builds quantum computers, a promising technology that is still being proven. It has plenty of cash and very little in sales. The headline growth flatters it: over nine months, sales actually fell. The price is about 570 times sales, and its biggest owner is free to sell.",
   "price": {
    "value": 62.96,
    "asOf": "2026-12-22",
    "source": "https://www.tradingview.com/symbols/NASDAQ-QNT/"
   },
   "marketCap": {
-   "value": 17200000000,
-   "note": "all share classes",
-   "source": "https://robinhood.com/us/en/stocks/QNT/"
+   "value": 16735000000.0,
+   "note": "shares on the latest filing, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
   },
   "target": {
    "value": 63.82,
@@ -77,16 +77,12 @@
     "also": "https://www.atlaspeakresearch.com/report/9c1600"
    },
    {
-    "text": "It lost $133M on operations last quarter, on about $9M of sales. Over nine months it lost $765M, including $485M of pay in shares.",
+    "text": "It lost $133M on operations last quarter, on about $9M of sales. Over nine months it lost $765M on operations, including $485M of pay in shares.",
     "source": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
    },
    {
     "text": "About 127M shares, nearly all Honeywell's, were registered in December for possible sale, just after the post-listing lock-up ended.",
     "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026077513/qnt-20261204.htm"
-   },
-   {
-    "text": "The shares had already climbed 92% in a month by December 18.",
-    "source": "https://www.gurufocus.com/news/9264341/qnt-stock-jumps-13-as-quantinuum-extends-rally"
    }
   ]
  },
@@ -166,15 +162,16 @@
  },
  "MXL": {
   "researched": "2026-12-23",
-  "read": "It sells chips that move data inside AI data centers. Sales are rising fast, but it lost $14.5M over nine months, owes twice the cash it holds, and has a very jumpy share price.",
+  "read": "It sells chips that move data inside AI data centers. Sales are rising fast, but it lost $14.5M over nine months and owes twice the cash it holds.",
   "price": {
    "value": 48.47,
    "asOf": "2026-12-22",
    "source": "https://www.tradingview.com/symbols/NASDAQ-MXL/"
   },
   "marketCap": {
-   "value": 4309000000.0,
-   "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
+   "value": 4411000000.0,
+   "source": "https://www.sec.gov/Archives/edgar/data/1288469/000128846926000061/mxl-20260930.htm",
+   "note": "shares on the latest filing, at this price"
   },
   "target": {
    "value": 87.78,
@@ -192,19 +189,16 @@
    }
   ],
   "against": [
+   "Operations used $17.7M of cash in nine months, and pay in shares came to $67.3M.",
    {
-    "text": "Wells Fargo cut its target from $70 to $50 on December 17, so the average target may be out of date.",
+    "text": "Wells Fargo cut its target to $50 on December 17, so the average target may be out of date.",
     "source": "https://baseballnewssource.com/2026/12/17/maxlinear-nasdaqmxl-stock-price-target-lowered-at-wells-fargo-company/11386023.html"
-   },
-   {
-    "text": "Its beta is 4.04, meaning it has tended to move about four times as much as the market.",
-    "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
    }
   ]
  },
  "SEI": {
   "researched": "2026-12-23",
-  "read": "It rents out power plants to data centers that cannot wait for the grid. It has long contracts and makes a profit. But much of the latest growth may have been bought, it is borrowing heavily to expand, and it leans on one customer.",
+  "read": "It rents out power plants to data centers that cannot wait for the grid. It has long contracts and makes a profit. But most of the latest growth was bought, it is borrowing heavily to expand, and it leans on one customer.",
   "price": {
    "value": 69.17,
    "asOf": "2026-12-22",
@@ -232,12 +226,16 @@
   ],
   "against": [
    {
-    "text": "One independent analysis says bought businesses added about $148M of the quarter's $174M rise in sales, and one customer makes up 59% of sales.",
-    "source": "https://analysisofficial.substack.com/p/solaris-energy-infrastructure-sei"
+    "text": "Bought businesses added about $148M of the quarter's $174M rise in sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/R53.htm"
    },
    {
     "text": "It spent $1.38B on equipment in nine months, against $478M from operations. It owes about $2.6B.",
     "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/sei-20260930.htm"
+   },
+   {
+    "text": "One independent analysis says one customer makes up 59% of sales.",
+    "source": "https://analysisofficial.substack.com/p/solaris-energy-infrastructure-sei"
    }
   ]
  },
@@ -436,7 +434,8 @@
     "text": "Orders waiting to be filled slipped to $355.0M, from $378.1M three months earlier.",
     "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/bksy-20260630.htm"
-   }
+   },
+   "It owes $226M, slightly more than its $213M in cash and investments."
   ]
  },
  "LUNR": {
@@ -521,6 +520,10 @@
    {
     "text": "Over nine months it still lost $413M overall.",
     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+   },
+   {
+    "text": "One customer alone brought in 34.5% of last quarter's sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R52.htm"
    }
   ]
  },
@@ -585,7 +588,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
    },
    {
-    "text": "It expects sales of $12.2B to $12.6B in its next quarter, up from $11.0B.",
+    "text": "On October 29, before prices fell, it forecast sales of $12.2B to $12.6B for the quarter now ending, up from $11.0B.",
     "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
    }
   ],
@@ -674,12 +677,16 @@
     "text": "Shipping rates drive its growth. Its supertankers earned $154,597 a day, against $34,809 a year earlier.",
     "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
    },
-   "Before this run, sales had fallen from a year earlier in five quarters in a row. Last quarter they rose only 3% on the quarter before."
+   {
+    "text": "Before this run, sales had fallen from a year earlier in eight quarters in a row. Last quarter they rose only 3% on the quarter before.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465924086541/tm2421016d1_ex99-1.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/0001679049/000110465924029058/tm247547d1_ex99-1.htm"
+   }
   ]
  },
  "AMBQ": {
   "researched": "2026-12-23",
-  "read": "It makes chips that use very little power. Sales have doubled and it has plenty of cash, but losses haven't shrunk yet.",
+  "read": "It makes chips that use very little power. Sales have doubled and it has plenty of cash, but its loss on operations hasn't shrunk yet.",
   "price": {
    "value": 49.14,
    "asOf": "2026-12-22",
@@ -738,7 +745,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
    },
    {
-    "text": "It raised its 2026 growth forecast to between 65% and 66.5%, from 61% to 64%.",
+    "text": "Including the companies it bought, it now expects 2026 sales to grow 65% to 66.5%, up from 61% to 64%.",
     "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
    }
   ],
@@ -826,7 +833,7 @@
   ],
   "against": [
    {
-    "text": "It paid about $1.6B for AMI, partly with an $875M loan, and has $128M in cash.",
+    "text": "It paid about $1.6B for AMI, partly with a $925M loan. It still owes $875M of that, and has $128M in cash.",
     "source": "https://www.sec.gov/Archives/edgar/data/855658/000119312526445613/d34154d10q.htm"
    },
    {
@@ -947,7 +954,7 @@
   ],
   "against": [
    {
-    "text": "An appeals court upheld the order keeping Tegna separate on December 11. The trial starts in July 2027.",
+    "text": "An appeals court upheld the order keeping Tegna separate on December 11. The trial is likely to start in July 2027.",
     "source": "https://storage.courtlistener.com/pdf/2026/12/11/directv_llc_v._nexstar_media_group_inc..pdf",
     "also": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526448528/nxst-ex99_1.htm"
    },
@@ -995,14 +1002,14 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
    },
    {
-    "text": "Customers can end some contracts early, so not every signed deal will turn into sales.",
+    "text": "Customers can end most of its contracts early, so not every signed deal will turn into sales.",
     "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
    }
   ]
  },
  "RPAY": {
   "researched": "2026-12-23",
-  "read": "It handles card and bill payments for businesses. Buying KUBRA nearly doubled its sales. Without it, its main business is barely growing. It is losing money, and owes more than twice what its shares are worth.",
+  "read": "It handles card and bill payments for businesses. Buying KUBRA nearly doubled its sales. Without it, most of the growth came from election spending, and its main business barely grew. It is losing money, and owes more than twice what its shares are worth.",
   "price": {
    "value": 3.5,
    "asOf": "2026-12-22",
@@ -1020,13 +1027,18 @@
   },
   "for": [
    {
+    "text": "Sales rose 97% to $153.4M. Without KUBRA, a business it bought, they grew 14%, 9 points of it from election spending.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm"
+   },
+   {
+    "text": "Its smaller business payments arm grew 40% without election spending, but about 25 points came from a bank deal it paid $14M for.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_2.htm"
+   },
+   {
     "text": "It expects $620M to $630M of sales in 2027. That is only slightly above last quarter's pace.",
     "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526488980/rpay-ex99_1.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm"
-   },
-   {
-    "text": "Operations brought in $66.9M of cash in nine months, and it spent only $3M of that on equipment.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
    }
   ],
   "against": [
@@ -1035,8 +1047,13 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm"
    },
    {
-    "text": "It owes $786M, lost $30.3M in nine months, and cut its forecast for growth without purchases.",
+    "text": "Operations brought in $66.9M of cash in nine months, but it spent $55M on software and equipment, and $22.5M on other assets.",
     "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
+   },
+   {
+    "text": "It owes $786M, lost $30.3M in nine months, and cut its growth forecast without KUBRA or election spending to 5%-6%, from 7%-9%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453612/rpay-ex99_1.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
    },
    {
     "text": "The board turned down a $5.25-a-share offer in July. The shares are now a third below that.",
@@ -1078,8 +1095,9 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "About $10.6B of debt is due within a year, more than twice its $4.1B in cash.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+    "text": "It owes about $47.5B, more than its $29.1B value. About $10.6B is due within a year, against $4.1B in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
     "text": "It spent $23.6B on equipment and buildings in nine months, against $5.6B from operations. Two customers make up 54% of sales.",
@@ -1121,7 +1139,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
    },
    {
-    "text": "It owes $2.9B and lost $15.2M in the quarter.",
+    "text": "It owes $2.9B and lost $15.2M in the quarter, less than the $43.6M it lost a year earlier.",
     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
    }
   ]
@@ -1189,12 +1207,8 @@
   },
   "for": [
    {
-    "text": "It has $776M in cash and no debt. The whole company is worth about $1.0B.",
+    "text": "It has $776M in cash and no loans, but $748M of other obligations, mostly courses already paid for. The company is worth about $1.0B.",
     "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm"
-   },
-   {
-    "text": "Operations still brought in a little cash: $10.3M in nine months.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm"
    }
   ],
   "against": [
@@ -1205,6 +1219,10 @@
    {
     "text": "It expects sales to consumers to fall by more than 10% in 2027, and sales to businesses to be flat or down slightly.",
     "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm"
+   },
+   {
+    "text": "Operations brought in $10.3M in nine months, down from $102.9M. After spending on software and courses, it used $25.0M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm"
    }
   ]
  },

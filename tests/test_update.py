@@ -257,6 +257,15 @@ class Money(unittest.TestCase):
         gaap = {"CashAndCashEquivalentsAtCarryingValue": self.at(27), "ShortTermInvestments": self.at(185)}
         self.assertEqual(u.money(gaap, "2026-09-30")["cash"], 212)
 
+    def test_software_counts_as_spending_unless_already_included(self):
+        def nine(v):
+            return {"units": {"USD": [fact("2026-01-01", "2026-09-30", v)]}}
+        cash = {"NetCashProvidedByUsedInOperatingActivities": nine(67)}
+        gaap = {**cash, "PaymentsToAcquirePropertyPlantAndEquipment": nine(3), "PaymentsToDevelopSoftware": nine(52)}
+        self.assertEqual([u.money(gaap, "2026-09-30")[k] for k in ("capex", "software")], [55, True])
+        gaap = {**cash, "PaymentsToAcquireProductiveAssets": nine(55), "PaymentsToDevelopSoftware": nine(52)}
+        self.assertEqual(u.money(gaap, "2026-09-30")["capex"], 55)
+
     def test_cash_flow_uses_the_year_so_far_when_a_year_is_not_filed(self):
         gaap = {"NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [fact("2026-01-01", "2026-09-30", 13)]}}}
         self.assertEqual(u.flow(gaap, u.OPERATING_CASH, "2026-09-30"), (13, 9))
