@@ -52,25 +52,64 @@ class Panel(unittest.TestCase):
         return panel.build({"AAA": {**self.EVIDENCE, **(evidence or {})}}, notes, {}, judges, {"AAA": verdict}, before or {}, why or {})
 
     RULES = [{"fact": "Shares are risky.", "source": "https://sec.example"}]
+    LEVELS = {"economy": [{"fact": "Rates rose.", "source": "https://fed.example"}], "ownership": [{"company": "AAA", "fact": "The founder has the votes.", "source": "https://votes.example"}],
+              "prices": {"AAA": {"average50": 8.0, "average200": 12.5, "low": 5.0, "high": 20.0, "asOf": "2026-12-20", "source": "https://range.example"}}}
+
+    def together(self):
+        note = {**self.NOTE, "price": {"value": 10.0, "asOf": "2026-12-22"}}
+        cases = {"AAA": self.case(note=note)["AAA"], "BBB": self.case(note={**note, "read": "It sells chips to AI data centers."})["AAA"], "PICK": self.case()["AAA"]}
+        for c in cases.values():
+            c["filed"] = {**c["filed"], "name": "Tea Co", "industry": "Food", "operatingMargin": -5.0, "grossMargin": 40.0, "marginChange": 2.0,
+                          "siteCashAndDebtCheck": {"flags": ["debt"], "fromOperations": 1e6}, "balance": {"unpaidCustomerBills": {"concept": "Bills", "value": 30}, "inventory": {"concept": "Stock", "value": 9}},
+                          "yearAgo": {"unpaidCustomerBills": {"concept": "Bills", "value": 10}, "inventory": {"concept": "OtherStock", "value": 3}}}
+        return panel.together(cases, ["PICK"], self.RULES, self.LEVELS, {"abroad": {"BBB": "Israel"}, "dividends": {"PICK": {"value": 5}, "AAA": {"value": 7}}})
 
     def test_advisors_count_only_the_ranked_companies(self):
-        cases = {"AAA": self.case()["AAA"], "BBB": self.case(note={**self.NOTE, "read": "It sells chips to AI data centers."})["AAA"], "PICK": self.case()["AAA"]}
-        for c in cases.values():
-            c["filed"] = {**c["filed"], "name": "Tea Co", "industry": "Food", "operatingMargin": -5.0, "siteCashAndDebtCheck": {"flags": ["debt"], "fromOperations": 1e6}}
-        facts = panel.together(cases, ["PICK"], self.RULES)
+        facts = self.together()
         self.assertEqual((facts["ranked"], facts["byIndustry"]), (2, {"Food": ["AAA", "BBB"]}))
-        self.assertEqual(facts["notesMentionAI"], {"count": 1, "companies": ["BBB"]})
+        self.assertEqual(facts["notesMentionAIOrDataCenters"], {"count": 1, "companies": ["BBB"]})
         self.assertEqual((facts["cashOrDebtWarning"]["count"], facts["operationsUsedCashOver12Months"]["count"], facts["worthUnder10B"]["count"]), (2, 0, 2))
+        self.assertEqual(facts["dividendsPaid"], {"AAA": {"value": 7}})
+
+    def test_advisors_see_each_level(self):
+        facts = self.together()
+        price = facts["companies"]["AAA"]["sharePrice"]
+        self.assertEqual([price[k] for k in ("fromHigh%", "aboveLow%", "from50DayAverage%", "from200DayAverage%")], [-50, 100, 25, -20])
+        self.assertIsNone(facts["companies"]["BBB"]["sharePrice"])
+        self.assertEqual((facts["halfOrMoreBelow12MonthHigh"]["companies"], facts["above200DayAverage"]["companies"]), (["AAA"], []))
+        business = facts["companies"]["AAA"]["business"]
+        self.assertEqual(business["unpaidCustomerBills"], {"now": 30, "yearAgo": 10, "change%": 200})
+        self.assertIsNone(business["unsoldStock"])  # filed under another label a year ago, so the two can't be compared
+
+    def test_an_old_share_price_range_has_to_be_looked_up_again(self):
+        day = lambda ago: {"asOf": (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=ago)).isoformat()}
+        self.assertEqual(panel.stale({"prices": {"NEW": day(5), "OLD": day(40)}}, ["NEW", "OLD", "NONE"]), ["OLD", "NONE"])
 
     def test_companies_set_up_abroad_are_named(self):
         r = lambda code, name: {"stateOfIncorporation": code, "stateOfIncorporationDescription": name}
         self.assertEqual(panel.set_up_abroad({"US": r("DE", "DE"), "NONE": r("", ""), "IL": r("L3", "Israel")}), {"IL": "Israel"})
 
+    def test_a_company_with_several_kinds_of_share_is_spotted(self):
+        cover = lambda *ends: {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [{"end": e, "val": 1} for e in ends]}}}}
+        end = dt.date(2026, 9, 30)
+        self.assertTrue(panel.one_kind(cover("2026-08-01", "2026-11-02"), end))
+        self.assertFalse(panel.one_kind(cover("2023-03-29"), end))  # it had one kind until 2023
+        self.assertFalse(panel.one_kind({}, end))
+
     def test_advisors_answers_are_complete_and_link_only_to_known_pages(self):
-        good = {"view": "Shares can halve.", "ask": "Could you wait?", "points": [{"text": "They swing.", "source": "https://sec.example"}, {"text": "Some lose money."}]}
-        self.assertEqual(panel.check_advice([good], self.RULES), [])
-        for bad in ({}, {**good, "ask": ""}, {**good, "points": good["points"][:1]}, {**good, "points": [*good["points"], {"text": "Look.", "source": "https://other.example"}]}):
-            self.assertTrue(panel.check_advice([bad], self.RULES), bad)
+        facts = self.together()
+        facts["companies"].update({t: {"sources": []} for t in ("CCC", "DDD")})
+        name = lambda t, **more: {"company": t, "text": "It swings.", **more}
+        good = {"view": "Shares can halve.", "ask": "Could you wait?", "points": [{"text": "They swing.", "source": "https://fed.example"}, {"text": "Some lose money."}],
+                "strongest": [name("AAA", source="https://range.example"), name("BBB")], "weakest": [name("CCC"), name("DDD")], "challenge": name("AAA", source="https://a.example")}
+        self.assertEqual(panel.check_advice([good], facts), [])
+        for reason, bad in {
+                "needs": {}, "needs a view": {**good, "ask": ""}, "two or three points": {**good, "points": good["points"][:1]}, "a challenge": {**good, "challenge": {}},
+                "each side": {**good, "weakest": good["weakest"][:1]}, "isn't one of the ranked": {**good, "weakest": [name("CCC"), name("PICK")]},
+                "both strongest and weakest": {**good, "weakest": [name("AAA"), name("DDD")]}, "isn't in the facts": {**good, "points": [*good["points"], {"text": "Look.", "source": "https://other.example"}]},
+                "isn't in its facts": {**good, "strongest": [name("AAA"), name("BBB", source="https://range.example")]}, "limit for a view": {**good, "view": "word " * 26}}.items():
+            with self.subTest(reason):
+                self.assertIn(reason, " ".join(panel.check_advice([bad], facts)))
 
     def test_advisors_need_the_managers_clearance_too(self):
         group = {"_advisors": {"code": "abc"}}

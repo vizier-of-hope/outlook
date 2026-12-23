@@ -3,9 +3,11 @@
 
   python scripts/panel.py evidence DIR   write DIR/evidence.json from SEC filings and the site's notes
   (seven separate AI judges read it, using config/judges.json, and write DIR/judge1.json to judge7.json)
-  python scripts/panel.py facts DIR      write DIR/facts.json: what the ranked companies have in common
+  python scripts/panel.py facts DIR      write DIR/facts.json: the ranked companies at four levels (each business, its
+                                         share price, the economy, and ownership, tax and law)
   (four separate AI advisors read it, using "advisors" in config/judges.json, and write DIR/advisor1.json to
-  advisor4.json. They look at the list as a whole and don't score it. `facts` needs verdicts.json.)
+  advisor4.json. Each critiques the list at one level and doesn't score it. `facts` needs verdicts.json, and
+  up-to-date share price ranges, economy facts and ownership facts in config/levels.json.)
   python scripts/panel.py review DIR     write DIR/review.json: everything the manager has to check
   (a separate AI manager checks it, using "manager" in config/judges.json, and writes DIR/manager.json)
   python scripts/panel.py publish DIR    check them, and write site/data/panel.json
@@ -39,6 +41,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORD = ROOT / "site/data/record.json"
 SPLIT = 2  # the manager explains why the judges disagree when they are this many points apart
 ADVISORS = "_advisors"  # their key in review.json and manager.json
+LIMITS = {"view": 25, "point": 35, "reason": 22, "challenge": 40, "ask": 25}  # words in each part of an advisor's answer
+FRESH = 21  # days; older share price ranges have to be looked up again before the advisors use them
 MOVED = 0.4  # with seven judges, three of them moving a point; less than that is mostly noise
 BALANCE = {
     "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
@@ -59,6 +63,8 @@ FLOWS = {
     "stockCompensation": ["ShareBasedCompensation"], "stockSold": ["ProceedsFromIssuanceOfCommonStock"],
     "acquisitions": ["PaymentsToAcquireBusinessesNetOfCashAcquired"], "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
+
+DIVIDENDS = ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends", "PaymentsOfOrdinaryDividends"]
 
 
 def near(gaap, concepts, end, unit="USD"):
@@ -225,57 +231,111 @@ def build(companies, notes, signals, judges, verdicts, before, why):
 AI = re.compile(r"\bAI\b|data cent(?:er|re)", re.I)
 
 
-def together(cases, picks, rules, abroad=None):
-    """What the ranked companies have in common, for the advisors. The watchlist is left out: the visitor chose it."""
+def close_up(filed):
+    """How one business is doing, from its filings. The change on a year ago needs the same label both times."""
+    def then_and_now(k):
+        now, ago = filed["balance"].get(k), filed["yearAgo"].get(k)
+        if not now or not ago or now["concept"] != ago["concept"] or ago["value"] <= 0:
+            return None
+        return {"now": now["value"], "yearAgo": ago["value"], "change%": round((now["value"] / ago["value"] - 1) * 100)}
+    return {"salesGrowthLatestQuarter%": filed["salesByQuarter"][-1][2], "grossMargin%": filed["grossMargin"], "operatingMargin%": filed["operatingMargin"],
+            "operatingMarginChangeInPoints": filed["marginChange"], "cashFromOperations12Months": filed["siteCashAndDebtCheck"]["fromOperations"],
+            "unpaidCustomerBills": then_and_now("unpaidCustomerBills"), "unsoldStock": then_and_now("inventory")}
+
+
+def share_price(price, seen):
+    """Where a price stands in its 12-month range and against its average over the last 50 and 200 trading days."""
+    if not price or not seen:
+        return None
+    gap = lambda k: round((price["value"] / seen[k] - 1) * 100, 1) if seen.get(k) else None
+    return {"price": price["value"], "priceAsOf": price["asOf"], "12MonthLow": seen["low"], "12MonthHigh": seen["high"],
+            "fromHigh%": gap("high"), "aboveLow%": gap("low"), "from50DayAverage%": gap("average50"), "from200DayAverage%": gap("average200"),
+            "rangeAsOf": seen["asOf"], "source": seen["source"], **({"recent": seen["recent"]} if seen.get("recent") else {})}
+
+
+def together(cases, picks, rules, levels, filings):
+    """The ranked companies at four levels, for the advisors. The watchlist is left out: the visitor chose it."""
     ranked = {t: c for t, c in cases.items() if t not in picks}
     text = lambda c: " ".join(s for s, _ in claims(c["verdict"], c["note"], None))
-    which = lambda test: (lambda found: {"count": len(found), "companies": found})([t for t, c in ranked.items() if test(c)])
+    count = lambda found: {"count": len(found), "companies": found}
+    which = lambda test: count([t for t, c in ranked.items() if test(c)])
     value = lambda c: (c["note"].get("marketCap") or {}).get("value")
     industries = {}
     for t, c in ranked.items():
         industries.setdefault(c["filed"]["industry"], []).append(t)
     flags = lambda c: c["filed"]["siteCashAndDebtCheck"]["flags"]
+    prices = {t: share_price(c["note"].get("price"), levels["prices"].get(t)) for t, c in ranked.items()}
+    fell = lambda by: count([t for t, p in prices.items() if p and p["fromHigh%"] <= -by])
+    paid = filings.get("dividends", {})
     return {
-        "readMe": "Facts about the companies the panel ranked. Counts are of these companies only. A note mentioning AI doesn't prove that AI drives its sales, so read the note.",
+        "readMe": "Facts about the companies the panel ranked. Counts are of these companies only. US dollars unless marked. null means not found, not zero. `notesMentionAIOrDataCenters` doesn't prove that AI drives a company's sales, so read the note. `severalKindsOfShare` lists every company with more than one, from its SEC cover page: the rest have one kind.",
         "ranked": len(ranked),
         "byIndustry": dict(sorted(industries.items(), key=lambda x: -len(x[1]))),
-        "notesMentionAI": which(lambda c: AI.search(text(c))),
+        "notesMentionAIOrDataCenters": which(lambda c: AI.search(text(c))),
         "worthUnder2B": which(lambda c: value(c) and value(c) < 2e9), "worthUnder10B": which(lambda c: value(c) and value(c) < 1e10),
         "operatingLossLatestQuarter": which(lambda c: (c["filed"]["operatingMargin"] or 0) < 0),
         "operationsUsedCashOver12Months": which(lambda c: (c["filed"]["siteCashAndDebtCheck"]["fromOperations"] or 0) < 0),
         "cashOrDebtWarning": which(flags),
+        "halfOrMoreBelow12MonthHigh": fell(50),
+        "aFifthOrMoreBelow12MonthHigh": fell(20),
+        "above200DayAverage": count([t for t, p in prices.items() if p and (p["from200DayAverage%"] or 0) > 0]),
         "panelScore4OrMore": which(lambda c: c["average"] >= 4), "panelScoreUnder2.5": which(lambda c: c["average"] < 2.5),
+        "economy": levels["economy"], "ownership": levels["ownership"],
         # US tax rules treat these differently. SEC's record leaves the place out for a few companies.
-        "setUpOutsideTheUS": abroad or {},
+        "severalKindsOfShare": [t for t in filings.get("severalKinds", []) if t in ranked], "setUpOutsideTheUS": filings.get("abroad", {}), "dividendsPaid": {t: paid[t] for t in ranked if t in paid},
         "generalFacts": rules,
-        "companies": {t: {"name": c["filed"]["name"], "industry": c["filed"]["industry"], "panelScore": c["average"], "value": value(c),
-                          "priceToSales": c["filed"]["priceToSales12m"], "warnings": flags(c), "text": [s for s, _ in claims(c["verdict"], c["note"], None)]}
+        "companies": {t: {"name": c["filed"]["name"], "industry": c["filed"]["industry"], "panelScore": c["average"], "judgesScores": c["scores"], "value": value(c),
+                          "priceToSales": c["filed"]["priceToSales12m"], "warnings": flags(c), "business": close_up(c["filed"]), "sharePrice": prices[t],
+                          "text": [s for s, _ in claims(c["verdict"], c["note"], None)], "sources": sorted({x for _, l in claims(c["verdict"], c["note"], None) for x in l})}
                       for t, c in ranked.items()}}
 
 
-def check_advice(said, rules):
-    """Problems with the advisors' answers. They may only link to pages that were read for them."""
-    known, wrong = {r["source"] for r in rules}, []
+def check_advice(said, facts):
+    """Problems with the advisors' answers: missing parts, long ones, unknown companies, or links to pages that weren't read for them."""
+    shared = {x["source"] for k in ("generalFacts", "economy", "ownership") for x in facts[k]}
+    # A line about one company may also link to that company's own sources.
+    def known(t):
+        c = facts["companies"].get(t) or {}
+        price = c.get("sharePrice") or {}
+        return shared | {*c.get("sources", []), price.get("source"), price.get("recent", {}).get("source")}
+    anywhere = set().union(*(known(t) for t in facts["companies"])) if facts["companies"] else shared
+    wrong = []
     for i, a in enumerate(said, 1):
-        points = a.get("points") or []
-        if not a.get("view") or not a.get("ask") or not 2 <= len(points) <= 3 or not all(p.get("text") for p in points):
-            wrong.append(f"advisor {i}: needs a view, a question and two or three points")
-        wrong += [f"advisor {i}: links to a page that isn't in generalFacts: {p['source']}" for p in points if p.get("source") and p["source"] not in known]
+        points, best, worst, challenge = (a.get(k) or [] for k in ("points", "strongest", "weakest", "challenge"))
+        named = [*best, *worst, *([challenge] if challenge else [])]
+        if not a.get("view") or not a.get("ask") or not 2 <= len(points) <= 3 or not (2 <= len(best) <= 3 and 2 <= len(worst) <= 3 and challenge) or not all(p.get("text") for p in [*points, *named]):
+            wrong.append(f"advisor {i}: needs a view, a question, a challenge, two or three points, and two or three companies on each side")
+            continue
+        wrong += [f"advisor {i}: {p.get('company')} isn't one of the ranked companies" for p in named if p.get("company") not in facts["companies"]]
+        wrong += [f"advisor {i}: {t} is both strongest and weakest" for t in {p.get("company") for p in best} & {p.get("company") for p in worst}]
+        wrong += [f"advisor {i}: links to a page that isn't in the facts: {p['source']}" for p in points if p.get("source") and p["source"] not in anywhere]
+        wrong += [f"advisor {i}: links {p.get('company')} to a page that isn't in its facts: {p['source']}" for p in named if p.get("source") and p["source"] not in known(p.get("company"))]
+        parts = [("view", a["view"]), ("ask", a["ask"]), ("challenge", challenge["text"]), *(("point", p["text"]) for p in points), *(("reason", p["text"]) for p in [*best, *worst])]
+        wrong += [f"advisor {i}: {len(t.split())} words, and the limit for a {k} is {LIMITS[k]}: {t}" for k, t in parts if len(t.split()) > LIMITS[k]]
     return wrong
+
+
+def stale(levels, ranked):
+    """Share price ranges that are missing or too old for the advisors to use."""
+    old = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=FRESH)).isoformat()
+    return [t for t in ranked if levels["prices"].get(t, {}).get("asOf", "") < old]
 
 
 def advice(folder, cases):
     """The advisors' case for the manager. Its clearance ends if their text or any fact they were given changes."""
     config = json.loads((ROOT / "config/judges.json").read_text())["advisors"]
-    if not (folder / "abroad.json").exists():
+    if not (folder / "filings.json").exists():
         sys.exit("Run `panel.py facts DIR` first, then the four advisors.")
-    abroad = json.loads((folder / "abroad.json").read_text())
-    facts = together(cases, u.site_file("fundamentals")["yourPicks"], config["facts"], abroad)
+    picks, levels = u.site_file("fundamentals")["yourPicks"], json.loads((ROOT / "config/levels.json").read_text())
+    if old := stale(levels, [t for t in cases if t not in picks]):
+        sys.exit(f"config/levels.json: look up the share price range again for {' '.join(old)}")
+    facts = together(cases, picks, config["facts"], levels, json.loads((folder / "filings.json").read_text()))
     read = lambda i: json.loads((folder / f"advisor{i}.json").read_text()) if (folder / f"advisor{i}.json").exists() else {}
     answers = [read(i) for i in range(1, len(config["people"]) + 1)]
-    said = [{"name": p["name"], "asks": p["asks"], "view": a.get("view"), "ask": a.get("ask"),
-             "points": [{k: x[k] for k in ("text", "source") if x.get(k)} for x in a.get("points") or []]} for p, a in zip(config["people"], answers)]
-    return {"said": said, "facts": facts, "wrong": check_advice(answers, config["facts"]), "code": u.fingerprint({"said": said, "facts": facts})}
+    keep = lambda x: {k: x[k] for k in ("company", "text", "source") if x.get(k)}
+    said = [{**{k: p[k] for k in ("name", "level", "covers", "asks")}, "view": a.get("view"), "ask": a.get("ask"), "challenge": keep(a.get("challenge") or {}),
+             **{k: [keep(x) for x in a.get(k) or []] for k in ("points", "strongest", "weakest")}} for p, a in zip(config["people"], answers)]
+    return {"said": said, "facts": facts, "wrong": check_advice(answers, facts), "code": u.fingerprint({"said": said, "facts": facts})}
 
 
 def set_up_abroad(records):
@@ -284,13 +344,27 @@ def set_up_abroad(records):
     return {t: name for t, (code, name) in places.items() if name and name != code}
 
 
+def one_kind(facts, end):
+    """Whether a company has one kind of share. If it has more, SEC's record has no single count from its latest cover page."""
+    counts = facts.get("dei", {}).get("EntityCommonStockSharesOutstanding", {}).get("units", {}).get("shares", [])
+    return any(u.day(f["end"]) >= end for f in counts)
+
+
 def write_facts(folder):
     data = u.site_file("fundamentals")
-    path = {c["ticker"]: f"/submissions/CIK{c['cik']:010d}.json" for c in data["companies"] if c["ticker"] in data["judged"]}
-    records = u.fetch_all(path.values())
-    if missing := [t for t, p in path.items() if not records[p]]:
+    judged = {c["ticker"]: c for c in data["companies"] if c["ticker"] in data["judged"]}
+    path, filed = ({t: form.format(c["cik"]) for t, c in judged.items()} for form in ("/submissions/CIK{:010d}.json", "/api/xbrl/companyfacts/CIK{:010d}.json"))
+    records = u.fetch_all([*path.values(), *filed.values()])
+    if missing := [t for t in judged if not records[path[t]] or not records[filed[t]]]:
         sys.exit(f"SEC didn't answer for {' '.join(missing)}, so run this again.")
-    (folder / "abroad.json").write_text(json.dumps(set_up_abroad({t: records[p] for t, p in path.items()})) + "\n")
+    several = [t for t, c in judged.items() if not one_kind(records[filed[t]]["facts"], u.day(c["quarterEnd"]))]
+    known = {x.get("company") for x in json.loads((ROOT / "config/levels.json").read_text())["ownership"]}
+    if missing := [t for t in several if t not in known]:
+        sys.exit(f"config/levels.json: {' '.join(missing)} has more than one kind of share, so add who controls the votes to `ownership`.")
+    paid = {t: near(records[filed[t]]["facts"]["us-gaap"], DIVIDENDS, u.day(c["quarterEnd"])) for t, c in judged.items()}
+    (folder / "filings.json").write_text(json.dumps({
+        "abroad": set_up_abroad({t: records[p] for t, p in path.items()}), "severalKinds": several,
+        "dividends": {t: {k: p[k] for k in ("value", "from", "to")} for t, p in paid.items() if p and p["value"]}}) + "\n")
     facts = advice(folder, gather(folder)[2])["facts"]
     (folder / "facts.json").write_text(by_line({k: v if isinstance(v, dict) else {"is": v} for k, v in facts.items()}) + "\n")
     print(f"{facts['ranked']} companies.", ", ".join(f"{k}: {v['count']}" for k, v in facts.items() if isinstance(v, dict) and "count" in v))
@@ -332,8 +406,9 @@ def review(folder):
     m = manager.get(ADVISORS, {})
     group_review = {
         "code": group["code"], "needsCheck": m.get("cleared") is not True or m.get("checked") != group["code"],
-        "claims": [{"advisor": a["name"], "text": s, "sources": [x] if x else []} for a in group["said"]
-                   for s, x in [(a["view"], None), *((p["text"], p.get("source")) for p in a["points"]), (a["ask"], None)]],
+        "claims": [{"advisor": a["name"], "level": a["level"], "part": part, **({"company": p["company"]} if p.get("company") else {}), "text": p["text"], "sources": [p["source"]] if p.get("source") else []}
+                   for a in group["said"] for part, p in [("view", {"text": a["view"]}), *((k, p) for k in ("points", "strongest", "weakest") for p in a[k]),
+                                                          ("challenge", a["challenge"]), ("ask", {"text": a["ask"]})]],
         "facts": group["facts"]}
     (folder / "review.json").write_text(by_line({**out, ADVISORS: group_review}) + "\n")
     print(f"{len(out)} companies, {sum(len(c['claims']) for c in out.values())} claims.",

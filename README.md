@@ -72,11 +72,18 @@ and the brief they all get.
    `DIR/verdicts.json`.
 5. Run `python3 scripts/panel.py facts DIR` and give each of four more separate AI sessions the
    resulting `DIR/facts.json`, with the brief and one outlook from `advisors` in
-   `config/judges.json`. They write `DIR/advisor1.json` to `DIR/advisor4.json`: an investment
-   advisor, a financial advisor, a wealth manager and a virtual family office. They look at the
-   ranked companies together and at how they'd fit into someone's finances. They don't score.
-   Every money or tax rule they use has to be in `generalFacts`, with its official page.
-   Check those rules are still right before each review.
+   `config/judges.json`. They write `DIR/advisor1.json` to `DIR/advisor4.json`. Each critiques
+   the ranking at one level and doesn't score: the investment advisor at the micro level (the
+   companies), the financial advisor at the technical level (the share prices), the wealth
+   manager at the macro level (the economy) and the virtual family office at the structure
+   level (ownership, tax and law).
+   Before running `facts`, bring `config/levels.json` up to date: the economy, who controls the
+   votes, and each ranked company's 12-month price range and its 50-day and 200-day averages,
+   all with a date and a link. The script stops if a price range is over 21 days old, or if a
+   company with more than one kind of share is missing. A high or low set about a year ago may
+   just have dropped out of the 12 months, so check ranges on the day. Check that the money and
+   tax rules in `config/judges.json` are still right too. Advisors can only link to pages in the
+   facts they were given.
 6. Put that day's closing prices in `DIR/prices.json`, for SPY (a fund that tracks the S&P 500)
    and every company ever judged: `python3 scripts/panel.py tracked` lists them. The top of
    `scripts/panel.py` shows the format, including splits and companies that were bought.

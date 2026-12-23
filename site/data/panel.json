@@ -34,74 +34,228 @@
  "advisors": [
   {
    "name": "Investment advisor",
-   "asks": "What would you really own?",
-   "view": "Owning several of these can spread risk less than it seems: many lean on AI spending, outside funding or high prices for what they sell.",
-   "ask": "If spending on AI slowed sharply, how many of the shares and funds I own, or am thinking of buying, could fall together?",
+   "level": "Micro",
+   "covers": "the companies",
+   "asks": "How healthy is each business, close up?",
+   "view": "At least 11 of the 27 companies got most of their latest growth from takeovers or higher selling prices, not from selling more themselves.",
+   "ask": "Without takeovers and higher selling prices, is this company really selling more, and are its customers paying their bills?",
+   "challenge": {
+    "company": "DCTH",
+    "text": "Delcath's 4.0 is the joint-highest score, but underplays a slowdown. Its own forecast implies $26M to $28M of sales for October to December, down from $35M the quarter before. Yearly growth would slow from 71% to between 25% and 34%.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+   },
    "points": [
     {
-     "text": "At least eight of the 27 lean on AI or data center spending: SpaceX, Sandisk, SiTime, Lattice, MaxLinear, Astera Labs, CoreWeave and Solaris. They span four industries, but can fall together if it slows."
+     "text": "Seven companies bought most of last quarter's growth: Intuitive Machines, VSE, Nexstar, Repay, Allegiant, Coursera and Solaris. Comparing like with like, Nexstar's 78% shrinks to about 14%, and Coursera's 94% becomes a roughly 3% fall."
     },
     {
-     "text": "Higher selling prices drove much of the growth at four companies: Sandisk (memory chips), International Seaways (tanker rates), Granite Ridge (oil and gas) and Kennametal (tungsten tools). If those prices fall, sales can too."
+     "text": "Higher selling prices drove growth at four more: Sandisk, International Seaways, Granite Ridge and Kennametal. Sandisk's sales rose 378% last quarter but costs only about 6%, a sign it mainly charged more for its memory."
     },
     {
-     "text": "Nine of the 27 used up cash just running their business over the past year. If loans or new investors become scarce, they can suffer together, especially small ones like UroGen and BlackSky."
+     "text": "Unpaid customer bills grew more than twice as fast as sales at SiTime, Astera Labs, UroGen and BlackSky. UroGen was owed $117M, more than the $89M of drugs it sold last quarter."
+    }
+   ],
+   "strongest": [
+    {
+     "company": "PLTR",
+     "text": "Sales rose 96% last quarter, with 47% left as operating profit, up from 33%. Customers' unpaid bills grew more slowly."
+    },
+    {
+     "company": "CORT",
+     "text": "A drug launched in April already brings in 27% of sales. Operating profit reached 34% of sales last quarter, up from 5%.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069494/cort110326ex991pressrelease.htm"
+    },
+    {
+     "company": "LSCC",
+     "text": "Sales of its own chips rose about 90% last quarter. Unpaid bills and unsold stock grew more slowly, up 70% and 33%."
+    }
+   ],
+   "weakest": [
+    {
+     "company": "COUR",
+     "text": "Buying Udemy hid a fall: combined sales dropped about 3%. It expects consumer sales to fall over 10% in 2027."
+    },
+    {
+     "company": "RPAY",
+     "text": "Last quarter, its main business, consumer payments, grew 0.3% without the company it bought. Costs left almost nothing: 0.1% of sales."
+    },
+    {
+     "company": "KMT",
+     "text": "About $323M of last quarter's $379M operating profit came from using metal bought before prices rose. Unsold stock nearly tripled, to $1.6B.",
+     "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
     }
    ]
   },
   {
    "name": "Financial advisor",
-   "asks": "Is your own money ready for this?",
-   "view": "Look first at your savings, any debts and when you'll need the money, because shares in any of these 27 companies can fall sharply.",
-   "ask": "If shares like these lost half their value in the same month I lost my job, which bills or plans would be at risk?",
+   "level": "Technical",
+   "covers": "the share prices",
+   "asks": "What are the share prices doing, and could you live with it?",
+   "view": "Nineteen of 27 share prices are at least a fifth below their 12-month highs, including six of the nine the panel scored 3 or more.",
+   "ask": "If shares I owned halved, as seven of these have from their 12-month highs, what would I struggle to pay for next year?",
+   "challenge": {
+    "company": "ALAB",
+    "text": "Astera Labs scores 3.7, fourth-highest of the 27. The site calls its price steep, but doesn't say it's 58% below its 12-month high: $10,000 invested at that peak was worth about $4,200 on December 22.",
+    "source": "https://www.defenseworld.net/2026/12/23/infrastructure-stocks-to-add-to-your-watchlist-december-21st.html"
+   },
    "points": [
     {
-     "text": "The US market regulator, the SEC, says to pay off high-interest credit cards quickly, whatever the market is doing, and keep emergency savings. Fast growth at Palantir or Sandisk doesn't change that.",
-     "source": "https://www.sec.gov/investor/pubs/tenthingstoconsider.htm"
+     "text": "Nine share prices, including Eton's, sit above their average for both the last 50 and 200 trading days, so have held up; twelve, including MaxLinear's, sit below both. Past prices don't show what comes next."
     },
     {
-     "text": "Iovance's shares fell about a third in one day, October 29, after updated lung cancer trial results. A fall like that turns $3,000 set aside for a car into about $2,000."
+     "text": "A price's range runs from its lowest to its highest point. At 22 of the 27, the 12-month high was at least twice the low; at Sandisk, it was about ten times.",
+     "source": "https://www.defenseworld.net/2026/12/23/value-stocks-to-add-to-your-watchlist-december-21st.html"
     },
     {
-     "text": "The SEC says shares are very risky in the short term. Repay's board turned down a $5.25-a-share offer in July, and anyone who must sell now would get about a third less.",
+     "text": "Seven of the 27 are now at less than half their 12-month high, and a halved price must double to recover. The SEC calls shares very risky in the short term, when rent can't wait.",
      "source": "https://www.sec.gov/investor/pubs/assetallocation.htm"
+    }
+   ],
+   "strongest": [
+    {
+     "company": "BBIO",
+     "text": "5% below its 12-month high despite scoring 2.3, with the narrowest range of the 27: the high about 1.5 times the low.",
+     "source": "https://www.marketbeat.com/instant-alerts/analyst-bridgebio-pharma-nasdaq-bbio-earns-buy-rating-from-hc-wainwright-2026-12-21/"
+    },
+    {
+     "company": "PLTR",
+     "text": "3% below its 12-month high, and 30% above its average price over the last 200 trading days.",
+     "source": "https://www.marketbeat.com/instant-alerts/price-palantir-technologies-nasdaq-pltr-shares-up-14-time-to-buy-2026-12-21/"
+    },
+    {
+     "company": "LSCC",
+     "text": "2% below its 12-month high, the closest of the 27, but it jumped 39% in the seven trading days to December 21.",
+     "source": "https://www.trefis.com/stock/lscc/articles/637455/lattice-semiconductor-stock-rides-a-7-day-winning-streak-to-a-39-gain/2026-12-22"
+    }
+   ],
+   "weakest": [
+    {
+     "company": "LUNR",
+     "text": "78% below its 12-month high, the biggest drop of the 27, and 45% below its average over 200 trading days.",
+     "source": "https://www.defenseworld.net/2026/12/16/janus-henderson-group-ltd-acquires-new-stake-in-intuitive-machines-inc-lunr.html"
+    },
+    {
+     "company": "SNDK",
+     "text": "71% below its 12-month high and 47% below its 200-day average, though still about three times its 12-month low.",
+     "source": "https://www.defenseworld.net/2026/12/23/value-stocks-to-add-to-your-watchlist-december-21st.html"
+    },
+    {
+     "company": "CRWV",
+     "text": "62% below its 12-month high and 38% below its 200-day average. The panel's lowest score, 1, points the same way.",
+     "source": "https://www.defenseworld.net/2026/12/20/coreweave-inc-crwv-holdings-reduced-by-cresset-asset-management-llc.html"
     }
    ]
   },
   {
    "name": "Wealth manager",
-   "asks": "What would you keep after tax?",
-   "view": "A high score here says nothing about your tax bill, your currency, or whether your job and other shares already depend on the same industry.",
-   "ask": "After tax and any rise or fall in the dollar, how much of a gain or dividend from these shares would I keep?",
+   "level": "Macro",
+   "covers": "the economy",
+   "asks": "What could the economy do to these companies?",
+   "view": "The panel scores companies one by one, but eight of these 27 lean on the same AI spending, so one cutback could hit them all.",
+   "ask": "If AI spending were cut or loans got costlier, how many of the shares I own, directly or through funds, would probably fall together?",
+   "challenge": {
+    "company": "CORT",
+    "text": "Corcept shares the top score, 4, but its notes don't mention drug-price rules. The company says a proposed US rule, linking Medicare costs to prices in other rich countries, would likely be mandatory for it and could cut future sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069501/cort-20260930.htm"
+   },
    "points": [
     {
-     "text": "If you work in chips, owning shares in any of the six chip companies here, like Sandisk, means one slump can hit your pay and savings together. The same goes for the five drug makers."
+     "text": "Five giants, including SpaceX, planned up to $828 billion of long-term projects for 2026, much of it for AI. Such budgets feed chip makers (Astera Labs, SiTime, MaxLinear, Lattice, Sandisk), CoreWeave, and Solaris's power plants.",
+     "source": "https://fortune.com/2026/10/31/big-tech-ai-capital-spending-spree/"
     },
     {
-     "text": "Outside retirement accounts, US taxpayers generally pay higher tax rates on profit from shares held a year or less than on longer-held shares.",
-     "source": "https://www.irs.gov/taxtopics/tc409"
+     "text": "Costly energy raises Granite Ridge's sales and Allegiant's fuel bill. By lifting inflation, it can also keep interest rates high for CoreWeave, Nexstar, Repay and Allegiant, each owing more than its shares are worth.",
+     "source": "https://www.bls.gov/news.release/cpi.htm"
     },
     {
-     "text": "Unless you're a US citizen or live there permanently, your estate must file a US return if your US property, including shares in 25 of these 27 companies, tops $60,000 at death. Tax isn't automatic.",
-     "source": "https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns"
+     "text": "If a new bill becomes law, fewer AI chips can be sold to China. That could also cut orders for the chips around them, from Astera Labs, SiTime and MaxLinear, whose notes don't mention China.",
+     "source": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html"
+    }
+   ],
+   "strongest": [
+    {
+     "company": "DCTH",
+     "text": "No debt, $104M in cash and investments, and little tie to oil or AI. Tariffs or drug-price rules could still touch it.",
+     "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
+    },
+    {
+     "company": "HTFL",
+     "text": "No borrowings and $253M in cash and investments, so costlier loans matter less. But it depends partly on government health plans paying.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm"
+    }
+   ],
+   "weakest": [
+    {
+     "company": "CRWV",
+     "text": "About $11B of its debt is due within a year, against $4B in cash, so it depends on lenders at today's rates.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+    },
+    {
+     "company": "ALGT",
+     "text": "Last quarter its fuel cost 55% more a gallon than a year earlier, and it owes $2.9B with interest rates up.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
+    },
+    {
+     "company": "KMT",
+     "text": "Operations used $201M last quarter as tungsten got pricier. Its $1.6B of unsold stock can lose value if metal prices fall.",
+     "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
     }
    ]
   },
   {
    "name": "Virtual family office (VFO)",
-   "asks": "Who makes sure it all fits together?",
-   "view": "Any shares owned from this list should sit in one written plan that the family and any tax, legal or investment professional can follow.",
-   "ask": "If I couldn't manage these shares tomorrow, who would know what I own, where it's held and which professional to call first?",
+   "level": "Structure",
+   "covers": "ownership, tax and law",
+   "asks": "Who is in control, and what would you really own?",
+   "view": "At least eight of these 27 companies have founders with extra votes, debts above their shares' value, or payments promised to earlier owners.",
+   "ask": "Given where I live and my citizenship, what tax forms would these shares mean for me now, and for my family if I died?",
+   "challenge": {
+    "company": "PLTR",
+    "text": "Palantir scores 2.9, but the site's notes never mention control. Its three founders can control just under 50% of votes if they and certain affiliates keep 100 million shares, about 4% of the company.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
+   },
    "points": [
     {
-     "text": "Agree who decides, and who records what was bought, when, at what cost and in which account. SiTime and Sandisk have split their shares, so older share counts and prices won't match new ones."
+     "text": "Founders at SpaceX, CoreWeave, Palantir and Intuitive Machines hold special shares with extra votes. The SEC, the US regulator, says this can make it hard, if not impossible, for public shareholders to have any influence.",
+     "source": "https://www.sec.gov/files/ipo-investorbulletin.pdf"
     },
     {
-     "text": "News comes even when the owner is ill: Corcept is due a US drug decision by March 17, 2027. Ask a lawyer who could legally act for them, and whether the will covers these shares."
+     "text": "Lenders are paid before shareholders. CoreWeave, Nexstar, Allegiant and Repay each owe more than all their shares are worth, so shareholders could be left with nothing if one failed."
     },
     {
-     "text": "The AI judges ranked 27 companies without knowing you. Ask professionals how they're paid: US brokers and advisers must give ordinary investors a summary, Form CRS, of fees, conflicts of interest and any disciplinary history.",
-     "source": "https://www.investor.gov/CRS"
+     "text": "For people neither US citizens nor living there permanently, over $60,000 of US property at death means their estate must file US tax forms. These shares count, except International Seaways and UroGen, set up abroad.",
+     "source": "https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns"
+    }
+   ],
+   "strongest": [
+    {
+     "company": "DCTH",
+     "text": "With no debt, no lender is paid before shareholders. Its $104M of cash and investments is about 15% of its $714M value."
+    },
+    {
+     "company": "ALAB",
+     "text": "No debt and about $1.4B in cash and investments. Its growth didn't come from buying other companies, which often brings new debt."
+    },
+    {
+     "company": "INSW",
+     "text": "Paid owners $582M in dividends from January to September 2026, about 11% of its $5.5B value. It owes about $700M."
+    }
+   ],
+   "weakest": [
+    {
+     "company": "SPCX",
+     "text": "Its June 2026 listing papers said Elon Musk would hold about 82% of votes, enough to elect most of the board.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+    },
+    {
+     "company": "RPAY",
+     "text": "On September 30, 2026 it owed $192M in promised tax savings to its pre-listing owners, over half its $333M value.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1720592/000119312526453654/rpay-20260930.htm"
+    },
+    {
+     "company": "CRWV",
+     "text": "On October 30, 2026, founders' ten-vote shares were about 16% of all shares but carried about 66% of votes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
     }
    ]
   }

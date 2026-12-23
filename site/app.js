@@ -321,7 +321,7 @@
       facts(c, n), n && h("p", { class: "from" }, n.target
         ? ["Average analyst target: ", link(n.target.source, `$${n.target.value.toFixed(2)}`), `, ${pct(Math.abs(target), false)} ${target < 0 ? "below" : "above"} the price on ${short(n.price.asOf)} (${n.target.note}). Targets are often late and often wrong.`]
         : n.targetNote),
-      ...quarterBars(c), ...judges(c, panel),
+      ...quarterBars(c), ...levels(c, panel), ...judges(c, panel),
       h("h3", {}, `Where the growth score of ${c.score} comes from`),
       h("p", { class: "from" }, "It covers growth and margins only, not price, debt or cash."),
       h("div", { class: "parts" }, Object.keys(PARTS).map((k) => {
@@ -356,14 +356,33 @@
   }
 
   /* ---------- advisors ---------- */
-  function drawAdvisors(panel) {
-    const point = ({ text, source }) => h("li", {}, text, source ? [" ", source.startsWith("#") ? h("a", { href: source }, "See the test") : link(source, host(source))] : null);
+  // Each advisor critiques the ranked companies at one level, from the companies outwards.
+  const sourced = ({ text, source }) => [text, source ? [" ", source.startsWith("#") ? h("a", { href: source }, "See the test") : link(source, host(source))] : null];
+  function drawAdvisors(panel, byTicker, open) {
+    const name = (t) => byTicker[t]
+      ? h("button", { type: "button", class: "inline", onclick: () => open(byTicker[t]) }, byTicker[t].name) : t;
+    const names = (items) => items.map((x, i) => [i ? ", " : "", name(x.company)]);
+    const lines = (items) => items.map((x) => h("li", {}, name(x.company), ": ", sourced(x)));
     $("#advisors").hidden = !panel.advisors?.length;
-    $("#advisorsintro").textContent = `Four AI advisors looked at the ranked companies together, and at what owning some of them could mean for your money. They are AI, not licensed advisors, and they know nothing about you. Written ${date(panel.judged)}.`;
+    $("#advisorsintro").textContent = `Four AI advisors each test the judges' ranking at one level, from the companies themselves out to the economy and the law. Strongest and weakest mean at that level only. They are not tips, and the advisors are AI, not licensed. They know nothing about you. Written ${date(panel.judged)}.`;
     $("#advisorlist").append(...(panel.advisors ?? []).map((a) => h("article", {},
-      h("h3", {}, a.name), h("p", { class: "from" }, a.asks), h("p", { class: "view" }, a.view),
+      h("h3", {}, `${a.level} level: ${a.covers}`), h("p", { class: "from" }, `${a.name}. ${a.asks}`), h("p", { class: "view" }, a.view),
+      h("dl", {}, h("div", {}, h("dt", {}, "Strongest"), h("dd", {}, names(a.strongest))), h("div", {}, h("dt", {}, "Weakest"), h("dd", {}, names(a.weakest)))),
+      h("p", {}, h("strong", {}, "What the ranking misses: "), sourced(a.challenge)),
       h("p", {}, h("strong", {}, "Ask yourself: "), a.ask),
-      h("details", { class: "fold" }, h("summary", {}, "Why"), h("ul", {}, a.points.map(point))))));
+      h("details", { class: "fold" }, h("summary", {}, "Go deeper"),
+        h("h4", {}, "How it works at this level"), h("ul", {}, a.points.map((p) => h("li", {}, sourced(p)))),
+        h("h4", {}, "Why these look strongest"), h("ul", {}, lines(a.strongest)),
+        h("h4", {}, "Why these look weakest"), h("ul", {}, lines(a.weakest))))));
+  }
+  // The same lines in a company's details, for the companies an advisor named.
+  function levels(c, panel) {
+    const said = (panel.advisors ?? []).flatMap((a) => [
+      ...[["strongest", "among the strongest"], ["weakest", "among the weakest"]].flatMap(([k, label]) => a[k].filter((x) => x.company === c.ticker).map((x) => [a, label, x])),
+      ...(a.challenge.company === c.ticker ? [[a, "what the ranking misses", a.challenge]] : [])]);
+    return said.length ? [h("h3", {}, "What the advisors said, level by level"),
+      h("p", { class: "from" }, `AI advisors, ${date(panel.judged)}. Each compares the ranked companies at one level only. These aren't tips.`),
+      h("ul", { class: "levels" }, said.map(([a, label, x]) => h("li", {}, h("strong", {}, `${a.level} level`), h("span", {}, `, ${a.covers}: ${label}`), h("p", {}, sourced(x)))))] : [];
   }
 
   /* ---------- track record ---------- */
@@ -501,7 +520,7 @@
     $("#picksintro").textContent =
       `Companies you chose to follow, scored the same way as the rest. ${passing.length ? `${list(passing)} ${passing.length === 1 ? "passes" : "pass"} the site's growth limits, but the lowest growth score in the top 12 is ${Math.min(...top.map((c) => c.score))}, against ${list(mine.filter((c) => passing.includes(c.ticker)).map((c) => String(c.score)))} here.` : "None is growing fast enough for the top 12 right now."}`;
     $("#picklist").append(rowHeads("Company", "Panel", "Sales growth", "Price to sales"), ...mine.map((c) => verdictRow(c)));
-    drawAdvisors(panel);
+    drawAdvisors(panel, byTicker, open);
     drawChanges(data, panel, byTicker, open);
     drawRecord(record);
 

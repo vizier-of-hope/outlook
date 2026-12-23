@@ -85,6 +85,10 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .verdict.none { display: block; color: var(--soft); font-size: 15px }
 .split { margin: 0 0 14px; padding: 12px 14px; background: var(--tint) }
 .judges { list-style: none; margin: 0 0 22px; padding: 0 }
+.levels { list-style: none; margin: 0 0 22px; padding: 0 }
+.levels li { padding: 10px 0; border-top: 1px solid var(--rule) }
+.levels span { color: var(--soft); font-size: 15px }
+.levels p { margin: 2px 0 0 }
 .judges li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule) }
 .judges b { font: 700 24px/1.2 "Inter Tight", Inter, sans-serif }
 .judges span { color: var(--soft); font-size: 15px }
@@ -96,6 +100,13 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .advisors h3 { margin: 0 }
 .advisors .from { margin: 2px 0 10px }
 .advisors .view { font-size: 18px; line-height: 1.45 }
+.advisors dl { margin: 0 0 12px }
+.advisors dl div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule) }
+.advisors dl div:last-child { border-bottom: 1px solid var(--rule) }
+.advisors dt { font-weight: 600 }
+.advisors dd { margin: 0 }
+.advisors h4 { margin: 14px 0 4px }
+.advisors p a { color: var(--soft); font-size: 14px }
 .advisors .fold { margin: 0 }
 .advisors ul { list-style: none; margin: 0; padding: 0 }
 .advisors li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px }
