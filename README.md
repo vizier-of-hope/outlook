@@ -1,7 +1,7 @@
 # Outlook
 
-A website that ranks fast-growing US stocks from their SEC filings, gives a read on
-your own picks, and suggests others to look at. It has no build step and needs no API keys.
+A website that scans US-listed companies' SEC filings each weekday and features the
+fastest growers, alongside your own watchlist. It has no build step and needs no API keys.
 
 This is research, not financial advice.
 
@@ -17,29 +17,34 @@ Then open http://localhost:8000.
 
 | Part | Source | Updates |
 |---|---|---|
-| Sales, margins, scores, ratings, which ideas appear | SEC filings, through `scripts/update.py` | Every weekday, once published |
+| The top 12, industry trends, scores, and the points for and against | SEC filings, through `scripts/update.py` | Every weekday |
 | Price charts and today's movers | TradingView's embed widgets | Live |
 | Research notes, and the prices and targets in them | `site/data/notes.json`, written by hand | Only when edited. A note older than 21 days says so on the page |
 
-Refresh the filings yourself:
+Run the scan yourself (about three minutes, paced to stay inside SEC's limits):
 
 ```bash
 python3 scripts/update.py
 ```
 
-## Change the list
+## Change what it follows
 
-Edit `config/universe.json`, then run the update script.
+Edit `config/watchlist.json`, then run the update script.
 
-- **Add a company:** copy a line and change the ticker, name, theme, exchange and `cik`
-  (its SEC number, from [EDGAR company search](https://www.sec.gov/search-filings)).
-- **Make it one of your picks:** add `"yourPick": true`.
-- **Mark a takeover:** add `beingAcquired`, as on LITE. It is then never suggested as an idea.
+- **Follow a company:** add its ticker, name and `cik` (its SEC number, from
+  [EDGAR company search](https://www.sec.gov/search-filings)) to `watchlist`.
+- **Keep a company out of the top 12:** add it to `leaveOut`. Companies with a merger vote
+  or tender offer filed in the last nine months are left out automatically.
+- **Fix a name or an industry:** use `names` (by ticker) or `industryFixes` (by `cik`).
+- **A live chart says "Invalid Symbol":** the company is probably on NYSE American. Add its
+  ticker to `nyseAmerican`.
 
-The company has to file quarterly reports (10-Q) with the SEC. Most foreign companies don't.
+The scan's limits (`MIN_GROWTH`, `MIN_REVENUE`, `TOP` and so on) are in `scripts/update.py`.
+`config/industries.json` stores each company's industry code so the scan doesn't have to
+look up thousands of them every day. The script adds new companies to it.
 
-A company without a note still shows its figures. To add one, copy an entry in
-`site/data/notes.json` and give every claim a `source`.
+A company without a research note shows points worked out from its filings. To add a note,
+copy an entry in `site/data/notes.json` and give every claim a `source`.
 
 ## Scoring
 

@@ -1,3 +1,4 @@
+import datetime as dt
 import pathlib
 import sys
 import unittest
@@ -76,18 +77,95 @@ class Score(unittest.TestCase):
         self.assertEqual(u.stance(m, 100), "Speculative")
 
 
-class Ideas(unittest.TestCase):
-    def test_one_per_theme_and_strong_runner_up(self):
-        def c(t, theme, score, stance="Strong growth", **k):
-            return {"ticker": t, "theme": theme, "score": score, "stance": stance, "growth": 30, **k}
+def row(ticker, sector, score, **k):
+    return {"ticker": ticker, "sector": sector, "score": score, "stance": "Strong growth", "float": 1e9,
+            "growth": 40, "growthBefore": 40, "growthTTM": 40,
+            "scoreParts": {"growth": 20, "acceleration": 10, "grossMargin": 10}, **k}
 
+
+class Featured(unittest.TestCase):
+    def test_at_most_three_from_one_industry(self):
+        rows = [row(t, "x", 90 - i) for i, t in enumerate("ABCDE")] + [row("Z", "y", 50)]
+        self.assertEqual(u.featured(rows), ["A", "B", "C", "Z"])
+
+    def test_leaves_out_what_does_not_belong(self):
         rows = [
-            c("Z", "x", 95, beingAcquired={"by": "Y"}), c("A", "x", 93), c("B", "x", 90), c("C", "x", 89),
-            c("D", "y", 60), c("E", "y", 55),
-            c("F", "z", 99, "Speculative"), c("G", "z", 60, yourPick=True),
-            c("H", "w", 60, "Solid growth", growth=1.1), c("I", "w", 45, "Weaker growth"),
+            row("SPEC", "a", 99, stance="Speculative"), row("MINE", "b", 98, yourPick=True),
+            row("TINY", "c", 97, float=50e6), row("ONCE", "d", 96, growthBefore=-5),
+            row("LUMP", "e", 95, growthTTM=2), row("THIN", "h", 94, scoreParts={"growth": 60, "acceleration": 30}), row("GOOD", "f", 60), row("NEW", "g", 55, float=None, growthTTM=None),
         ]
-        self.assertEqual(u.ideas(rows), ["A", "B", "D"])
+        self.assertEqual(u.featured(rows), ["GOOD", "NEW"])
+
+    def test_stops_at_twelve(self):
+        self.assertEqual(len(u.featured([row(str(i), str(i), 80) for i in range(20)])), u.TOP)
+
+
+class Scan(unittest.TestCase):
+    def test_needs_two_fast_quarters_and_real_sales(self):
+        m = {"revenue": 30e6, "growth": 25, "before": 30}
+        self.assertTrue(u.fast(m))
+        self.assertFalse(u.fast({**m, "before": 5}))
+        self.assertFalse(u.fast({**m, "before": None}))
+        self.assertFalse(u.fast({**m, "revenue": 5e6}))
+        self.assertFalse(u.fast({**m, "revenue": 90e6, "growth": 5000}))
+
+    def test_periods_reach_back_far_enough_for_a_year_on_year_fourth_quarter(self):
+        p = u.periods(dt.date(2027, 2, 1))
+        self.assertEqual((p[0], p[8]), ("CY2025Q1", "CY2027Q1"))
+        self.assertIn("CY2025", p)
+
+    def test_recent_merger_vote_is_spotted(self):
+        recent = {"form": ["10-Q", "DEFM14A"], "filingDate": ["2026-11-01", "2026-09-01"]}
+        self.assertTrue(u.merger_filed(recent, "2026-03-01"))
+        self.assertFalse(u.merger_filed(recent, "2026-10-01"))
+
+    def test_only_nyse_and_nasdaq_count_as_listed(self):
+        self.assertIsNone(u.listing({"tickers": ["ABCD"], "exchanges": ["OTC"]}))
+        self.assertEqual(u.listing({"tickers": ["AB", "CD"], "exchanges": [None, "Nasdaq"]}), ("CD", "NASDAQ"))
+
+    def test_industry_groups(self):
+        for sic, name in ((3674, "Chips and hardware"), (2834, "Drugs and biotech"), (7372, "Software and internet"),
+                          (3760, "Aerospace and defense"), (3533, "Oil and gas"), (3559, "Machinery and vehicles")):
+            self.assertEqual(u.sector(sic), name)
+
+    def test_readable_names(self):
+        for raw, name in (("TWIST BIOSCIENCE CORP", "Twist Bioscience"), ("Rubrik, Inc.", "Rubrik"),
+                          ("CUBIC CORP /DE/", "Cubic"), ("VSE CORP", "VSE"), ("Credo Technology Group Holding Ltd", "Credo Technology")):
+            self.assertEqual(u.pretty(raw), name)
+
+    def test_past_view_ignores_later_filings(self):
+        facts = {"Revenues": {"units": {"USD": [fact("2025-01-01", "2025-03-31", 1, "2025-05-01"), Q3]}}}
+        self.assertEqual(len(u.known_on(facts, "2025-06-01")["Revenues"]["units"]["USD"]), 1)
+
+
+class Signals(unittest.TestCase):
+    base = {"growth": 60.0, "growthBefore": 40.0, "operatingMargin": -12.0, "marginChange": 9.0, "grossMargin": 70.0,
+            "revenue": 30e6, "revenueTTM": 100e6, "quarterEnd": "2026-09-30", "quarters": [{"growth": 60.0}, {"growth": 60.0}]}
+
+    def test_points_match_the_numbers(self):
+        s = u.signals(self.base, {}, {})
+        self.assertIn("sped up to 60%, from 40%", s["for"][0])
+        self.assertIn("\u221212%", s["against"][0])
+
+    def test_purchased_growth_is_flagged(self):
+        gw = {"Goodwill": {"units": {"USD": [
+            {"end": "2025-09-30", "val": 0, "filed": "2025-11-01"}, {"end": "2026-09-30", "val": 50e6, "filed": "2026-11-01"}]}}}
+        self.assertIn("bought other businesses", u.signals(self.base, gw, {})["against"][0])
+
+    def test_new_listing_is_judged_from_its_first_figure(self):
+        def gaap(first_filed):
+            return {"Revenues": {"units": {"USD": [fact("2025-01-01", "2025-03-31", 1, first_filed)]}},
+                    "Goodwill": {"units": {"USD": [{"end": "2026-06-30", "val": 50e6, "filed": "2026-08-01"},
+                                                   {"end": "2026-09-30", "val": 52e6, "filed": "2026-11-01"}]}}}
+        self.assertEqual(u.goodwill_added(gaap("2026-08-01"), "2025-10-05"), 2e6)   # listed this year
+        self.assertEqual(u.goodwill_added(gaap("2025-05-01"), "2025-10-05"), 52e6)  # had none a year ago
+
+    def test_stock_split_is_not_called_dilution(self):
+        def shares(now):
+            return {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+                {"end": "2025-09-30", "val": 100, "filed": "2025-11-01"}, {"end": "2026-10-30", "val": now, "filed": "2026-11-01"}]}}}
+        self.assertTrue(any("20% more shares" in t for t in u.signals(self.base, {}, shares(120))["against"]))
+        self.assertFalse(any("more shares" in t for t in u.signals(self.base, {}, shares(300))["against"]))
 
 
 if __name__ == "__main__":

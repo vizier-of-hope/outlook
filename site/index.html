@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlook stock trends</title>
-<meta name="claude:search" content="A stock trends site that ranks 39 US growth companies in six themes by the sales and margins in their SEC filings. It gives a read on three starting picks (TWST, QNT, NTSK) and suggests more ideas, each with reasons for and against, sources and a live price chart. Deep green and white, with a dot chart of growth by theme and a searchable table. Also a stock screener or watchlist.">
-<meta name="description" content="Which growth stocks are speeding up, scored from SEC filings, with sourced reasons for and against each idea.">
+<meta name="claude:search" content="A stock trends site that scans every US-listed company's SEC filings each weekday and features the 12 fastest-growing, highest-scoring ones, with sales trends by industry, a personal watchlist, live price charts and a searchable table. Deep green and white. Also a stock screener.">
+<meta name="description" content="The fastest-growing US companies, found by scanning every company's SEC filings each weekday.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -15,7 +15,7 @@
   <nav aria-label="Sections">
     <a class="logo" href="#top">Outlook</a>
     <div class="scroll links">
-      <a href="#picks">Your picks</a><a href="#ideas">Ideas</a><a href="#targets">Price check</a><a href="#market">Market today</a><a href="#companies">All companies</a><a href="#method">Method</a>
+      <a href="#leaders">Top 12</a><a href="#picks">Your watchlist</a><a href="#targets">Price check</a><a href="#market">Market today</a><a href="#companies">All fast growers</a><a href="#method">Method</a>
     </div>
   </nav>
   <h1 id="top">Loading the latest filings</h1>
@@ -25,20 +25,20 @@
     <figcaption id="stripnote"></figcaption>
   </figure>
   <div id="figures" class="figures"></div>
-  <p class="tested"><strong>These ratings describe the business, not the stock.</strong> In a 15-year test, companies with higher scores didn't go on to give better share returns. <a href="#tested">See the test</a></p>
+  <p class="tested"><strong>These rankings describe the business, not the stock.</strong> In a 15-year test, companies with higher scores didn't go on to give better share returns. <a href="#tested">See the test</a></p>
 </header>
 
 <main>
-  <section class="band" id="picks">
-    <h2>Your three picks</h2>
-    <p class="intro" id="picksintro"></p>
-    <div id="picklist"></div>
+  <section class="band" id="leaders">
+    <h2>Top 12 right now</h2>
+    <p class="intro" id="topintro"></p>
+    <div id="toplist" class="cards"></div>
   </section>
 
-  <section class="band tint" id="ideas">
-    <h2>Ideas to look at next</h2>
-    <p class="intro">The best-scoring company in each theme, if its sales are growing at least 20% and nobody is buying it. A second one gets in only with a score of 70 or more.</p>
-    <div id="idealist"></div>
+  <section class="band tint" id="picks">
+    <h2>Your watchlist</h2>
+    <p class="intro" id="picksintro"></p>
+    <div id="picklist" class="cards"></div>
   </section>
 
   <section class="band" id="targets">
@@ -54,11 +54,11 @@
   </section>
 
   <section class="band" id="companies">
-    <h2>All companies</h2>
-    <p class="intro">Choose a company for its last nine quarters, score and live chart.</p>
+    <h2>All fast growers</h2>
+    <p class="intro" id="allintro"></p>
     <div class="filters">
       <label for="q">Search<input id="q" type="search" placeholder="Name or ticker" autocomplete="off"></label>
-      <label for="theme">Theme<select id="theme"><option value="">All themes</option></select></label>
+      <label for="sector">Industry<select id="sector"><option value="">All industries</option></select></label>
       <label for="stance">Rating<select id="stance"><option value="">All ratings</option><option>Strong growth</option><option>Solid growth</option><option>Weaker growth</option><option>Speculative</option></select></label>
       <label for="sort" class="sort">Sort by<select id="sort"></select></label>
     </div>
@@ -66,13 +66,15 @@
       <thead><tr></tr></thead><tbody></tbody>
     </table></div>
     <p id="count" role="status"></p>
+    <button id="more" class="close wide" type="button" hidden>Show all</button>
   </section>
 
   <section class="band tint" id="method">
     <h2>How the ratings work</h2>
     <div class="cols">
       <div>
-        <p>Each company gets a score out of 100 from its latest quarterly filing. The score covers the business only. It knows nothing about the share price, which is why price is checked separately above.</p>
+        <p>Each weekday the site reads the latest quarterly sales of every company that files with the SEC. It keeps those listed on NYSE or Nasdaq with sales of at least $25M a quarter, growing at least 20% in each of the last two quarters and over the past year. The same quarter a year ago must have been at least $10M, so growth isn't from almost nothing.</p>
+        <p>Those get a score out of 100. It covers the business only and knows nothing about the share price. The 12 best make the front page, with at most three from one industry. They need at least three of the four measures below, and publicly held shares worth $300M or more where that is reported.</p>
         <table class="plain"><thead><tr><th>What counts</th><th>Points</th><th>Full marks at</th></tr></thead><tbody>
           <tr><td>Sales growth on a year ago</td><td>40</td><td>80%</td></tr>
           <tr><td>Growth speeding up on last quarter</td><td>20</td><td>20 points faster</td></tr>
@@ -89,9 +91,10 @@
         </dl>
         <h3>What this can't tell you</h3>
         <ul>
-          <li>Growth includes companies they bought. Filings don't separate it out, so check the notes.</li>
-          <li>The list was chosen by hand from six themes. It is not the whole market.</li>
-          <li>Research notes and the prices in them are written on a date and don't update themselves. The live charts do.</li>
+          <li>Growth includes companies they bought and one-off payments, such as a drug partner's milestone. The scan can't separate these out, so check the latest results.</li>
+          <li>Banks, insurers, property companies, and companies with a merger vote or tender offer under way are left out. So are most foreign companies, which don't file quarterly reports.</li>
+          <li>Industries come from the SEC's own codes, which can be broad or dated.</li>
+          <li>Some companies have a hand-written research note. Notes and the prices in them are written on a date and don't update themselves. The live charts do.</li>
         </ul>
       </div>
     </div>

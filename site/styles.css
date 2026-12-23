@@ -60,11 +60,20 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .tested { margin: 0; padding: 14px 0 20px; border-top: 1px solid #ffffff40; font-size: 15px; color: #dcebe2; max-width: none }
 .tested strong { color: #fff }
 
-.stock { border-top: 2px solid var(--ink); padding: 22px 0 40px; display: grid; gap: 24px 40px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) }
-.stock:last-child { padding-bottom: 0 }
-.stock header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline }
-.stock h3 { font-size: 28px; margin: 0 }
-.stock .theme { color: var(--soft); font-size: 15px; width: 100% }
+.cards { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)) }
+.card { border-top: 2px solid var(--ink); padding: 18px 0 12px; display: flex; flex-direction: column }
+.card header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline }
+.card h3 { font-size: 24px; margin: 0 }
+.card .rank { font: 700 24px/1.08 "Inter Tight", Inter, sans-serif; color: var(--soft) }
+.card .theme { color: var(--soft); font-size: 15px; margin: 8px 0 14px }
+.card .chip { color: var(--green) }
+.card .chip.strong { color: var(--bg) }
+.card .chip.weaker { color: var(--soft) }
+.card .chip.speculative { color: var(--coral) }
+.card .why { flex: 1; align-content: start }
+.new { font-size: 14px; font-weight: 600; color: var(--coral) }
+.from { font-size: 14px; color: var(--soft) }
+#dbody .why { margin-bottom: 22px }
 .read { font-size: 18px; line-height: 1.5; margin: 14px 0 18px }
 .chip { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px; padding: 3px 11px; border-radius: 99px; border: 1.5px solid currentColor; white-space: nowrap }
 .chip.strong { background: var(--green); color: var(--bg); border-color: var(--green) }
@@ -80,6 +89,7 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .facts dt { font-size: 14px; color: var(--soft); line-height: 1.35 }
 .facts dd { margin: 0; font: 700 26px/1.2 "Inter Tight", Inter, sans-serif }
 .facts small { display: block; font: 13px/1.35 Inter, system-ui, sans-serif; color: var(--soft) }
+.facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px }
 .facts .bad { color: var(--coral) }
 .qhead { font-size: 14px; color: var(--soft); margin: 0 0 8px }
 .quarters { display: flex; align-items: flex-end; gap: 2px; height: 128px; border-bottom: 1px solid var(--ink) }
@@ -141,6 +151,10 @@ dialog::backdrop { background: #00201bb3 }
 #dbody .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start }
 #dbody h2 { font-size: 30px }
 .close { min-width: 64px; min-height: 44px; border: 1.5px solid var(--soft); border-radius: 6px; text-align: center; font-weight: 600 }
+.wide { width: 100%; margin-top: 14px }
+.wide:hover { background: var(--tint) }
+.tint .wide:hover { background: var(--bg) }
+[hidden] { display: none !important }
 .parts { display: grid; gap: 8px; margin: 0 0 22px }
 .parts > div { display: grid; grid-template-columns: 13em minmax(0, 1fr) 5em; gap: 12px; align-items: center; font-size: 15px }
 .meter { height: 10px; background: var(--tint); border-radius: 5px; overflow: hidden }

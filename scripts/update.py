@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild site/data/fundamentals.json from SEC EDGAR filings.
+"""Scan US-listed companies' sales and rebuild site/data/fundamentals.json.
+
+1. Read the latest quarterly sales of every company that files with the SEC.
+2. Keep those whose sales grew at least 20% in each of the last two quarters.
+3. Score them from their full filings and feature the best.
 
 Source: https://data.sec.gov (public domain, no key). Standard library only.
 Every number on the site that comes from this file is filed data or simple
@@ -11,9 +15,14 @@ import gzip
 import json
 import os
 import pathlib
+import re
+import statistics
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://data.sec.gov"
@@ -39,6 +48,43 @@ def get(path):
     with urllib.request.urlopen(req, timeout=60) as res:
         body = res.read()
     return json.loads(gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body)
+
+
+_turn = threading.Lock()
+_next = [0.0]
+
+
+def fetch(path):
+    """get() with retries, paced at about 7 a second (SEC allows 10).
+    None when SEC has no such record."""
+    for attempt in range(4):
+        with _turn:
+            wait = max(0.0, _next[0] - time.time())
+            _next[0] = max(_next[0], time.time()) + 0.14
+        time.sleep(wait)
+        try:
+            return get(path)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            error = e
+        except OSError as e:
+            error = e
+        time.sleep(2 * (attempt + 1))
+    raise error
+
+
+def fetch_all(paths):
+    """{path: record}; a record SEC could not serve is None."""
+    def one(p):
+        try:
+            return p, fetch(p)
+        except OSError as e:
+            print(f"{p} FAILED: {e}", file=sys.stderr)
+            return p, None
+
+    with ThreadPoolExecutor(6) as pool:
+        return dict(pool.map(one, paths))
 
 
 def day(s):
@@ -216,53 +262,314 @@ def analyse(gaap):
     return m
 
 
-def ideas(rows):
-    """Tickers to feature: the best company in each theme rated Strong or Solid
-    growth with sales growing at least 20%, plus the runner-up when it also scores 70
-    or more. Companies being bought are skipped, because their price follows the
-    deal. Your own picks are shown separately, so they are not repeated here."""
+# ---------- the market scan ----------
+
+MIN_GROWTH = 20        # percent on a year ago, in each of the last two quarters
+MIN_REVENUE = 25e6     # a quarter
+MIN_BASE = 10e6        # the same quarter a year ago, so growth is not from almost nothing
+MIN_FLOAT = 300e6      # value of publicly held shares at the last annual report
+TOP = 12
+PER_SECTOR = 3         # so one hot industry cannot fill the whole list
+MERGER_FORMS = {"DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "SC 14D9"}
+
+# SEC industry codes (SIC) grouped into plain names. The first match wins.
+SECTORS = [
+    ("Drugs and biotech", [(2830, 2836), (8731, 8731)]),
+    ("Medical devices and labs", [(3826, 3826), (3840, 3859), (8071, 8071)]),
+    ("Health care services", [(8000, 8099)]),
+    ("Chips and hardware", [(3570, 3579), (3661, 3679), (3820, 3829)]),
+    ("Software and internet", [(7370, 7379)]),
+    ("Aerospace and defense", [(3480, 3489), (3720, 3729), (3760, 3769), (3812, 3812)]),
+    ("Power equipment", [(3510, 3519), (3600, 3629), (3690, 3699)]),
+    ("Oil and gas", [(1300, 1399), (2900, 2999), (3533, 3533), (4610, 4619), (4922, 4924), (5170, 5179)]),
+    ("Utilities", [(4900, 4999)]),
+    ("Mining and metals", [(1000, 1299), (1400, 1499), (3300, 3399)]),
+    ("Construction", [(1500, 1799), (2400, 2459), (3200, 3299)]),
+    ("Chemicals and materials", [(2600, 2699), (2800, 2829), (2850, 2899), (3050, 3099)]),
+    ("Food and farming", [(100, 999), (2000, 2199), (5140, 5159)]),
+    ("Media and telecom", [(2700, 2799), (4800, 4899), (7810, 7849)]),
+    ("Travel and leisure", [(5810, 5819), (7000, 7099), (7900, 7999)]),
+    ("Transport", [(4000, 4799)]),
+    ("Retail and wholesale", [(5000, 5999)]),
+    ("Consumer goods", [(2200, 2399), (2500, 2599), (2840, 2849), (3000, 3199), (3630, 3659), (3900, 3999)]),
+    ("Machinery and vehicles", [(3400, 3899)]),
+    ("Business services", [(7200, 8999)]),
+]
+
+
+def sector(sic):
+    return next((n for n, spans in SECTORS if any(a <= sic <= b for a, b in spans)), "Other")
+
+
+def is_financial(sic):
+    """Banks, insurers, property and shell companies: this score isn't built for them."""
+    return 6000 <= sic <= 6799
+
+
+def periods(today):
+    """SEC's names for each calendar quarter and year since two Januaries ago."""
+    first, last = (today.year - 2) * 4, today.year * 4 + (today.month - 1) // 3
+    return [f"CY{i // 4}Q{i % 4 + 1}" for i in range(first, last + 1)] + [
+        f"CY{y}" for y in range(today.year - 2, today.year + 1)]
+
+
+def scan(today):
+    """{cik: {"end", "revenue", "growth", "before"}} for every filer with a recent
+    quarter and one a year earlier, from SEC's all-company tables."""
+    paths = {f"/api/xbrl/frames/us-gaap/{tag}/USD/{p}.json": tag
+             for tag in REVENUE[:3] for p in periods(today)}
+    facts = {}
+    for path, table in fetch_all(paths).items():
+        for r in (table or {}).get("data", []):
+            facts.setdefault(r["cik"], {}).setdefault(paths[path], []).append({**r, "filed": ""})
+    found = {}
+    for cik, by_tag in facts.items():
+        rev = pick({t: {"units": {"USD": f}} for t, f in by_tag.items()}, REVENUE)
+        if not rev:
+            continue
+        ends = sorted(rev)
+        g = growth(rev, ends[-1])
+        if g is None or (today - day(ends[-1])).days > 200:
+            continue
+        found[cik] = {"end": ends[-1], "revenue": rev[ends[-1]], "growth": g,
+                      "before": growth(rev, ends[-2]) if len(ends) > 1 else None}
+    return found
+
+
+def fast(m):
+    """Growing at least 20% in both of the last two quarters, from a real base."""
+    return (m["revenue"] >= MIN_REVENUE and m["growth"] >= MIN_GROWTH
+            and m["revenue"] / (1 + m["growth"] / 100) >= MIN_BASE
+            and (m["before"] or 0) >= MIN_GROWTH)
+
+
+def merger_filed(recent, since):
+    """True when a merger vote or tender offer was filed on or after `since`."""
+    return any(f in MERGER_FORMS and d >= since
+               for f, d in zip(recent["form"], recent["filingDate"]))
+
+
+def listing(sub):
+    """(ticker, exchange) of the first NYSE or Nasdaq listing, or None. Preferred
+    shares ("ABC-PA") don't count: the company's ordinary shares aren't listed."""
+    for t, e in zip(sub["tickers"], sub["exchanges"]):
+        if e in ("NYSE", "Nasdaq") and "-P" not in t:
+            return t, e.upper()
+    return None
+
+
+SUFFIX = re.compile(r"[,\s]+(inc|corp|corporation|co|company|ltd|limited|llc|plc|lp|l\.p|n\.?v|s\.?a|ag|holdings?|group|the|class a)\.?$", re.I)
+
+
+def pretty(name):
+    """A readable company name from SEC's, which is often in capitals."""
+    name = re.sub(r"\s*/.*$|\s*\\.*$", "", name).strip()
+    while (short := SUFFIX.sub("", name).strip(" ,.")) != name and len(short) > 2:
+        name = short
+    if name.isupper() and not (" " not in name and len(name) <= 4):
+        name = " ".join(w if len(w) <= 3 and not re.search("[AEIOUY]", w) else w.capitalize()
+                        for w in name.split())
+    return name
+
+
+def known_on(facts, date):
+    """The same filings as they stood on a past date."""
+    return {k: {"units": {n: [f for f in v if f["filed"] <= date] for n, v in c["units"].items()}}
+            for k, c in facts.items()}
+
+
+def latest(facts, concept, unit, before="9999"):
+    """Newest reported value of a point-in-time figure, on or before a date."""
+    rows = [f for f in facts.get(concept, {}).get("units", {}).get(unit, []) if f["end"] <= before]
+    return max(rows, key=lambda f: (f["end"], f["filed"]))["val"] if rows else None
+
+
+def goodwill_added(gaap, since):
+    """Rise in goodwill, which is what buying a company leaves on the books. A
+    recent listing has no older filing, so its first reported figure is the base."""
+    then, now = latest(gaap, "Goodwill", "USD", since), latest(gaap, "Goodwill", "USD") or 0
+    if then is None:
+        filed = [f["filed"] for c in REVENUE for f in gaap.get(c, {}).get("units", {}).get("USD", [])]
+        rows = gaap.get("Goodwill", {}).get("units", {}).get("USD", [])
+        recent = filed and min(filed) > since
+        then = min(rows, key=lambda f: f["end"])["val"] if recent and rows else 0
+    return now - then
+
+
+def signals(m, gaap, dei):
+    """Up to two plain points each way, all from the filings."""
+    up, down = [], []
+    g, was, om = m["growth"], m["growthBefore"], m["operatingMargin"]
+    streak = 0
+    for q in reversed(m["quarters"]):
+        if q["growth"] is None or q["growth"] < MIN_GROWTH:
+            break
+        streak += 1
+    year_ago_end = (day(m["quarterEnd"]) - dt.timedelta(days=360)).isoformat()
+    bought = goodwill_added(gaap, year_ago_end)
+    shares, shares_then = (latest(dei, "EntityCommonStockSharesOutstanding", "shares", d)
+                           for d in ("9999", year_ago_end))
+
+    if was is not None and g - was >= 5:
+        up.append(f"Growth sped up to {g:,.0f}%, from {was:,.0f}% the quarter before.")
+    if streak >= 4:
+        up.append(f"Sales have grown more than {MIN_GROWTH}% for {'at least ' if streak == len(m['quarters']) else ''}{streak} quarters in a row.")
+    if om is not None and om > 0:
+        up.append(f"It is profitable, with an operating margin of {om:.0f}%.")
+    if m["marginChange"] is not None and m["marginChange"] >= 5 and om is not None and om <= 0:
+        up.append(f"Losses are shrinking: its operating margin improved by {m['marginChange']:.0f} points in a year.")
+    if (m["grossMargin"] or 0) >= 60:
+        up.append(f"It keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs.")
+
+    if bought > 0.1 * (m["revenueTTM"] or m["revenue"] * 4):
+        down.append("It bought other businesses in the past year, so part of this growth was purchased.")
+    if om is not None and om < 0:
+        down.append(f"It is losing money: its operating margin is \u2212{abs(om):,.0f}%.")
+    if was is not None and was - g >= 5:
+        down.append(f"Growth slowed to {g:,.0f}%, from {was:,.0f}% the quarter before.")
+    # A bigger jump is usually a stock split, not new shares being sold.
+    if shares and shares_then and 1.1 <= shares / shares_then <= 1.45:
+        down.append(f"It has {(shares / shares_then - 1) * 100:.0f}% more shares than a year ago, so each one owns less of the company.")
+    if m["grossMargin"] is not None and m["grossMargin"] < 25:
+        down.append(f"Margins are thin: it keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs.")
+    return {"for": up[:2], "against": down[:2]}
+
+
+def featured(rows):
+    """Tickers of the best-scoring fast growers: no speculative or watchlist
+    companies, none scored on fewer than three of the four measures, and at most
+    three from one industry."""
     chosen, seen = [], {}
-    for r in sorted(rows, key=lambda r: (-r["score"], r["ticker"])):
-        if r.get("yourPick") or r.get("beingAcquired"):
+    for r in sorted(rows, key=lambda r: (-r["score"], -r["growth"], r["ticker"])):
+        if r["stance"] == "Speculative" or r.get("yourPick") or (r["float"] or MIN_FLOAT) < MIN_FLOAT:
             continue
-        if r["stance"] not in ("Strong growth", "Solid growth") or r["growth"] < 20:
+        if len(r["scoreParts"]) < 3 or not steady(r) or seen.get(r["sector"], 0) >= PER_SECTOR:
             continue
-        n = seen.get(r["theme"], 0)
-        if n == 0 or (n == 1 and r["score"] >= 70):
-            chosen.append(r["ticker"])
-            seen[r["theme"]] = n + 1
+        chosen.append(r["ticker"])
+        seen[r["sector"]] = seen.get(r["sector"], 0) + 1
+        if len(chosen) == TOP:
+            break
     return chosen
 
 
+def steady(r):
+    """Fast in the latest quarter, the one before, and the year as a whole, which
+    rules out a single lumpy sale."""
+    return all(v is None or v >= MIN_GROWTH for v in (r["growth"], r["growthBefore"], r["growthTTM"]))
+
+
+def trends(market, industry):
+    """Median sales growth of each industry's listed companies, fastest first."""
+    groups = {}
+    for cik, m in market.items():
+        sic = industry.get(str(cik), 0)
+        if sic and not is_financial(sic) and m["revenue"] >= MIN_REVENUE:
+            groups.setdefault(sector(sic), []).append(m)
+    every = [m["growth"] for g in groups.values() for m in g]
+    rows = [{"name": n, "median": round(statistics.median(m["growth"] for m in g), 1),
+             "companies": len(g), "fast": sum(map(fast, g))}
+            for n, g in groups.items() if len(g) >= 20 and n != "Other"]
+    return {"companies": len(every), "median": round(statistics.median(every), 1),
+            "sectors": sorted(rows, key=lambda r: -r["median"])}
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=ROOT / "site/data/fundamentals.json")
     args = ap.parse_args()
-    universe = json.loads((ROOT / "config/universe.json").read_text())
-    rows, failed = [], []
-    for c in universe["companies"]:
+    config = json.loads((ROOT / "config/watchlist.json").read_text())
+    store = ROOT / "config/industries.json"
+    industry = json.loads(store.read_text())
+    picks = {c["cik"]: c for c in config["watchlist"]}
+    today = dt.datetime.now(dt.timezone.utc).date()
+
+    market = scan(today)
+    print(f"{len(market)} companies with a recent quarter and one a year earlier")
+    if len(market) < 2500:
+        sys.exit("The market scan came back short; keeping the existing data file.")
+
+    # Includes companies recorded as unlisted, so a new stock-market listing is noticed.
+    wanted = {c for c, m in market.items() if fast(m)} | set(picks)
+    # Learn the industry of companies not seen before, a few hundred at a time.
+    unseen = [c for c, m in market.items() if m["revenue"] >= MIN_REVENUE and str(c) not in industry]
+    path = "/submissions/CIK{:010d}.json".format
+    subs = fetch_all([path(c) for c in wanted | set(unseen[:400])])
+    for c in wanted | set(unseen[:400]):
+        if subs[path(c)]:
+            industry[str(c)] = int(subs[path(c)]["sic"] or 0) if listing(subs[path(c)]) else 0
+    industry.update(config["industryFixes"])
+    store.write_text(json.dumps(dict(sorted(industry.items(), key=lambda i: int(i[0]))), separators=(",", ":")) + "\n")
+
+    since = (today - dt.timedelta(days=270)).isoformat()
+    kept = {}
+    for c in wanted:
+        sub = subs[path(c)]
+        if not sub or not listing(sub):
+            continue
+        if c not in picks and (is_financial(industry[str(c)]) or listing(sub)[0] in config["leaveOut"]
+                               or merger_filed(sub["filings"]["recent"], since)):
+            continue
+        kept[c] = sub
+
+    month_ago = (today - dt.timedelta(days=30)).isoformat()
+    path = "/api/xbrl/companyfacts/CIK{:010d}.json".format
+    concepts = REVENUE + GROSS_PROFIT + COST + OPERATING_INCOME + ["Goodwill"]
+    rows, before, failed = [], [], []
+
+    def one(c):
+        """Fetch and boil down one company; the raw filing is too big to keep."""
+        ticker, exchange = listing(kept[c])
+        # The SEC files NYSE American under NYSE, but live charts need its own code.
+        exchange = "AMEX" if ticker in config["nyseAmerican"] else exchange
+        base = {"ticker": ticker, "cik": c, "exchange": exchange,
+                "name": config["names"].get(ticker) or pretty(kept[c]["name"]),
+                "sector": sector(industry[str(c)])}
+        if c in picks:
+            base["yourPick"] = True
         try:
-            facts = get(f"/api/xbrl/companyfacts/CIK{c['cik']:010d}.json")["facts"]
-            row = {**c, **analyse(facts["us-gaap"])}
-            rows.append(row)
-            print(f"{c['ticker']:5} {row['quarterEnd']} score {row['score']}")
+            facts = fetch(path(c))["facts"]
+            dei = facts.get("dei", {})
+            gaap = {k: facts["us-gaap"][k] for k in concepts if k in facts["us-gaap"]}
+            base["float"] = latest(dei, "EntityPublicFloat", "USD")
+            m = analyse(gaap)
+            row = {**base, **m, "signals": signals(m, gaap, dei)}
         except Exception as e:  # one bad filing must not blank the whole site
-            failed.append({"ticker": c["ticker"], "name": c["name"], "reason": str(e)})
-            print(f"{c['ticker']:5} FAILED: {e}", file=sys.stderr)
-        time.sleep(0.25)  # well under SEC's 10 requests a second
-    if len(rows) < len(universe["companies"]) * 0.8:
+            return {**base, "reason": str(e)}, None
+        try:
+            return row, {**base, **analyse(known_on(gaap, month_ago))}
+        except Exception:  # nothing usable a month ago, such as a new listing
+            return row, None
+
+    with ThreadPoolExecutor(6) as pool:
+        for row, old in pool.map(one, kept):
+            if "reason" in row:
+                failed.append({k: row[k] for k in ("ticker", "name", "reason")})
+            elif row.get("yourPick") or steady(row):
+                rows.append(row)
+            if old:
+                before.append(old)
+    print(f"{len(kept)} fast growers read, {len(rows)} kept, {len(failed)} failed")
+    if len(failed) > 0.2 * len(kept):
         sys.exit("Too many companies failed; keeping the existing data file.")
-    rows.sort(key=lambda r: (-r["score"], r["ticker"]))
+
+    rows.sort(key=lambda r: (-r["score"], -r["growth"], r["ticker"]))
+    top, top_then = featured(rows), set(featured(before))
     out = {
-        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+        "updated": today.isoformat(),
         "source": "SEC EDGAR company facts",
-        "themes": universe["themes"],
-        "yourPicks": [c["ticker"] for c in universe["companies"] if c.get("yourPick")],
-        "ideas": ideas(rows),
+        "scanned": len(market),
+        "market": trends(market, industry),
+        "yourPicks": [r["ticker"] for c in picks for r in rows if r["cik"] == c],
+        "top": [{"ticker": t, "new": t not in top_then} for t in top],
         "companies": rows,
         "failed": failed,
     }
-    pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+    body = ",\n".join(f' "{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in out.items() if k != "companies")
+    lines = ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in rows)
+    pathlib.Path(args.out).write_text(f'{{\n{body},\n "companies": [\n{lines}\n ]\n}}\n')
+    for t in top:
+        r = next(r for r in rows if r["ticker"] == t)
+        print(f"{t:6}{r['score']:4} {r['growth']:6.0f}%  {r['sector']:26}{r['name']}{'  NEW' if t not in top_then else ''}")
 
 
 if __name__ == "__main__":
