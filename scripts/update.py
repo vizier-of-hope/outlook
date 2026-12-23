@@ -151,7 +151,7 @@ def stance(m, points):
     yearly = m["revenueTTM"] or m["revenue"] * 4
     if yearly < 100e6 or (m["operatingMargin"] or 0) < -100:
         return "Speculative"
-    return "Leader" if points >= 70 else "Watch" if points >= 50 else "Pass for now"
+    return "Strong growth" if points >= 70 else "Solid growth" if points >= 50 else "Weaker growth"
 
 
 def margin_change(now, before):
@@ -217,15 +217,15 @@ def analyse(gaap):
 
 
 def ideas(rows):
-    """Tickers to feature: the best company in each theme rated Leader or Watch
-    with sales growing at least 20%, plus the runner-up when it also scores 70
+    """Tickers to feature: the best company in each theme rated Strong or Solid
+    growth with sales growing at least 20%, plus the runner-up when it also scores 70
     or more. Companies being bought are skipped, because their price follows the
     deal. Your own picks are shown separately, so they are not repeated here."""
     chosen, seen = [], {}
     for r in sorted(rows, key=lambda r: (-r["score"], r["ticker"])):
         if r.get("yourPick") or r.get("beingAcquired"):
             continue
-        if r["stance"] not in ("Leader", "Watch") or r["growth"] < 20:
+        if r["stance"] not in ("Strong growth", "Solid growth") or r["growth"] < 20:
             continue
         n = seen.get(r["theme"], 0)
         if n == 0 or (n == 1 and r["score"] >= 70):

@@ -57,6 +57,8 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .figures .big { display: block; font-size: clamp(17px, 3.6vw, 40px); margin: 4px 0; color: #fff }
 .figures span { font-size: 14px; color: #dcebe2 }
 .figures a:hover strong { text-decoration: underline }
+.tested { margin: 0; padding: 14px 0 20px; border-top: 1px solid #ffffff40; font-size: 15px; color: #dcebe2; max-width: none }
+.tested strong { color: #fff }
 
 .stock { border-top: 2px solid var(--ink); padding: 22px 0 40px; display: grid; gap: 24px 40px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) }
 .stock:last-child { padding-bottom: 0 }
@@ -65,9 +67,9 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .stock .theme { color: var(--soft); font-size: 15px; width: 100% }
 .read { font-size: 18px; line-height: 1.5; margin: 14px 0 18px }
 .chip { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px; padding: 3px 11px; border-radius: 99px; border: 1.5px solid currentColor; white-space: nowrap }
-.chip.leader { background: var(--green); color: var(--bg); border-color: var(--green) }
-.chip.watch { color: var(--green) }
-.chip.pass { color: var(--soft) }
+.chip.strong { background: var(--green); color: var(--bg); border-color: var(--green) }
+.chip.solid { color: var(--green) }
+.chip.weaker { color: var(--soft) }
 .chip.speculative { color: var(--coral) }
 .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
 .why h4 { margin: 0 0 6px; font-size: 15px }
@@ -130,6 +132,7 @@ dl { margin: 0 0 24px }
 .cols dd { margin: 0 0 10px; color: var(--soft) }
 .cols ul { margin: 0; padding-left: 18px }
 footer { background: var(--field); color: #e2efe7; font-size: 15px }
+.finding { margin-top: 40px; max-width: 80ch }
 footer p { max-width: 80ch }
 
 dialog { border: 0; padding: 0; width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); border-radius: 12px; background: var(--bg); color: var(--ink) }

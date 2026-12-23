@@ -1,7 +1,7 @@
 {
   "TWST": {
     "researched": "2026-12-23",
-    "read": "The business is in good shape, but the share price already sits close to the average target and has been swinging wildly. One to buy on a dip rather than chase.",
+    "read": "The business is in good shape, but the share price already sits close to the average target and has been swinging wildly.",
     "price": {
       "value": 128.61,
       "asOf": "2026-12-22",
@@ -85,7 +85,7 @@
   },
   "NTSK": {
     "researched": "2026-12-23",
-    "read": "The steadiest of your three: recurring sales, a raised forecast and real demand for AI security. The jump since earnings has carried it past the average target, so better to add on weakness than chase it.",
+    "read": "The steadiest of your three: recurring sales, a raised forecast and real demand for AI security. The jump since earnings has already carried it past the average target.",
     "price": {
       "value": 38.64,
       "asOf": "2026-12-22",
@@ -274,7 +274,7 @@
   },
   "RBRK": {
     "researched": "2026-12-23",
-    "read": "Good company, awkward moment. Growth is strong and it makes real cash, but it rose about 40% in a week and now sits at its high, above the average target. One to have ready for a dip.",
+    "read": "Good company, awkward moment. Growth is strong and it makes real cash, but it rose about 40% in a week and now sits at its high, above the average target.",
     "price": {
       "value": 139.4,
       "asOf": "2026-12-21",

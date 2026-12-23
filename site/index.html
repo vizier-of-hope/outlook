@@ -25,6 +25,7 @@
     <figcaption id="stripnote"></figcaption>
   </figure>
   <div id="figures" class="figures"></div>
+  <p class="tested"><strong>These ratings describe the business, not the stock.</strong> In a 15-year test, companies with higher scores didn't go on to give better share returns. <a href="#tested">See the test</a></p>
 </header>
 
 <main>
@@ -58,7 +59,7 @@
     <div class="filters">
       <label for="q">Search<input id="q" type="search" placeholder="Name or ticker" autocomplete="off"></label>
       <label for="theme">Theme<select id="theme"><option value="">All themes</option></select></label>
-      <label for="stance">Rating<select id="stance"><option value="">All ratings</option><option>Leader</option><option>Watch</option><option>Pass for now</option><option>Speculative</option></select></label>
+      <label for="stance">Rating<select id="stance"><option value="">All ratings</option><option>Strong growth</option><option>Solid growth</option><option>Weaker growth</option><option>Speculative</option></select></label>
       <label for="sort" class="sort">Sort by<select id="sort"></select></label>
     </div>
     <div class="scroll"><table class="stack" id="table">
@@ -81,9 +82,9 @@
       </div>
       <div>
         <dl>
-          <dt>Leader</dt><dd>70 or more.</dd>
-          <dt>Watch</dt><dd>50 to 69.</dd>
-          <dt>Pass for now</dt><dd>Under 50.</dd>
+          <dt>Strong growth</dt><dd>70 or more.</dd>
+          <dt>Solid growth</dt><dd>50 to 69.</dd>
+          <dt>Weaker growth</dt><dd>Under 50.</dd>
           <dt>Speculative</dt><dd>Sales under $100M a year, or operating losses bigger than sales, whatever the score.</dd>
         </dl>
         <h3>What this can't tell you</h3>
@@ -93,6 +94,12 @@
           <li>Research notes and the prices in them are written on a date and don't update themselves. The live charts do.</li>
         </ul>
       </div>
+    </div>
+    <div class="finding">
+    <h3 id="tested">Does a high score mean a better stock?</h3>
+    <p>No. The score was tested on a random sample of US companies from 2011 to 2026, using only the filings that were public on each date. A higher score didn't go with better share returns over the next three or twelve months. High scorers also had bigger swings, both up and down.</p>
+    <p>It says more about the business. Companies rated Strong or Solid growth were still growing at least 20% a year later about 41% of the time, against 18% for those rated Weaker growth. Growth usually slowed a lot, though, even at the strongest.</p>
+    <p>The share-price part of the test leaves out companies that were later bought or went bust, because free price records don't cover them.</p>
     </div>
   </section>
 </main>

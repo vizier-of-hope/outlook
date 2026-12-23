@@ -34,7 +34,7 @@
   const secPage = (c) =>
     `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.cik}&type=10-&dateb=&owner=include&count=10`;
 
-  const ICON = { Leader: "▲", Watch: "●", "Pass for now": "–", Speculative: "!" };
+  const ICON = { "Strong growth": "▲", "Solid growth": "●", "Weaker growth": "–", Speculative: "!" };
   const chip = (s) =>
     h("span", { class: `chip ${s.split(" ")[0].toLowerCase()}` },
       h("span", { "aria-hidden": "true" }, ICON[s]), s);
@@ -159,7 +159,7 @@
     const box = $("#strip"), W = box.clientWidth;
     if (!W) return;
     const small = W < 640, left = small ? 0 : 250, over = small ? 62 : 110;
-    const top = 8, rowH = small ? 96 : 66, head = small ? 26 : 0, r = 7;
+    const top = 8, rowH = small ? 114 : 66, head = small ? 26 : 0, r = 7;
     const lo = Math.min(-40, ...data.companies.map((c) => c.growth)), x1 = W - over - 12;
     const x = (v) => left + r + (Math.min(v, CAP) - lo) / (CAP - lo) * (x1 - left - r);
     const rows = data.themeRows, H = top + rows.length * rowH + 30;
@@ -205,6 +205,8 @@
       }
       // Name your picks and the ideas, wherever the label has clear space.
       const taken = marks.map((m) => [m.px - r, m.py - r, m.px + r, m.py + r]);
+      // On phones the theme name sits above its dots, so keep labels off this one and the next.
+      if (small) for (const [k, n] of [[i, t], [i + 1, rows[i + 1]]]) if (n) taken.push([0, top + k * rowH + 4, n.name.length * 8 + 4, top + k * rowH + 23]);
       const wanted = marks.filter((m) => featured.has(m.c.ticker)).sort((a, b) => !!b.c.yourPick - !!a.c.yourPick);
       for (const m of wanted) {
         const w = m.c.ticker.length * 9 + 4;
@@ -287,7 +289,7 @@
       ["12-month growth", (c) => c.growthTTM, true], ["Gross margin", (c) => c.grossMargin, true],
       ["Operating margin", (c) => c.operatingMargin, true], ["Sales, 12 months", (c) => c.revenueTTM, true],
     ];
-    const order = { Leader: 0, Watch: 1, "Pass for now": 2, Speculative: 3 };
+    const order = { "Strong growth": 0, "Solid growth": 1, "Weaker growth": 2, Speculative: 3 };
     let by = 2, dir = -1;
     const heads = cols.map(([name, , num], i) =>
       h("th", { scope: "col", class: num ? "num" : null }, h("button", {
@@ -342,10 +344,10 @@
 
     const [first, second] = data.themeRows;
     $("#top").textContent = `${first.name} is where sales are growing fastest`;
-    const lead = mine.filter((c) => c.stance === "Leader").length;
+    const lead = mine.filter((c) => c.stance === "Strong growth").length;
     $("#lede").textContent =
       `The typical company there sold ${Math.round(first.median)}% more than a year ago. ${second.name} comes next at ${Math.round(second.median)}%. ` +
-      (lead ? `${WORDS[lead]} of your ${mine.length} picks rate${lead === 1 ? "s" : ""} as a Leader.` : `None of your ${mine.length} picks rates as a Leader yet.`);
+      (lead ? `${WORDS[lead]} of your ${mine.length} picks rate${lead === 1 ? "s" : ""} Strong growth.` : `None of your ${mine.length} picks rates Strong growth yet.`);
     $("#stripnote").append(h("span", { class: "key" }), "Your picks. ",
       `Each dot is one of ${data.companies.length} companies, placed by how much its latest quarterly sales grew on a year ago. The white line marks the typical company in each theme. Choose a dot for details. Filings read ${date(data.updated)}.`);
     $("#figures").append(...mine.map((c) => h("a", { href: `#${c.ticker.toLowerCase()}` },
@@ -353,9 +355,9 @@
 
     const card = (c) => stockCard(c, notes[c.ticker], data.themes);
     const spec = mine.filter((c) => c.stance === "Speculative").map((c) => c.ticker);
-    const watch = mine.filter((c) => c.stance === "Watch").map((c) => c.ticker);
+    const solid = mine.filter((c) => c.stance === "Solid growth").map((c) => c.ticker);
     $("#picksintro").textContent =
-      `Scored the same way as every other company here.${watch.length ? ` ${list(watch)} rate${watch.length === 1 ? "s" : ""} Watch.` : ""}${spec.length ? ` ${list(spec)} rate${spec.length === 1 ? "s" : ""} Speculative.` : ""}`;
+      `Scored the same way as every other company here.${solid.length ? ` ${list(solid)} rate${solid.length === 1 ? "s" : ""} Solid growth.` : ""}${spec.length ? ` ${list(spec)} rate${spec.length === 1 ? "s" : ""} Speculative.` : ""}`;
     $("#picklist").append(...mine.map(card));
     $("#idealist").append(...ideas.map(card));
 

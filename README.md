@@ -46,6 +46,10 @@ A company without a note still shows its figures. To add one, copy an entry in
 The weights and limits are at the top of the scoring section in `scripts/update.py`, and
 the page's Method section explains them. If you change one, change the other.
 
+The score describes the business, not the stock. In a test on a random sample of US
+companies from 2011 to 2026, higher scores didn't go with better share returns. The Method
+section says what was found and what the test leaves out.
+
 ```bash
 python3 -m unittest discover -s tests
 ```

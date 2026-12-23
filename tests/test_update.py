@@ -69,7 +69,7 @@ class Score(unittest.TestCase):
 
     def test_tiny_revenue_is_speculative_whatever_the_score(self):
         self.assertEqual(u.stance({"revenueTTM": 30e6, "revenue": 9e6, "operatingMargin": 5}, 95), "Speculative")
-        self.assertEqual(u.stance({"revenueTTM": None, "revenue": 400e6, "operatingMargin": None}, 75), "Leader")
+        self.assertEqual(u.stance({"revenueTTM": None, "revenue": 400e6, "operatingMargin": None}, 75), "Strong growth")
 
     def test_losses_bigger_than_revenue_are_speculative(self):
         m = {"revenueTTM": 380e6, "revenue": 170e6, "operatingMargin": -249}
@@ -78,14 +78,14 @@ class Score(unittest.TestCase):
 
 class Ideas(unittest.TestCase):
     def test_one_per_theme_and_strong_runner_up(self):
-        def c(t, theme, score, stance="Leader", **k):
+        def c(t, theme, score, stance="Strong growth", **k):
             return {"ticker": t, "theme": theme, "score": score, "stance": stance, "growth": 30, **k}
 
         rows = [
             c("Z", "x", 95, beingAcquired={"by": "Y"}), c("A", "x", 93), c("B", "x", 90), c("C", "x", 89),
             c("D", "y", 60), c("E", "y", 55),
             c("F", "z", 99, "Speculative"), c("G", "z", 60, yourPick=True),
-            c("H", "w", 60, "Watch", growth=1.1), c("I", "w", 45, "Pass for now"),
+            c("H", "w", 60, "Solid growth", growth=1.1), c("I", "w", 45, "Weaker growth"),
         ]
         self.assertEqual(u.ideas(rows), ["A", "B", "D"])
 

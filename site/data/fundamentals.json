@@ -97,7 +97,7 @@
     "grossMargin": 12.8,
     "marginChange": 20.0
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "SITM",
@@ -169,7 +169,7 @@
     "grossMargin": 12.9,
     "marginChange": 20.0
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "MXL",
@@ -241,7 +241,7 @@
     "grossMargin": 14.7,
     "marginChange": 20.0
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "ALAB",
@@ -313,7 +313,7 @@
     "grossMargin": 18.1,
     "marginChange": 11.1
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "AAOI",
@@ -385,7 +385,7 @@
     "grossMargin": 7.0,
     "marginChange": 16.5
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "SEI",
@@ -456,7 +456,7 @@
     "acceleration": 25.0,
     "marginChange": 5.8
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "SMTC",
@@ -528,7 +528,7 @@
     "grossMargin": 14.7,
     "marginChange": 16.4
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "IONQ",
@@ -671,7 +671,7 @@
     "grossMargin": 8.4,
     "marginChange": 12.3
    },
-   "stance": "Leader"
+   "stance": "Strong growth"
   },
   {
    "ticker": "BE",
@@ -743,7 +743,7 @@
     "grossMargin": 8.4,
     "marginChange": 17.8
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "COHR",
@@ -814,7 +814,7 @@
     "acceleration": 22.6,
     "grossMargin": 12.2
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "ONDS",
@@ -958,7 +958,7 @@
     "grossMargin": 16.0,
     "marginChange": 4.9
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "VOYG",
@@ -1030,7 +1030,7 @@
     "grossMargin": 2.9,
     "marginChange": 0.7
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "KRMN",
@@ -1102,7 +1102,7 @@
     "grossMargin": 10.7,
     "marginChange": 5.2
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "POWL",
@@ -1174,7 +1174,7 @@
     "grossMargin": 8.7,
     "marginChange": 9.4
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "RBRK",
@@ -1246,7 +1246,7 @@
     "grossMargin": 19.7,
     "marginChange": 12.6
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "CRWD",
@@ -1318,7 +1318,7 @@
     "grossMargin": 19.0,
     "marginChange": 10.0
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "NET",
@@ -1390,7 +1390,7 @@
     "grossMargin": 17.8,
     "marginChange": 5.3
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "TWST",
@@ -1463,7 +1463,7 @@
     "grossMargin": 13.3,
     "marginChange": 14.0
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "NTSK",
@@ -1530,7 +1530,7 @@
     "acceleration": 10.9,
     "grossMargin": 23.3
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "EOSE",
@@ -1601,7 +1601,7 @@
     "acceleration": 0.0,
     "grossMargin": 0.0
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "OKTA",
@@ -1673,7 +1673,7 @@
     "grossMargin": 20.0,
     "marginChange": 12.9
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "QNT",
@@ -1807,7 +1807,7 @@
     "grossMargin": 18.8,
     "marginChange": 14.0
    },
-   "stance": "Watch"
+   "stance": "Solid growth"
   },
   {
    "ticker": "GH",
@@ -1879,7 +1879,7 @@
     "grossMargin": 16.4,
     "marginChange": 7.0
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "NTRA",
@@ -1950,7 +1950,7 @@
     "acceleration": 10.2,
     "marginChange": 14.9
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "ZS",
@@ -2022,7 +2022,7 @@
     "grossMargin": 19.3,
     "marginChange": 7.4
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "QBTS",
@@ -2165,7 +2165,7 @@
     "acceleration": 4.4,
     "marginChange": 13.4
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "KTOS",
@@ -2237,7 +2237,7 @@
     "grossMargin": 5.6,
     "marginChange": 4.6
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "SAIL",
@@ -2309,7 +2309,7 @@
     "grossMargin": 16.9,
     "marginChange": 4.7
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "TEM",
@@ -2380,7 +2380,7 @@
     "acceleration": 13.5,
     "marginChange": 12.0
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "PL",
@@ -2452,7 +2452,7 @@
     "grossMargin": 14.6,
     "marginChange": 7.9
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "VCYT",
@@ -2524,7 +2524,7 @@
     "grossMargin": 17.6,
     "marginChange": 2.3
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "ADPT",
@@ -2596,7 +2596,7 @@
     "grossMargin": 19.1,
     "marginChange": 0.0
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   },
   {
    "ticker": "RGTI",
@@ -2801,7 +2801,7 @@
     "acceleration": 0.0,
     "grossMargin": 0.0
    },
-   "stance": "Pass for now"
+   "stance": "Weaker growth"
   }
  ],
  "failed": []
