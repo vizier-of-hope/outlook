@@ -1,0 +1,2808 @@
+{
+ "updated": "2026-12-23",
+ "source": "SEC EDGAR company facts",
+ "themes": {
+  "bio": "DNA and precision medicine",
+  "quantum": "Quantum computing",
+  "security": "Cybersecurity",
+  "optics": "AI data-center plumbing",
+  "space": "Space and defense",
+  "power": "Power for AI"
+ },
+ "yourPicks": [
+  "TWST",
+  "QNT",
+  "NTSK"
+ ],
+ "ideas": [
+  "SITM",
+  "MXL",
+  "SEI",
+  "RKLB",
+  "RBRK"
+ ],
+ "companies": [
+  {
+   "ticker": "LITE",
+   "name": "Lumentum",
+   "cik": 1633978,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "beingAcquired": {
+    "by": "Marvell",
+    "announced": "2026-11-02",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169dex991.htm"
+   },
+   "quarterEnd": "2026-09-26",
+   "revenue": 1262600000,
+   "revenueTTM": 3742800000,
+   "growthTTM": 103.2,
+   "growth": 136.5,
+   "growthBefore": 109.3,
+   "acceleration": 27.2,
+   "grossMargin": 51.0,
+   "operatingMargin": 28.5,
+   "marginChange": 27.2,
+   "quarters": [
+    {
+     "end": "2024-09-28",
+     "revenue": 336900000,
+     "growth": null
+    },
+    {
+     "end": "2024-12-28",
+     "revenue": 402200000,
+     "growth": null
+    },
+    {
+     "end": "2025-03-29",
+     "revenue": 425200000,
+     "growth": null
+    },
+    {
+     "end": "2025-06-28",
+     "revenue": 480700000,
+     "growth": null
+    },
+    {
+     "end": "2025-09-27",
+     "revenue": 533800000,
+     "growth": 58.4
+    },
+    {
+     "end": "2025-12-27",
+     "revenue": 665500000,
+     "growth": 65.5
+    },
+    {
+     "end": "2026-03-28",
+     "revenue": 808400000,
+     "growth": 90.1
+    },
+    {
+     "end": "2026-06-27",
+     "revenue": 1006300000,
+     "growth": 109.3
+    },
+    {
+     "end": "2026-09-26",
+     "revenue": 1262600000,
+     "growth": 136.5
+    }
+   ],
+   "score": 93,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 12.8,
+    "marginChange": 20.0
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "SITM",
+   "name": "SiTime",
+   "cik": 1451809,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 298671000,
+   "revenueTTM": 682955000,
+   "growthTTM": 142.6,
+   "growth": 257.4,
+   "growthBefore": 126.5,
+   "acceleration": 130.9,
+   "grossMargin": 51.6,
+   "operatingMargin": 2.8,
+   "marginChange": 22.0,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 57698000,
+     "growth": 62.4
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 68111000,
+     "growth": 60.6
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 60314000,
+     "growth": 82.6
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 69494000,
+     "growth": 58.4
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 83567000,
+     "growth": 44.8
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 113285000,
+     "growth": 66.3
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 113567000,
+     "growth": 88.3
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 157432000,
+     "growth": 126.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 298671000,
+     "growth": 257.4
+    }
+   ],
+   "score": 93,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 12.9,
+    "marginChange": 20.0
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "MXL",
+   "name": "MaxLinear",
+   "cik": 1288469,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 218057000,
+   "revenueTTM": 660528000,
+   "growthTTM": 56.0,
+   "growth": 72.4,
+   "growthBefore": 55.2,
+   "acceleration": 17.3,
+   "grossMargin": 58.7,
+   "operatingMargin": 13.9,
+   "marginChange": 46.5,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 81102000,
+     "growth": -40.2
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 92167000,
+     "growth": -26.5
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 95933000,
+     "growth": 0.7
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 108813000,
+     "growth": 18.3
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 126459000,
+     "growth": 55.9
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 136436000,
+     "growth": 48.0
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 137188000,
+     "growth": 43.0
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 168847000,
+     "growth": 55.2
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 218057000,
+     "growth": 72.4
+    }
+   ],
+   "score": 90,
+   "scoreParts": {
+    "growth": 36.2,
+    "acceleration": 18.6,
+    "grossMargin": 14.7,
+    "marginChange": 20.0
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "ALAB",
+   "name": "Astera Labs",
+   "cik": 1736297,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 584899000,
+   "revenueTTM": 1556243000,
+   "growthTTM": 115.2,
+   "growth": 153.7,
+   "growthBefore": 104.5,
+   "acceleration": 49.2,
+   "grossMargin": 72.3,
+   "operatingMargin": 30.6,
+   "marginChange": 6.6,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 113086000,
+     "growth": 206.2
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 141096000,
+     "growth": 179.3
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 159442000,
+     "growth": 144.3
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 191925000,
+     "growth": 149.7
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 230575000,
+     "growth": 103.9
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 270583000,
+     "growth": 91.8
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 308361000,
+     "growth": 93.4
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 392400000,
+     "growth": 104.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 584899000,
+     "growth": 153.7
+    }
+   ],
+   "score": 89,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 18.1,
+    "marginChange": 11.1
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "AAOI",
+   "name": "Applied Optoelectronics",
+   "cik": 1158114,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 269875000,
+   "revenueTTM": 747215000,
+   "growthTTM": 77.2,
+   "growth": 127.5,
+   "growthBefore": 86.4,
+   "acceleration": 41.1,
+   "grossMargin": 28.2,
+   "operatingMargin": -0.5,
+   "marginChange": 14.8,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 65151000,
+     "growth": 4.2
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 100271000,
+     "growth": 65.9
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 99859000,
+     "growth": 145.5
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 102952000,
+     "growth": 137.9
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 118630000,
+     "growth": 82.1
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 134274000,
+     "growth": 33.9
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 151144000,
+     "growth": 51.4
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 191922000,
+     "growth": 86.4
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 269875000,
+     "growth": 127.5
+    }
+   ],
+   "score": 84,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 7.0,
+    "marginChange": 16.5
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "SEI",
+   "name": "Solaris Energy Infrastructure",
+   "cik": 1697500,
+   "theme": "power",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 341089000,
+   "revenueTTM": 936430000,
+   "growthTTM": 73.8,
+   "growth": 104.4,
+   "growthBefore": 46.9,
+   "acceleration": 57.5,
+   "grossMargin": null,
+   "operatingMargin": 19.6,
+   "marginChange": -3.1,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 75018000,
+     "growth": 7.7
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 96297000,
+     "growth": 52.0
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 126332000,
+     "growth": 86.1
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 149328000,
+     "growth": 102.1
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 166843000,
+     "growth": 122.4
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 179702000,
+     "growth": 86.6
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 196239000,
+     "growth": 55.3
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 219400000,
+     "growth": 46.9
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 341089000,
+     "growth": 104.4
+    }
+   ],
+   "score": 81,
+   "scoreParts": {
+    "growth": 50.0,
+    "acceleration": 25.0,
+    "marginChange": 5.8
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "SMTC",
+   "name": "Semtech",
+   "cik": 88941,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-25",
+   "revenue": 422965000,
+   "revenueTTM": 1330209000,
+   "growthTTM": 29.6,
+   "growth": 58.4,
+   "growthBefore": 32.7,
+   "acceleration": 25.7,
+   "grossMargin": 58.6,
+   "operatingMargin": 26.3,
+   "marginChange": 14.6,
+   "quarters": [
+    {
+     "end": "2024-10-27",
+     "revenue": 236825000,
+     "growth": 17.9
+    },
+    {
+     "end": "2025-01-26",
+     "revenue": 251002000,
+     "growth": 30.1
+    },
+    {
+     "end": "2025-04-27",
+     "revenue": 251060000,
+     "growth": 21.8
+    },
+    {
+     "end": "2025-07-27",
+     "revenue": 257589000,
+     "growth": 19.6
+    },
+    {
+     "end": "2025-10-26",
+     "revenue": 266971000,
+     "growth": 12.7
+    },
+    {
+     "end": "2026-01-25",
+     "revenue": 274355000,
+     "growth": 9.3
+    },
+    {
+     "end": "2026-04-26",
+     "revenue": 291018000,
+     "growth": 15.9
+    },
+    {
+     "end": "2026-07-26",
+     "revenue": 341871000,
+     "growth": 32.7
+    },
+    {
+     "end": "2026-10-25",
+     "revenue": 422965000,
+     "growth": 58.4
+    }
+   ],
+   "score": 80,
+   "scoreParts": {
+    "growth": 29.2,
+    "acceleration": 20.0,
+    "grossMargin": 14.7,
+    "marginChange": 16.4
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ",
+   "cik": 1824920,
+   "theme": "quantum",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 173831000,
+   "revenueTTM": 380439000,
+   "growthTTM": 376.5,
+   "growth": 336.0,
+   "growthBefore": 286.8,
+   "acceleration": 49.2,
+   "grossMargin": null,
+   "operatingMargin": -249.1,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 12400000,
+     "growth": 102.1
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 11710000,
+     "growth": 91.8
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 7566000,
+     "growth": -0.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 20694000,
+     "growth": 81.8
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 39866000,
+     "growth": 221.5
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 61890000,
+     "growth": 428.5
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 64668000,
+     "growth": 754.7
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 80050000,
+     "growth": 286.8
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 173831000,
+     "growth": 336.0
+    }
+   ],
+   "score": 75,
+   "scoreParts": {
+    "growth": 50.0,
+    "acceleration": 25.0,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab",
+   "cik": 1819994,
+   "theme": "space",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 267834000,
+   "revenueTTM": 881900000,
+   "growthTTM": 59.0,
+   "growth": 72.7,
+   "growthBefore": 62.0,
+   "acceleration": 10.7,
+   "grossMargin": 33.6,
+   "operatingMargin": -29.6,
+   "marginChange": 8.5,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 104808000,
+     "growth": 54.9
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 132388000,
+     "growth": 120.7
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 122569000,
+     "growth": 32.1
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 144498000,
+     "growth": 36.0
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 155080000,
+     "growth": 48.0
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 179652000,
+     "growth": 35.7
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 200348000,
+     "growth": 63.5
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 234066000,
+     "growth": 62.0
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 267834000,
+     "growth": 72.7
+    }
+   ],
+   "score": 72,
+   "scoreParts": {
+    "growth": 36.4,
+    "acceleration": 15.3,
+    "grossMargin": 8.4,
+    "marginChange": 12.3
+   },
+   "stance": "Leader"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy",
+   "cik": 1664703,
+   "theme": "power",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 1235837000,
+   "revenueTTM": 3829939000,
+   "growthTTM": 110.6,
+   "growth": 138.1,
+   "growthBefore": 165.5,
+   "acceleration": -27.4,
+   "grossMargin": 33.8,
+   "operatingMargin": 18.2,
+   "marginChange": 16.7,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 330399000,
+     "growth": -17.5
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 572392000,
+     "growth": 60.4
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 326021000,
+     "growth": 38.6
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 401242000,
+     "growth": 19.5
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 519048000,
+     "growth": 57.1
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 777683000,
+     "growth": 35.9
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 751054000,
+     "growth": 130.4
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 1065365000,
+     "growth": 165.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 1235837000,
+     "growth": 138.1
+    }
+   ],
+   "score": 66,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 0.0,
+    "grossMargin": 8.4,
+    "marginChange": 17.8
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent",
+   "cik": 820318,
+   "theme": "optics",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 2370324000,
+   "revenueTTM": 7907127000,
+   "growthTTM": 30.8,
+   "growth": 49.9,
+   "growthBefore": 33.7,
+   "acceleration": 16.1,
+   "grossMargin": 39.1,
+   "operatingMargin": null,
+   "marginChange": null,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 1348135000,
+     "growth": 28.0
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 1434665000,
+     "growth": 26.8
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 1497879000,
+     "growth": 23.9
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 1529436000,
+     "growth": 16.4
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 1581378000,
+     "growth": 17.3
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 1685629000,
+     "growth": 17.5
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 1805641000,
+     "growth": 20.5
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 2045533000,
+     "growth": 33.7
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 2370324000,
+     "growth": 49.9
+    }
+   ],
+   "score": 66,
+   "scoreParts": {
+    "growth": 31.2,
+    "acceleration": 22.6,
+    "grossMargin": 12.2
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "ONDS",
+   "name": "Ondas",
+   "cik": 1646188,
+   "theme": "space",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 167489000,
+   "revenueTTM": 331495000,
+   "growthTTM": 1239.5,
+   "growth": 1558.6,
+   "growthBefore": 1235.4,
+   "acceleration": 323.2,
+   "grossMargin": 21.8,
+   "operatingMargin": -113.1,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 1480792,
+     "growth": -44.4
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 4129348,
+     "growth": -16.8
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 4248000,
+     "growth": 579.7
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 6273000,
+     "growth": 554.9
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 10098000,
+     "growth": 581.9
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 30112000,
+     "growth": 629.2
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 50122000,
+     "growth": 1079.9
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 83772000,
+     "growth": 1235.4
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 167489000,
+     "growth": 1558.6
+    }
+   ],
+   "score": 66,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 5.5,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo Technology",
+   "cik": 1807794,
+   "theme": "optics",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 540189000,
+   "revenueTTM": 1863207000,
+   "growthTTM": 134.0,
+   "growth": 101.5,
+   "growthBefore": 114.7,
+   "acceleration": -13.2,
+   "grossMargin": 63.9,
+   "operatingMargin": 26.7,
+   "marginChange": -2.7,
+   "quarters": [
+    {
+     "end": "2024-11-02",
+     "revenue": 72034000,
+     "growth": 63.6
+    },
+    {
+     "end": "2025-02-01",
+     "revenue": 135002000,
+     "growth": 154.4
+    },
+    {
+     "end": "2025-05-03",
+     "revenue": 170025000,
+     "growth": 179.7
+    },
+    {
+     "end": "2025-08-02",
+     "revenue": 223074000,
+     "growth": 273.6
+    },
+    {
+     "end": "2025-11-01",
+     "revenue": 268027000,
+     "growth": 272.1
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 407012000,
+     "growth": 201.5
+    },
+    {
+     "end": "2026-05-02",
+     "revenue": 437003000,
+     "growth": 157.0
+    },
+    {
+     "end": "2026-08-01",
+     "revenue": 479003000,
+     "growth": 114.7
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 540189000,
+     "growth": 101.5
+    }
+   ],
+   "score": 64,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 3.4,
+    "grossMargin": 16.0,
+    "marginChange": 4.9
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "VOYG",
+   "name": "Voyager Technologies",
+   "cik": 1788060,
+   "theme": "space",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 88715000,
+   "revenueTTM": 223358000,
+   "growthTTM": 41.8,
+   "growth": 124.1,
+   "growthBefore": 15.5,
+   "acceleration": 108.6,
+   "grossMargin": 11.5,
+   "operatingMargin": -69.8,
+   "marginChange": -9.0,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 39599000,
+     "growth": null
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 37712000,
+     "growth": null
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 34507000,
+     "growth": 14.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 45674000,
+     "growth": 24.6
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 39587000,
+     "growth": -0.0
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 46651000,
+     "growth": 23.7
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 35246000,
+     "growth": 2.1
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 52746000,
+     "growth": 15.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 88715000,
+     "growth": 124.1
+    }
+   ],
+   "score": 64,
+   "scoreParts": {
+    "growth": 40.0,
+    "acceleration": 20.0,
+    "grossMargin": 2.9,
+    "marginChange": 0.7
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "KRMN",
+   "name": "Karman Space & Defense",
+   "cik": 2040127,
+   "theme": "space",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 201623000,
+   "revenueTTM": 669388000,
+   "growthTTM": 56.3,
+   "growth": 65.6,
+   "growthBefore": 58.2,
+   "acceleration": 7.4,
+   "grossMargin": 42.7,
+   "operatingMargin": 15.7,
+   "marginChange": -2.2,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 85968000,
+     "growth": null
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 91238000,
+     "growth": null
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 100124000,
+     "growth": 20.6
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 115097000,
+     "growth": 35.3
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 121787000,
+     "growth": 41.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 134492000,
+     "growth": 47.4
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 151210000,
+     "growth": 51.0
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 182063000,
+     "growth": 58.2
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 201623000,
+     "growth": 65.6
+    }
+   ],
+   "score": 62,
+   "scoreParts": {
+    "growth": 32.8,
+    "acceleration": 13.7,
+    "grossMargin": 10.7,
+    "marginChange": 5.2
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "POWL",
+   "name": "Powell Industries",
+   "cik": 80420,
+   "theme": "power",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 396707000,
+   "revenueTTM": 1256246000,
+   "growthTTM": 13.8,
+   "growth": 33.1,
+   "growthBefore": 8.9,
+   "acceleration": 24.2,
+   "grossMargin": 34.9,
+   "operatingMargin": 25.3,
+   "marginChange": 4.1,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 275063000,
+     "growth": 31.8
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 241431000,
+     "growth": 24.4
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 278631000,
+     "growth": 9.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 286273000,
+     "growth": -0.7
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 297983000,
+     "growth": 8.3
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 251184000,
+     "growth": 4.0
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 296615000,
+     "growth": 6.5
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 311740000,
+     "growth": 8.9
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 396707000,
+     "growth": 33.1
+    }
+   ],
+   "score": 55,
+   "scoreParts": {
+    "growth": 16.6,
+    "acceleration": 20.0,
+    "grossMargin": 8.7,
+    "marginChange": 9.4
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "RBRK",
+   "name": "Rubrik",
+   "cik": 1943896,
+   "theme": "security",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-10-31",
+   "revenue": 461514000,
+   "revenueTTM": 1653526000,
+   "growthTTM": 38.2,
+   "growth": 31.8,
+   "growthBefore": 37.9,
+   "acceleration": -6.1,
+   "grossMargin": 78.9,
+   "operatingMargin": -12.7,
+   "marginChange": 8.9,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 236178000,
+     "growth": 42.6
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 258100000,
+     "growth": 47.5
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 278481000,
+     "growth": 48.7
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 309860000,
+     "growth": 51.2
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 350166000,
+     "growth": 48.3
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 377684000,
+     "growth": 46.3
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 387068000,
+     "growth": 39.0
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 427260000,
+     "growth": 37.9
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 461514000,
+     "growth": 31.8
+    }
+   ],
+   "score": 55,
+   "scoreParts": {
+    "growth": 15.9,
+    "acceleration": 7.0,
+    "grossMargin": 19.7,
+    "marginChange": 12.6
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike",
+   "cik": 1535527,
+   "theme": "security",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 1583419000,
+   "revenueTTM": 5745320000,
+   "growthTTM": 25.9,
+   "growth": 28.3,
+   "growthBefore": 25.8,
+   "acceleration": 2.5,
+   "grossMargin": 75.9,
+   "operatingMargin": -0.0,
+   "marginChange": 5.0,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 1010178000,
+     "growth": 28.5
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 1058538000,
+     "growth": 25.2
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 1103434000,
+     "growth": 19.8
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 1168952000,
+     "growth": 21.3
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 1234244000,
+     "growth": 22.2
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 1305375000,
+     "growth": 23.3
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 1385629000,
+     "growth": 25.6
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 1470897000,
+     "growth": 25.8
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 1583419000,
+     "growth": 28.3
+    }
+   ],
+   "score": 54,
+   "scoreParts": {
+    "growth": 14.2,
+    "acceleration": 11.2,
+    "grossMargin": 19.0,
+    "marginChange": 10.0
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "NET",
+   "name": "Cloudflare",
+   "cik": 1477333,
+   "theme": "security",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 782513000,
+   "revenueTTM": 2732836000,
+   "growthTTM": 35.7,
+   "growth": 39.2,
+   "growthBefore": 35.9,
+   "acceleration": 3.4,
+   "grossMargin": 71.2,
+   "operatingMargin": -8.7,
+   "marginChange": -2.0,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 430082000,
+     "growth": 28.2
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 459946000,
+     "growth": 26.9
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 479087000,
+     "growth": 26.5
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 512316000,
+     "growth": 27.8
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 562027000,
+     "growth": 30.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 614507000,
+     "growth": 33.6
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 639755000,
+     "growth": 33.5
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 696061000,
+     "growth": 35.9
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 782513000,
+     "growth": 39.2
+    }
+   ],
+   "score": 54,
+   "scoreParts": {
+    "growth": 19.6,
+    "acceleration": 11.7,
+    "grossMargin": 17.8,
+    "marginChange": 5.3
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "TWST",
+   "name": "Twist Bioscience",
+   "cik": 1581280,
+   "theme": "bio",
+   "yourPick": true,
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 126644000,
+   "revenueTTM": 459433000,
+   "growthTTM": 22.0,
+   "growth": 27.9,
+   "growthBefore": 23.2,
+   "acceleration": 4.7,
+   "grossMargin": 53.1,
+   "operatingMargin": -19.3,
+   "marginChange": 11.0,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 84710000,
+     "growth": 26.5
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 88713000,
+     "growth": 24.1
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 92793000,
+     "growth": 23.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 96057000,
+     "growth": 17.9
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 99009000,
+     "growth": 16.9
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 103698000,
+     "growth": 16.9
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 110715000,
+     "growth": 19.3
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 118376000,
+     "growth": 23.2
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 126644000,
+     "growth": 27.9
+    }
+   ],
+   "score": 54,
+   "scoreParts": {
+    "growth": 13.9,
+    "acceleration": 12.3,
+    "grossMargin": 13.3,
+    "marginChange": 14.0
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "NTSK",
+   "name": "Netskope",
+   "cik": 2063196,
+   "theme": "security",
+   "yourPick": true,
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 233348000,
+   "revenueTTM": 851811000,
+   "growthTTM": null,
+   "growth": 26.7,
+   "growthBefore": 29.2,
+   "acceleration": -2.5,
+   "grossMargin": 74.5,
+   "operatingMargin": -30.3,
+   "marginChange": null,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 138532000,
+     "growth": null
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 157736000,
+     "growth": null
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 170758000,
+     "growth": null
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 184173000,
+     "growth": 32.9
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 196330000,
+     "growth": null
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 201592000,
+     "growth": 27.8
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 220541000,
+     "growth": 29.2
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 233348000,
+     "growth": 26.7
+    }
+   ],
+   "score": 51,
+   "scoreParts": {
+    "growth": 16.7,
+    "acceleration": 10.9,
+    "grossMargin": 23.3
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "EOSE",
+   "name": "Eos Energy",
+   "cik": 1805077,
+   "theme": "power",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 82731000,
+   "revenueTTM": 266467000,
+   "growthTTM": 319.9,
+   "growth": 171.1,
+   "growthBefore": 351.4,
+   "acceleration": -180.3,
+   "grossMargin": -53.4,
+   "operatingMargin": -95.9,
+   "marginChange": null,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 854000,
+     "growth": 24.9
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 7253000,
+     "growth": 9.7
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 10457000,
+     "growth": 58.4
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 15236000,
+     "growth": 1596.7
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 30512000,
+     "growth": 3472.8
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 57998000,
+     "growth": 699.6
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 56963000,
+     "growth": 444.7
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 68775000,
+     "growth": 351.4
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 82731000,
+     "growth": 171.1
+    }
+   ],
+   "score": 50,
+   "scoreParts": {
+    "growth": 50.0,
+    "acceleration": 0.0,
+    "grossMargin": 0.0
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta",
+   "cik": 1660134,
+   "theme": "security",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 834000000,
+   "revenueTTM": 3165000000,
+   "growthTTM": 11.4,
+   "growth": 12.4,
+   "growthBefore": 10.6,
+   "acceleration": 1.8,
+   "grossMargin": 80.0,
+   "operatingMargin": 12.4,
+   "marginChange": 9.3,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 665000000,
+     "growth": 13.9
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 682000000,
+     "growth": 12.7
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 688000000,
+     "growth": 11.5
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 728000000,
+     "growth": 12.7
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 742000000,
+     "growth": 11.6
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 761000000,
+     "growth": 11.6
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 765000000,
+     "growth": 11.2
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 805000000,
+     "growth": 10.6
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 834000000,
+     "growth": 12.4
+    }
+   ],
+   "score": 50,
+   "scoreParts": {
+    "growth": 6.2,
+    "acceleration": 10.9,
+    "grossMargin": 20.0,
+    "marginChange": 12.9
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "QNT",
+   "name": "Quantinuum",
+   "cik": 2110105,
+   "theme": "quantum",
+   "yourPick": true,
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 9050000,
+   "revenueTTM": 29308000,
+   "growthTTM": null,
+   "growth": 233.3,
+   "growthBefore": 279.4,
+   "acceleration": -46.1,
+   "grossMargin": null,
+   "operatingMargin": -1467.6,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2025-03-31",
+     "revenue": 19085000,
+     "growth": null
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 2108000,
+     "growth": null
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 2715000,
+     "growth": null
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 7023000,
+     "growth": null
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 5237000,
+     "growth": -72.6
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 7998000,
+     "growth": 279.4
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 9050000,
+     "growth": 233.3
+    }
+   ],
+   "score": 50,
+   "scoreParts": {
+    "growth": 50.0,
+    "acceleration": 0.0,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "TXG",
+   "name": "10x Genomics",
+   "cik": 1770787,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 150667000,
+   "revenueTTM": 618576000,
+   "growthTTM": -3.6,
+   "growth": 1.1,
+   "growthBefore": -12.6,
+   "acceleration": 13.8,
+   "grossMargin": 75.0,
+   "operatingMargin": -10.7,
+   "marginChange": 11.0,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 151654000,
+     "growth": -1.3
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 165021000,
+     "growth": -10.3
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 154883000,
+     "growth": 9.8
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 172908000,
+     "growth": 12.9
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 149002000,
+     "growth": -1.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 166030000,
+     "growth": 0.6
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 150843000,
+     "growth": -2.6
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 151036000,
+     "growth": -12.6
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 150667000,
+     "growth": 1.1
+    }
+   ],
+   "score": 50,
+   "scoreParts": {
+    "growth": 0.6,
+    "acceleration": 16.9,
+    "grossMargin": 18.8,
+    "marginChange": 14.0
+   },
+   "stance": "Watch"
+  },
+  {
+   "ticker": "GH",
+   "name": "Guardant Health",
+   "cik": 1576280,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 360975000,
+   "revenueTTM": 1278884000,
+   "growthTTM": 41.7,
+   "growth": 36.1,
+   "growthBefore": 44.3,
+   "acceleration": -8.2,
+   "grossMargin": 65.4,
+   "operatingMargin": -36.8,
+   "marginChange": 0.5,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 191476000,
+     "growth": 33.9
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 201814000,
+     "growth": 30.2
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 203471000,
+     "growth": 20.8
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 232088000,
+     "growth": 30.9
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 265196000,
+     "growth": 38.5
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 281266000,
+     "growth": 39.4
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 301665000,
+     "growth": 48.3
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 334978000,
+     "growth": 44.3
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 360975000,
+     "growth": 36.1
+    }
+   ],
+   "score": 47,
+   "scoreParts": {
+    "growth": 18.1,
+    "acceleration": 5.9,
+    "grossMargin": 16.4,
+    "marginChange": 7.0
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "NTRA",
+   "name": "Natera",
+   "cik": 1604821,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 793981000,
+   "revenueTTM": 2908875000,
+   "growthTTM": 37.4,
+   "growth": 34.1,
+   "growthBefore": 37.7,
+   "acceleration": -3.6,
+   "grossMargin": null,
+   "operatingMargin": -8.6,
+   "marginChange": 7.9,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 439758000,
+     "growth": 63.9
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 476061000,
+     "growth": 53.0
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 501830000,
+     "growth": 36.5
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 546600000,
+     "growth": 32.2
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 592183000,
+     "growth": 34.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 665500000,
+     "growth": 39.8
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 696644000,
+     "growth": 38.8
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 752750000,
+     "growth": 37.7
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 793981000,
+     "growth": 34.1
+    }
+   ],
+   "score": 46,
+   "scoreParts": {
+    "growth": 21.3,
+    "acceleration": 10.2,
+    "marginChange": 14.9
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "ZS",
+   "name": "Zscaler",
+   "cik": 1713683,
+   "theme": "security",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 949326000,
+   "revenueTTM": 3513737000,
+   "growthTTM": 24.0,
+   "growth": 20.5,
+   "growthBefore": 24.9,
+   "acceleration": -4.4,
+   "grossMargin": 77.1,
+   "operatingMargin": -3.5,
+   "marginChange": 1.1,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 627955000,
+     "growth": 26.4
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 647900000,
+     "growth": 23.4
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 678034000,
+     "growth": 22.6
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 719226000,
+     "growth": 21.3
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 788112000,
+     "growth": 25.5
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 815751000,
+     "growth": 25.9
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 850475000,
+     "growth": 25.4
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 898185000,
+     "growth": 24.9
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 949326000,
+     "growth": 20.5
+    }
+   ],
+   "score": 45,
+   "scoreParts": {
+    "growth": 10.2,
+    "acceleration": 7.8,
+    "grossMargin": 19.3,
+    "marginChange": 7.4
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "QBTS",
+   "name": "D-Wave Quantum",
+   "cik": 1907982,
+   "theme": "quantum",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 4513000,
+   "revenueTTM": 13199000,
+   "growthTTM": -45.3,
+   "growth": 20.7,
+   "growthBefore": -0.6,
+   "acceleration": 21.3,
+   "grossMargin": 52.9,
+   "operatingMargin": -1185.1,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 1870000,
+     "growth": -27.0
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 2309000,
+     "growth": -20.5
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 15001000,
+     "growth": 508.6
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 3095000,
+     "growth": 41.8
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 3739000,
+     "growth": 99.9
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 2752000,
+     "growth": 19.2
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 2858000,
+     "growth": -80.9
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 3076000,
+     "growth": -0.6
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 4513000,
+     "growth": 20.7
+    }
+   ],
+   "score": 44,
+   "scoreParts": {
+    "growth": 10.3,
+    "acceleration": 20.0,
+    "grossMargin": 13.2,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "CDNA",
+   "name": "CareDx",
+   "cik": 1217234,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 139362000,
+   "revenueTTM": 497396000,
+   "growthTTM": 38.9,
+   "growth": 39.3,
+   "growthBefore": 52.2,
+   "acceleration": -12.9,
+   "grossMargin": null,
+   "operatingMargin": 5.8,
+   "marginChange": 6.1,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 82883000,
+     "growth": 23.4
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 86579000,
+     "growth": 32.0
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 84685000,
+     "growth": 17.5
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 86679000,
+     "growth": -6.1
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 100055000,
+     "growth": 20.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 108386000,
+     "growth": 25.2
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 117700000,
+     "growth": 39.0
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 131948000,
+     "growth": 52.2
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 139362000,
+     "growth": 39.3
+    }
+   ],
+   "score": 42,
+   "scoreParts": {
+    "growth": 24.6,
+    "acceleration": 4.4,
+    "marginChange": 13.4
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "KTOS",
+   "name": "Kratos Defense",
+   "cik": 1069258,
+   "theme": "space",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-27",
+   "revenue": 471800000,
+   "revenueTTM": 1646700000,
+   "growthTTM": 28.2,
+   "growth": 35.7,
+   "growthBefore": 30.5,
+   "acceleration": 5.2,
+   "grossMargin": 22.5,
+   "operatingMargin": -1.0,
+   "marginChange": -3.1,
+   "quarters": [
+    {
+     "end": "2024-09-29",
+     "revenue": 275900000,
+     "growth": 0.5
+    },
+    {
+     "end": "2024-12-29",
+     "revenue": 283100000,
+     "growth": 3.4
+    },
+    {
+     "end": "2025-03-30",
+     "revenue": 302600000,
+     "growth": 9.2
+    },
+    {
+     "end": "2025-06-29",
+     "revenue": 351500000,
+     "growth": 17.1
+    },
+    {
+     "end": "2025-09-28",
+     "revenue": 347600000,
+     "growth": 26.0
+    },
+    {
+     "end": "2025-12-28",
+     "revenue": 345100000,
+     "growth": 21.9
+    },
+    {
+     "end": "2026-03-29",
+     "revenue": 371000000,
+     "growth": 22.6
+    },
+    {
+     "end": "2026-06-28",
+     "revenue": 458800000,
+     "growth": 30.5
+    },
+    {
+     "end": "2026-09-27",
+     "revenue": 471800000,
+     "growth": 35.7
+    }
+   ],
+   "score": 41,
+   "scoreParts": {
+    "growth": 17.9,
+    "acceleration": 12.6,
+    "grossMargin": 5.6,
+    "marginChange": 4.6
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "SAIL",
+   "name": "SailPoint",
+   "cik": 2030781,
+   "theme": "security",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-10-31",
+   "revenue": 328554000,
+   "revenueTTM": 1212156000,
+   "growthTTM": 19.2,
+   "growth": 16.5,
+   "growthBefore": 16.8,
+   "acceleration": -0.3,
+   "grossMargin": 67.6,
+   "operatingMargin": -17.7,
+   "marginChange": -3.0,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 235259000,
+     "growth": null
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 240121000,
+     "growth": null
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 230468000,
+     "growth": 22.8
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 264359000,
+     "growth": 33.1
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 281942000,
+     "growth": 19.8
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 294647000,
+     "growth": 22.7
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 280142000,
+     "growth": 21.6
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 308813000,
+     "growth": 16.8
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 328554000,
+     "growth": 16.5
+    }
+   ],
+   "score": 40,
+   "scoreParts": {
+    "growth": 8.2,
+    "acceleration": 9.8,
+    "grossMargin": 16.9,
+    "marginChange": 4.7
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "TEM",
+   "name": "Tempus AI",
+   "cik": 1717115,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 411537000,
+   "revenueTTM": 1509350000,
+   "growthTTM": 36.6,
+   "growth": 23.1,
+   "growthBefore": 21.6,
+   "acceleration": 1.6,
+   "grossMargin": null,
+   "operatingMargin": -13.8,
+   "marginChange": 4.4,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 180929000,
+     "growth": 33.0
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 200680000,
+     "growth": 35.8
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 255737000,
+     "growth": 75.4
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 314635000,
+     "growth": 89.6
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 334206000,
+     "growth": 84.7
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 367211000,
+     "growth": 83.0
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 348116000,
+     "growth": 36.1
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 382486000,
+     "growth": 21.6
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 411537000,
+     "growth": 23.1
+    }
+   ],
+   "score": 40,
+   "scoreParts": {
+    "growth": 14.4,
+    "acceleration": 13.5,
+    "marginChange": 12.0
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "PL",
+   "name": "Planet Labs",
+   "cik": 1836833,
+   "theme": "space",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-10-31",
+   "revenue": 107070000,
+   "revenueTTM": 404094000,
+   "growthTTM": 43.1,
+   "growth": 31.8,
+   "growthBefore": 58.1,
+   "acceleration": -26.4,
+   "grossMargin": 58.4,
+   "operatingMargin": -20.7,
+   "marginChange": 1.9,
+   "quarters": [
+    {
+     "end": "2024-10-31",
+     "revenue": 61266000,
+     "growth": 10.6
+    },
+    {
+     "end": "2025-01-31",
+     "revenue": 61554000,
+     "growth": 4.6
+    },
+    {
+     "end": "2025-04-30",
+     "revenue": 66265000,
+     "growth": 9.6
+    },
+    {
+     "end": "2025-07-31",
+     "revenue": 73386000,
+     "growth": 20.1
+    },
+    {
+     "end": "2025-10-31",
+     "revenue": 81254000,
+     "growth": 32.6
+    },
+    {
+     "end": "2026-01-31",
+     "revenue": 86822000,
+     "growth": 41.1
+    },
+    {
+     "end": "2026-04-30",
+     "revenue": 94150000,
+     "growth": 42.1
+    },
+    {
+     "end": "2026-07-31",
+     "revenue": 116052000,
+     "growth": 58.1
+    },
+    {
+     "end": "2026-10-31",
+     "revenue": 107070000,
+     "growth": 31.8
+    }
+   ],
+   "score": 38,
+   "scoreParts": {
+    "growth": 15.9,
+    "acceleration": 0.0,
+    "grossMargin": 14.6,
+    "marginChange": 7.9
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "VCYT",
+   "name": "Veracyte",
+   "cik": 1384101,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 151754000,
+   "revenueTTM": 581782000,
+   "growthTTM": 17.5,
+   "growth": 15.1,
+   "growthBefore": 15.5,
+   "acceleration": -0.4,
+   "grossMargin": 70.6,
+   "operatingMargin": 10.9,
+   "marginChange": -6.5,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 115860000,
+     "growth": 28.6
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 118632000,
+     "growth": 20.8
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 114473000,
+     "growth": 18.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 130164000,
+     "growth": 13.8
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 131872000,
+     "growth": 13.8
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 140636000,
+     "growth": 18.5
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 139071000,
+     "growth": 21.5
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 150321000,
+     "growth": 15.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 151754000,
+     "growth": 15.1
+    }
+   ],
+   "score": 37,
+   "scoreParts": {
+    "growth": 7.5,
+    "acceleration": 9.8,
+    "grossMargin": 17.6,
+    "marginChange": 2.3
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "ADPT",
+   "name": "Adaptive Biotechnologies",
+   "cik": 1478320,
+   "theme": "bio",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 83902000,
+   "revenueTTM": 298010000,
+   "growthTTM": 17.9,
+   "growth": -10.7,
+   "growthBefore": 21.5,
+   "acceleration": -32.2,
+   "grossMargin": 76.2,
+   "operatingMargin": -0.5,
+   "marginChange": -11.5,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 46435000,
+     "growth": 22.5
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 47459000,
+     "growth": 3.7
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 52443000,
+     "growth": 25.2
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 58879000,
+     "growth": 36.3
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 93973000,
+     "growth": 102.4
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 71681000,
+     "growth": 51.0
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 70874000,
+     "growth": 35.1
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 71553000,
+     "growth": 21.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 83902000,
+     "growth": -10.7
+    }
+   ],
+   "score": 19,
+   "scoreParts": {
+    "growth": 0.0,
+    "acceleration": 0.0,
+    "grossMargin": 19.1,
+    "marginChange": 0.0
+   },
+   "stance": "Pass for now"
+  },
+  {
+   "ticker": "RGTI",
+   "name": "Rigetti Computing",
+   "cik": 1838359,
+   "theme": "quantum",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 1411000,
+   "revenueTTM": 12817000,
+   "growthTTM": 71.0,
+   "growth": -27.5,
+   "growthBefore": 185.3,
+   "acceleration": -212.8,
+   "grossMargin": 60.7,
+   "operatingMargin": -2351.9,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 2378000,
+     "growth": -23.4
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 2274000,
+     "growth": -32.6
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 1472000,
+     "growth": -51.8
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 1801000,
+     "growth": -41.6
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 1947000,
+     "growth": -18.1
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 1868000,
+     "growth": -17.9
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 4400000,
+     "growth": 198.9
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 5138000,
+     "growth": 185.3
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 1411000,
+     "growth": -27.5
+    }
+   ],
+   "score": 15,
+   "scoreParts": {
+    "growth": 0.0,
+    "acceleration": 0.0,
+    "grossMargin": 15.2,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "INFQ",
+   "name": "Infleqtion",
+   "cik": 2007825,
+   "theme": "quantum",
+   "exchange": "NYSE",
+   "quarterEnd": "2026-09-30",
+   "revenue": 9149000,
+   "revenueTTM": 42919000,
+   "growthTTM": null,
+   "growth": 25.1,
+   "growthBefore": 156.5,
+   "acceleration": -131.4,
+   "grossMargin": -12.3,
+   "operatingMargin": -376.9,
+   "marginChange": -10,
+   "quarters": [
+    {
+     "end": "2025-03-31",
+     "revenue": 8195000,
+     "growth": null
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 5277000,
+     "growth": null
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 7311000,
+     "growth": null
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 10325000,
+     "growth": null
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 9907000,
+     "growth": 20.9
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 13538000,
+     "growth": 156.5
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 9149000,
+     "growth": 25.1
+    }
+   ],
+   "score": 13,
+   "scoreParts": {
+    "growth": 12.6,
+    "acceleration": 0.0,
+    "grossMargin": 0.0,
+    "marginChange": 0.0
+   },
+   "stance": "Speculative"
+  },
+  {
+   "ticker": "FLNC",
+   "name": "Fluence Energy",
+   "cik": 1868941,
+   "theme": "power",
+   "exchange": "NASDAQ",
+   "quarterEnd": "2026-09-30",
+   "revenue": 744091000,
+   "revenueTTM": 2334064000,
+   "growthTTM": 3.1,
+   "growth": -28.6,
+   "growthBefore": 7.9,
+   "acceleration": -36.4,
+   "grossMargin": -5.0,
+   "operatingMargin": null,
+   "marginChange": null,
+   "quarters": [
+    {
+     "end": "2024-09-30",
+     "revenue": 1228148000,
+     "growth": 82.5
+    },
+    {
+     "end": "2024-12-31",
+     "revenue": 186788000,
+     "growth": -48.7
+    },
+    {
+     "end": "2025-03-31",
+     "revenue": 431618000,
+     "growth": -30.7
+    },
+    {
+     "end": "2025-06-30",
+     "revenue": 602533000,
+     "growth": 24.7
+    },
+    {
+     "end": "2025-09-30",
+     "revenue": 1041891000,
+     "growth": -15.2
+    },
+    {
+     "end": "2025-12-31",
+     "revenue": 475234000,
+     "growth": 154.4
+    },
+    {
+     "end": "2026-03-31",
+     "revenue": 464891000,
+     "growth": 7.7
+    },
+    {
+     "end": "2026-06-30",
+     "revenue": 649848000,
+     "growth": 7.9
+    },
+    {
+     "end": "2026-09-30",
+     "revenue": 744091000,
+     "growth": -28.6
+    }
+   ],
+   "score": 0,
+   "scoreParts": {
+    "growth": 0.0,
+    "acceleration": 0.0,
+    "grossMargin": 0.0
+   },
+   "stance": "Pass for now"
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,313 @@
+{
+  "TWST": {
+    "researched": "2026-12-23",
+    "read": "The business is in good shape, but the share price already sits close to the average target and has been swinging wildly. One to buy on a dip rather than chase.",
+    "price": {
+      "value": 128.61,
+      "asOf": "2026-12-22",
+      "note": "midday",
+      "source": "https://baseballnewssource.com/2026/12/22/twist-bioscience-nasdaqtwst-shares-down-7-5-should-you-sell/11389197.html"
+    },
+    "marketCap": {
+      "value": 8770000000,
+      "note": "68.2M shares on the latest 10-K"
+    },
+    "target": {
+      "value": 133.64,
+      "note": "MarketBeat average, early December",
+      "source": "https://www.marketbeat.com/instant-alerts/price-twist-bioscience-nasdaq-twst-shares-climb-55-still-a-buy-2026-12-08/"
+    },
+    "for": [
+      {
+        "text": "Fiscal 2026 sales reached a record $459.4M, up 22%, and the last quarter grew 28%.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0001581280/000158128026000053/twst-2026930xex991.htm"
+      },
+      {
+        "text": "It broke even on adjusted EBITDA for the first time.",
+        "source": "https://www.investing.com/news/company-news/twist-bioscience-fy2026-q4-slides-ebitda-milestone-stock-drops-19-93CH-5022298"
+      }
+    ],
+    "against": [
+      {
+        "text": "Its fiscal 2027 forecast of $550M to $560M means growth slowing to about 21%.",
+        "source": "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
+      },
+      {
+        "text": "It swings hard: down from a 52-week high of $219.71 in October to $98.34 in mid-December.",
+        "source": "https://6ix.com/stock/nasdaq-twst/twist-bioscience-corp"
+      }
+    ]
+  },
+  "QNT": {
+    "researched": "2026-12-23",
+    "read": "The most exciting story of your three, and the riskiest. The headline growth flatters it: over nine months, sales actually fell. You would be paying nearly 600 times sales while its biggest owner is free to sell. Only for money you can afford to lose.",
+    "price": {
+      "value": 64.71,
+      "asOf": "2026-12-22",
+      "source": "https://robinhood.com/us/en/stocks/QNT/",
+      "note": "during trading"
+    },
+    "marketCap": {
+      "value": 17200000000,
+      "note": "all share classes",
+      "source": "https://robinhood.com/us/en/stocks/QNT/"
+    },
+    "target": {
+      "value": 63.82,
+      "note": "TipRanks average, early December",
+      "source": "https://www.tipranks.com/news/quantinuum-stock-qnt-surged-12-on-december-2-heres-why"
+    },
+    "for": [
+      {
+        "text": "It raised its 2026 sales forecast to $31M to $34M and is aiming to more than double that in 2027.",
+        "source": "https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook"
+      },
+      {
+        "text": "It booked $98M of orders in one quarter, including Oracle, and holds more than $1.9B in cash with no debt.",
+        "source": "https://www.fool.com/earnings/call-transcripts/2026/11/07/quantinuum-qnt-q3-2026-earnings-call-transcript/"
+      }
+    ],
+    "against": [
+      {
+        "text": "Sales for the first nine months fell to $22.3M from $23.9M, because early 2025 included a large one-off hardware sale.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm",
+        "also": "https://www.atlaspeakresearch.com/report/9c1600"
+      },
+      {
+        "text": "About 127M shares, nearly all Honeywell's, were registered in December for possible sale, just after the post-listing lock-up ended.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026077513/qnt-20261204.htm"
+      },
+      {
+        "text": "The shares had already climbed 92% in a month by December 18.",
+        "source": "https://www.gurufocus.com/news/9264341/qnt-stock-jumps-13-as-quantinuum-extends-rally"
+      }
+    ]
+  },
+  "NTSK": {
+    "researched": "2026-12-23",
+    "read": "The steadiest of your three: recurring sales, a raised forecast and real demand for AI security. The jump since earnings has carried it past the average target, so better to add on weakness than chase it.",
+    "price": {
+      "value": 38.64,
+      "asOf": "2026-12-22",
+      "note": "a reported sale",
+      "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
+    },
+    "marketCap": {
+      "value": 16100000000,
+      "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
+    },
+    "target": {
+      "value": 32.61,
+      "note": "MarketBeat average",
+      "source": "https://marketbeat.com/instant-alerts/insider-netskope-nasdaq-ntsk-major-shareholder-sells-6403-shares-of-company-stock-2026-12-22"
+    },
+    "for": [
+      {
+        "text": "Yearly recurring revenue reached $960M, up 27%, with a record $61M added in the quarter.",
+        "source": "https://www.stocktitan.net/news/NTSK/netskope-announces-strong-third-quarter-fiscal-2027-financial-kv0qgb92yudi.html"
+      },
+      {
+        "text": "About 20% of its 100 largest deals included its AI security products, and it raised its full-year forecast.",
+        "source": "https://www.gurufocus.com/news/9236406/netskope-inc-ntsk-q3-2027-earnings-call-highlights-record-net-new-arr-raised-guidance-and-surging-ai-security-demand"
+      }
+    ],
+    "against": [
+      {
+        "text": "Early backer Lightspeed is selling, and still holds more than 25M shares it can convert and sell.",
+        "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
+      },
+      {
+        "text": "It still loses money under standard accounting, including an $86.4M paper loss on its convertible notes.",
+        "source": "https://www.marketbeat.com/stocks/NASDAQ/NTSK/earnings/"
+      }
+    ]
+  },
+  "SITM": {
+    "researched": "2026-12-23",
+    "read": "It makes the timing chips that keep AI data centers in sync. Even without the business it bought in July, sales more than doubled. The strongest numbers here, at a price that assumes they continue.",
+    "price": {
+      "value": 163.0,
+      "asOf": "2026-12-22",
+      "note": "after the split",
+      "source": "https://www.gurufocus.com/news/9268269/sitime-sitm-down-54-gf-value-23274-vs-16300"
+    },
+    "marketCap": {
+      "value": 14770000000,
+      "note": "30.2M shares on the latest 10-Q, times three for the split"
+    },
+    "target": null,
+    "targetNote": "No average target found that clearly accounts for the split.",
+    "for": [
+      {
+        "text": "Leaving out the Renesas timing business it bought, sales still rose 154% to $212.4M.",
+        "source": "https://www.benzinga.com/news/26/11/62900637/sitime-q3-2026-earnings-call-transcript"
+      },
+      {
+        "text": "It left the quarter with sales running above $1B a year.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
+      }
+    ],
+    "against": [
+      {
+        "text": "Profit is thin under standard accounting: $0.14 a share, against $4.01 on the company's adjusted figure (both before the split).",
+        "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
+      },
+      {
+        "text": "The Renesas purchase took about $1.5B in cash plus 4.13M new shares.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm"
+      }
+    ]
+  },
+  "MXL": {
+    "researched": "2026-12-23",
+    "read": "A smaller way into the same AI data-center demand, at a much lower price for its sales. The trade-off is one of the jumpiest share prices on this page.",
+    "price": {
+      "value": 46.57,
+      "asOf": "2026-12-22",
+      "note": "early trading",
+      "source": "https://marketbeat.com/instant-alerts/price-maxlinear-nasdaq-mxl-shares-gap-down-heres-why-2026-12-22"
+    },
+    "marketCap": {
+      "value": 4310000000,
+      "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
+    },
+    "target": {
+      "value": 87.78,
+      "note": "MarketBeat average",
+      "source": "https://marketbeat.com/instant-alerts/price-maxlinear-nasdaq-mxl-shares-gap-down-heres-why-2026-12-22"
+    },
+    "for": [
+      {
+        "text": "Infrastructure sales, driven by AI optical chips, rose about 210% to roughly $125M.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0001288469/000128846926000060/a09302026exhibit991.htm"
+      },
+      {
+        "text": "It raised its 2026 optical data-center forecast to $250M to $270M and expects a big step up in 2027.",
+        "source": "https://www.nasdaq.com/press-release/maxlinear-inc-announces-third-quarter-2026-financial-results-2026-10-22"
+      }
+    ],
+    "against": [
+      {
+        "text": "Wells Fargo cut its target from $70 to $50 on December 17, so the average target may be out of date.",
+        "source": "https://baseballnewssource.com/2026/12/17/maxlinear-nasdaqmxl-stock-price-target-lowered-at-wells-fargo-company/11386023.html"
+      },
+      {
+        "text": "Its beta is 4.04, meaning it has tended to move about four times as much as the market.",
+        "source": "https://www.dailypolitical.com/2026/12/22/maxlinear-nasdaqmxl-shares-gap-down-heres-why.html"
+      }
+    ]
+  },
+  "SEI": {
+    "researched": "2026-12-23",
+    "read": "It rents out power plants to data centers that cannot wait for the grid. Long contracts and actual profits set it apart, but one customer appears to matter far too much.",
+    "price": {
+      "value": 64.66,
+      "asOf": "2026-12-17",
+      "note": "open",
+      "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-has-lowered-expectations-for-solaris-energy-infrastructure-nyse-sei-stock-price-2026-12-17/"
+    },
+    "marketCap": null,
+    "marketCapNote": "Published market values range from $4B to $7.5B because of its two share classes, so no multiple is shown.",
+    "target": {
+      "value": 106.3,
+      "note": "MarketBeat average",
+      "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-has-lowered-expectations-for-solaris-energy-infrastructure-nyse-sei-stock-price-2026-12-17/"
+    },
+    "for": [
+      {
+        "text": "It signed a 15-year, 900 MW power deal and reports more than $16B of contracted work.",
+        "source": "https://www.gurufocus.com/news/9177685/solaris-energy-infrastructure-inc-sei-q3-2026-earnings-call-highlights-record-revenue-16-billion-backlog-and-a-landmark-15year-power-deal"
+      },
+      {
+        "text": "It raised its profit forecast for the next two quarters.",
+        "source": "https://www.morningstar.com/news/business-wire/20261104636686/solaris-energy-infrastructure-announces-third-quarter-2026-results-additional-power-contracts-and-increased-guidance"
+      }
+    ],
+    "against": [
+      {
+        "text": "One independent analysis puts a single customer at 59% of sales, and about $148M of the quarter down to acquired businesses.",
+        "source": "https://analysisofficial.substack.com/p/solaris-energy-infrastructure-sei"
+      },
+      {
+        "text": "Margins came under pressure as it expanded.",
+        "source": "https://stockstory.org/us/stocks/nyse/sei/news/earnings-call/sei-q3-2026-deep-dive-contract-wins-and-expansion-offset-by-margin-pressures"
+      }
+    ]
+  },
+  "RKLB": {
+    "researched": "2026-12-23",
+    "read": "The clearest challenger in launch and satellites, well off its high after its big rocket slipped. The orders are real. So is the wait until 2027 to see it fly.",
+    "price": {
+      "value": 56.24,
+      "asOf": "2026-12-22",
+      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
+    },
+    "marketCap": {
+      "value": 35540000000,
+      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
+    },
+    "target": {
+      "value": 96.68,
+      "note": "MarketBeat average",
+      "source": "https://www.marketbeat.com/instant-alerts/price-rocket-lab-nasdaq-rklb-stock-falls-8-heres-what-happened-2026-12-22/"
+    },
+    "for": [
+      {
+        "text": "Its order backlog is a record, at about $3.6B.",
+        "source": "https://www.aol.com/articles/rocket-lab-3-6-billion-164725000.html"
+      },
+      {
+        "text": "It won a $591M satellite deal in December.",
+        "source": "https://www.marketbeat.com/articles/rocket-lab-lands-a-591-million-satellite-dealcan-it-turn-the-stock-around/"
+      }
+    ],
+    "against": [
+      {
+        "text": "The first flight of its larger Neutron rocket has slipped to 2027 at the earliest.",
+        "source": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-down-8-today-185641185.html"
+      },
+      {
+        "text": "It has just closed its $8B purchase of Iridium, a large company to absorb while still losing money.",
+        "source": "https://www.satellitetoday.com/finance/2026/12/16/rocket-lab-set-to-close-iridium-acquisition-with-fcc-approval/"
+      }
+    ]
+  },
+  "RBRK": {
+    "researched": "2026-12-23",
+    "read": "Good company, awkward moment. Growth is strong and it makes real cash, but it rose about 40% in a week and now sits at its high, above the average target. One to have ready for a dip.",
+    "price": {
+      "value": 139.4,
+      "asOf": "2026-12-21",
+      "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
+    },
+    "marketCap": {
+      "value": 29160000000,
+      "note": "209.2M shares on the latest 10-Q"
+    },
+    "target": {
+      "value": 122.84,
+      "note": "MarketBeat average, early December",
+      "source": "https://www.marketbeat.com/instant-alerts/insider-insider-selling-rubrik-nyse-rbrk-director-sells-110484000-in-stock-2026-12-02/"
+    },
+    "for": [
+      {
+        "text": "Yearly recurring subscriptions grew 32% to $1.78B.",
+        "source": "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx"
+      },
+      {
+        "text": "It generated $96.3M of free cash flow in the quarter and raised its full-year forecast.",
+        "source": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-third-quarter-fiscal-year-2027-financial-results"
+      }
+    ],
+    "against": [
+      {
+        "text": "It expects next quarter's sales to be lower than this quarter's.",
+        "source": "https://finance.biggo.com/news/US_RBRK_2026-11-30"
+      },
+      {
+        "text": "The shares gained 39.6% in the week to December 21.",
+        "source": "https://www.gurufocus.com/news/9266434/rubrik-rbrk-up-62-gf-value-says-overvalued"
+      }
+    ]
+  }
+}
