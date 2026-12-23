@@ -74,16 +74,21 @@ and the brief they all get.
    and every company ever judged: `python3 scripts/panel.py tracked` lists them. The top of
    `scripts/panel.py` shows the format, including splits and companies that were bought.
 6. `python3 scripts/panel.py review DIR` gathers everything into `DIR/review.json` for the
-   manager: one more separate AI session, using the `manager` brief in `config/judges.json`. It
-   checks the notes, verdicts and judges' answers against the filings and their sources, and
-   writes `DIR/manager.json`. It doesn't score companies or change a score. If a judge
+   manager. It first asks for a reason, in `DIR/why.json`, for any score that moved by 0.4 or
+   more. The manager is one more separate AI session, using the `manager` brief in
+   `config/judges.json`. It checks the notes, targets, verdicts and judges' answers against the
+   filings and their sources, and writes `DIR/manager.json`. It doesn't score companies or change a score. If a judge
    misread a fact and it mattered, that judge scores the company again. If the evidence itself
    was wrong or incomplete, all seven do, from one identical message.
 7. Fix what it found, run `review` again and have the manager check the changes, until it has
    cleared every company.
-8. `python3 scripts/panel.py publish DIR` checks nothing is missing, asks for a reason for any
-   score that moved by 0.4 or more, and writes the panel and the track record. It stops if the
-   manager hasn't cleared a company, or if its text, links or scores changed afterwards.
+8. `python3 scripts/panel.py publish DIR` writes the panel and the track record. It stops if the
+   manager hasn't cleared a company, or if anything the manager saw changed afterwards: text,
+   links, prices, targets, scores or filed figures. If the manager couldn't confirm a claim,
+   drop it, or say in `DIR/accepted.json` why it stays.
+
+You can still edit a note at any time. Until the manager has checked it, the company's details
+say so. The same goes for notes on companies outside the panel.
 
 The judges and the manager are the same kind of AI, so agreement isn't proof. Their
 scores haven't been tested against share returns. The track record is there to test them, and

@@ -74,7 +74,7 @@
    {
     "text": "Sales for the first nine months fell to $22.3M from $23.9M, because early 2025 included a large one-off hardware sale.",
     "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm",
-    "also": "https://www.atlaspeakresearch.com/report/9c1600"
+    "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
    },
    {
     "text": "It lost $133M on operations last quarter, on about $9M of sales. Over nine months it lost $765M on operations, including $485M of pay in shares.",
@@ -136,8 +136,11 @@
    "value": 14768000000.0,
    "note": "30.2M shares on the latest 10-Q, times three for the split"
   },
-  "target": null,
-  "targetNote": "No average target found that clearly accounts for the split.",
+  "target": {
+   "value": 241.44,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/price-sitime-nasdaq-sitm-shares-gap-down-should-you-sell-2026-12-22/"
+  },
   "for": [
    {
     "text": "Leaving out the Renesas timing business it bought, sales still rose 154% to $212.4M.",
@@ -154,8 +157,8 @@
     "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
    },
    {
-    "text": "It paid about $1.5B in cash plus 4.13M new shares (before the split) for the Renesas business. It now has $1.32B of convertible debt against $324M in cash.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm",
+    "text": "It paid about $1.5B in cash plus 3.56M new shares (before the split) for the Renesas business. It now has $1.32B of convertible debt against $324M in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000119312526291561/d71116d8k.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000077/sitm-20260930.htm"
    }
   ]
@@ -367,9 +370,9 @@
    "note": "194.8M shares on the latest 10-Q"
   },
   "target": {
-   "value": 109.6,
-   "note": "average listed by 6ix",
-   "source": "https://6ix.com/stock/nasdaq-bbio/bridgebio-pharma-inc"
+   "value": 107.17,
+   "note": "MarketBeat average",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-bridgebio-pharma-nasdaq-bbio-earns-buy-rating-from-hc-wainwright-2026-12-21/"
   },
   "for": [
    {
@@ -384,7 +387,7 @@
   "against": [
    {
     "text": "$75M of last quarter's sales was a one-time payment from Bayer. Without it, sales rose about 130% and the operating loss was about $87M, not $11.6M.",
-    "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas",
+    "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
    },
    {
@@ -494,7 +497,7 @@
   },
   "target": {
    "value": 251.36,
-   "note": "Investing.com average. Other services list $237 to $285",
+   "note": "Investing.com average",
    "source": "https://www.investing.com/equities/spacex"
   },
   "for": [
@@ -735,9 +738,9 @@
    "note": "28.1M shares on the latest 10-Q"
   },
   "target": {
-   "value": 254.0,
-   "note": "MarketBeat average, Dec 13",
-   "source": "https://www.defenseworld.net/2026/12/13/vse-corporation-nasdaqvsec-stock-has-consensus-price-target-of-254-00.html"
+   "value": 253.38,
+   "note": "MarketBeat average, Dec 10",
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-issues-pessimistic-forecast-for-vse-nasdaq-vsec-stock-price-2026-12-10/"
   },
   "for": [
    {

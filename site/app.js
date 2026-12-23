@@ -144,7 +144,7 @@
     const p = panel.companies[c.ticker];
     if (!p) return [];
     return [h("h3", {}, "What each judge said"),
-      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.${panel.manager ? " A separate AI manager checked the notes and verdicts, but doesn't score." : ""}`),
+      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.${panel.manager ? ` A separate AI manager checked the verdicts${panel.unchecked.has(c.ticker) ? "" : " and the note above"}, but doesn't score.` : ""}`),
       p.split && h("p", { class: "split" }, h("strong", {}, "Why they disagree: "), p.split),
       h("ul", { class: "judges" }, panel.judges.map((j, i) => h("li", {},
         h("b", { "aria-label": `${p.scores[i]} of 5` }, String(p.scores[i])),
@@ -168,7 +168,7 @@
       fact("Cash", m.cash, m.flags.includes("cash") ? `about ${Math.round(m.cash / -m.fromOperations * m.months)} months' worth at the past year's pace` : "with short-term investments", m.flags.includes("cash")),
       fact("Debt", m.debt, m.flags.includes("debt") ? "heavy for its cash flow" : "borrowed money", m.flags.includes("debt")),
       fact("Cash from operations", m.fromOperations,
-        `past ${m.months} months${m.capex ? `, before ${money(m.capex)} on ${m.software ? "equipment, buildings and software" : "equipment and buildings"}` : ""}`, m.fromOperations < 0 || m.flags.includes("spending"))];
+        `past ${m.months} months${!m.capex ? "" : `${m.capexMonths === m.months ? "" : `. The latest ${m.capexMonths} brought in ${money(m.capexAgainst)}`}, before ${money(m.capex)} on ${m.spentOn}`}`, m.fromOperations < 0 || m.flags.includes("spending"))];
   }
 
   // Sourced research points are objects; points worked out from the filings are strings.
@@ -315,6 +315,7 @@
         h("button", { class: "close", type: "button", onclick: () => d.close() }, "Close")),
       n ? [h("p", {}, n.read), verdict(c, panel),
            age > 21 && h("p", { class: "stale" }, `This note is ${age} days old. Check for newer news.`),
+           panel.unchecked.has(c.ticker) && h("p", { class: "stale" }, panel.companies[c.ticker] ? "This note has changed since the AI manager checked it." : "This company isn't in the panel, so the AI manager hasn't checked this note."),
            bothWays(n)]
         : [verdict(c, panel), bothWays(c.signals), h("p", { class: "from" }, "Worked out from the filings. No one has researched this company for the site yet, so check the news before relying on it.")],
       facts(c, n), n && h("p", { class: "from" }, n.target
@@ -438,6 +439,7 @@
   const count = (n) => n.toLocaleString("en-US");
 
   function start(data, notes, panel, record) {
+    panel.unchecked = new Set(data.uncheckedNotes);
     const byTicker = Object.fromEntries(data.companies.map((c) => [c.ticker, c]));
     const mine = data.yourPicks.map((t) => byTicker[t]).filter(Boolean);
     const top = data.top.map((t) => byTicker[t.ticker]);

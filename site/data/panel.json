@@ -55,7 +55,8 @@
    ],
    "split": "Some judges give most weight to a fast-selling new drug at a modest price, others to how quickly cash is going out, the $200M of debt and customers' unpaid bills.",
    "was": null,
-   "why": null
+   "why": null,
+   "note": "340a3593"
   },
   "BBIO": {
    "quarterEnd": "2026-09-30",
@@ -80,7 +81,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "4aa60be4"
   },
   "BKSY": {
    "quarterEnd": "2026-09-30",
@@ -105,7 +107,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "fea33922"
   },
   "ETON": {
    "quarterEnd": "2026-09-30",
@@ -130,7 +133,8 @@
    ],
    "split": "Higher scorers weigh several profitable rare-disease drugs, real cash and little debt, while lower scorers weigh the full price, one pharmacy handling 94% of sales and growth that was partly bought.",
    "was": null,
-   "why": null
+   "why": null,
+   "note": "4c6275dd"
   },
   "LUNR": {
    "quarterEnd": "2026-09-30",
@@ -155,7 +159,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "33963f3f"
   },
   "SPCX": {
    "quarterEnd": "2026-09-30",
@@ -180,7 +185,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "8786d679"
   },
   "DCTH": {
    "quarterEnd": "2026-09-30",
@@ -205,7 +211,8 @@
    ],
    "split": "Higher scorers weigh clean accounts, plenty of cash and no debt, while the lowest scorer weighs one unusually strong quarter, a lower sales forecast for the next one and dependence on one treatment.",
    "was": null,
-   "why": null
+   "why": null,
+   "note": "5201e0af"
   },
   "SNDK": {
    "quarterEnd": "2026-10-02",
@@ -230,7 +237,8 @@
    ],
    "split": "Higher scorers weigh profits that arrive as cash, no debt found and a low price, while lower scorers weigh the shortage behind those profits and memory prices that are already falling.",
    "was": null,
-   "why": null
+   "why": null,
+   "note": "2487ebb0"
   },
   "SITM": {
    "quarterEnd": "2026-09-30",
@@ -255,7 +263,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "f5dc5961"
   },
   "INSW": {
    "quarterEnd": "2026-09-30",
@@ -280,7 +289,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "19704fee"
   },
   "AMBQ": {
    "quarterEnd": "2026-09-30",
@@ -305,7 +315,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "41fb3369"
   },
   "VSEC": {
    "quarterEnd": "2026-09-30",
@@ -330,7 +341,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "68fe70ca"
   },
   "CORT": {
    "quarterEnd": "2026-09-30",
@@ -355,7 +367,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "e7c17131"
   },
   "LSCC": {
    "quarterEnd": "2026-10-03",
@@ -380,7 +393,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "5668014e"
   },
   "IOVA": {
    "quarterEnd": "2026-09-30",
@@ -405,7 +419,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "5c2667fd"
   },
   "MXL": {
    "quarterEnd": "2026-09-30",
@@ -430,7 +445,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "664ca0e2"
   },
   "ALAB": {
    "quarterEnd": "2026-09-30",
@@ -455,7 +471,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "eae11f4c"
   },
   "NXST": {
    "quarterEnd": "2026-09-30",
@@ -480,7 +497,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "bf895d4d"
   },
   "PLTR": {
    "quarterEnd": "2026-09-30",
@@ -505,7 +523,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "0b2d7c81"
   },
   "RPAY": {
    "quarterEnd": "2026-09-30",
@@ -530,7 +549,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "12fe60e1"
   },
   "CRWV": {
    "quarterEnd": "2026-09-30",
@@ -555,7 +575,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "60d2a7fa"
   },
   "ALGT": {
    "quarterEnd": "2026-09-30",
@@ -580,7 +601,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "0c5aff5b"
   },
   "GRNT": {
    "quarterEnd": "2026-09-30",
@@ -605,7 +627,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "402094c7"
   },
   "COUR": {
    "quarterEnd": "2026-09-30",
@@ -630,7 +653,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "eadc5863"
   },
   "SEI": {
    "quarterEnd": "2026-09-30",
@@ -655,7 +679,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "ffd046a9"
   },
   "KMT": {
    "quarterEnd": "2026-09-30",
@@ -680,7 +705,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "363952ff"
   },
   "HTFL": {
    "quarterEnd": "2026-09-30",
@@ -705,7 +731,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "be2961e6"
   },
   "TWST": {
    "quarterEnd": "2026-09-30",
@@ -730,7 +757,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "bd7d1967"
   },
   "QNT": {
    "quarterEnd": "2026-09-30",
@@ -755,7 +783,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "b79c3318"
   },
   "NTSK": {
    "quarterEnd": "2026-10-31",
@@ -780,7 +809,8 @@
    ],
    "split": null,
    "was": null,
-   "why": null
+   "why": null,
+   "note": "de1b1a0e"
   }
  }
 }

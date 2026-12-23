@@ -39,33 +39,100 @@ class Panel(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fund"):
             panel.log([], "2027-01-05", {"AAA": 4.0}, {}, [], {"asOf": "2027-01-04", "prices": {"AAA": 1}})
 
+    EVIDENCE = {"salesByQuarter": [["2026-09-30", 100e6, 64.0]], "revenueTTM": 340_500_000, "growthTTM": 70.2, "quarterEnd": "2026-09-30",
+                "scoreParts": {"growth": 40.0}, "siteCashAndDebtCheck": {"months": 12, "debt": 2.6e9}, "dilutedShares": {"now": 126.6e6},
+                "yearToDate": {"netIncome": {"value": -30.3e6}}, "priceToSales12m": 6.0, "priceToLatestQuarterTimesFour": 5.1,
+                "shownOnSite": {"for": ["Sales rose 64%."], "against": []}}
+    NOTE = {"read": "It sells tea.", "for": [{"text": "Sales rose.", "source": "https://a.example", "also": "https://b.example"}], "against": ["It owes money."],
+            "price": {"value": 10.0}, "marketCap": {"value": 2.043e9}, "target": {"value": 12.0, "note": "average", "source": "https://t.example"}}
+
+    def case(self, note=None, evidence=None, scores=(3, 4), said=("Fair.", "Good."), verdict="Balanced.", before=None, why=None):
+        judges = [{"AAA": {"score": s, "verdict": v}} for s, v in zip(scores, said)]
+        notes = {} if note is False else {"AAA": note or self.NOTE}
+        return panel.build({"AAA": {**self.EVIDENCE, **(evidence or {})}}, notes, {}, judges, {"AAA": verdict}, before or {}, why or {})
+
+    def refused(self, cases, clearance, accepted=()):
+        return " ".join(panel.uncleared({"AAA": clearance}, cases, dict(accepted)))
+
     def test_nothing_goes_live_without_the_manager(self):
-        notes, verdicts = {"AAA": {"read": "It sells tea.", "for": [{"text": "Sales rose."}], "against": ["It owes money."]}}, {"AAA": "Balanced."}
-        judges = [{"AAA": {"score": 3, "verdict": "Fair."}}, {"AAA": {"score": 4, "verdict": "Good."}}]
-        ok = {"AAA": {"cleared": True, "checked": panel.code("Balanced.", notes["AAA"], [j["AAA"] for j in judges])}}
-        self.assertEqual(panel.uncleared(ok, verdicts, notes, judges), [])
-        self.assertIn("isn't cleared", panel.uncleared({}, verdicts, notes, judges)[0])
-        self.assertIn("isn't cleared", panel.uncleared({"AAA": {**ok["AAA"], "cleared": False}}, verdicts, notes, judges)[0])
-        # A clearance covers only the text and scores the manager saw.
-        self.assertIn("changed", panel.uncleared(ok, {"AAA": "Superb."}, notes, judges)[0])
-        self.assertIn("changed", panel.uncleared(ok, verdicts, {"AAA": {**notes["AAA"], "against": []}}, judges)[0])
-        self.assertIn("changed", panel.uncleared(ok, verdicts, notes, [judges[0], {"AAA": {"score": 3, "verdict": "Good."}}])[0])
-        self.assertIn("changed", panel.uncleared(ok, verdicts, notes, [judges[0], {"AAA": {"score": 4, "verdict": "Superb."}}])[0])
-        linked = {"AAA": {**notes["AAA"], "for": [{"text": "Sales rose.", "source": "https://example.com"}]}}
-        self.assertIn("changed", panel.uncleared(ok, verdicts, linked, judges)[0])
-        self.assertIn("changed", panel.uncleared({"AAA": {"cleared": True}}, verdicts, notes, judges)[0])
+        cases = self.case()
+        ok = {"cleared": True, "checked": cases["AAA"]["code"]}
+        self.assertEqual(self.refused(cases, ok), "")
+        self.assertIn("isn't cleared", " ".join(panel.uncleared({}, cases, {})))
+        self.assertIn("isn't cleared", self.refused(cases, {**ok, "cleared": False}))
+        self.assertIn("changed", self.refused(cases, {"cleared": True}))
+        self.assertIn("still lists a problem", self.refused(cases, {**ok, "problems": [{"where": "note"}]}))
+
+    def test_a_clearance_covers_only_what_the_manager_saw(self):
+        ok = {"cleared": True, "checked": self.case()["AAA"]["code"]}
+        n = self.NOTE
+        for name, changed in {
+                "verdict": self.case(verdict="Superb."), "sentence": self.case(note={**n, "against": []}),
+                "link": self.case(note={**n, "for": [{**n["for"][0], "also": "https://c.example"}]}),
+                "price": self.case(note={**n, "price": {"value": 11.0}}), "value": self.case(note={**n, "marketCap": {"value": 2.1e9}}),
+                "target": self.case(note={**n, "target": {**n["target"], "value": 120.0}}), "target note": self.case(note={**n, "targetNote": "None yet."}),
+                "score": self.case(scores=(3, 3)), "judge": self.case(said=("Fair.", "Superb.")),
+                "filed figures": self.case(evidence={"quarterEnd": "2026-12-31"})}.items():
+            with self.subTest(name):
+                self.assertIn("changed", self.refused(changed, ok))
+
+    def test_the_reason_a_score_moved_is_checked_too(self):
+        first, second = (self.case(before={"AAA": 2.0}, why={"AAA": w})["AAA"] for w in ("Sales sped up.", "Sales fell 900%."))
+        self.assertTrue(first["moved"])
+        self.assertNotEqual(first["code"], second["code"])
+        self.assertIn(("Why the score moved: Sales sped up.", []), panel.claims("Fair.", self.NOTE, first["why"]))
+        self.assertIsNone(self.case(before={"AAA": 3.4}, why={"AAA": "Not needed."})["AAA"]["why"])
+
+    def test_unconfirmed_claims_are_dropped_or_accepted_by_name(self):
+        cases = self.case()
+        m = {"cleared": True, "checked": cases["AAA"]["code"], "couldNotConfirm": ["One customer is 59% of sales."]}
+        self.assertIn("One customer is 59%", self.refused(cases, m))
+        self.assertIn("One customer is 59%", self.refused(cases, m, {"Something else.": "Fine."}))
+        self.assertEqual(self.refused(cases, m, {"One customer is 59% of sales.": "The note says whose estimate it is."}), "")
 
     def test_the_manager_explains_wide_disagreement(self):
-        notes, verdicts = {"AAA": {"read": "It sells tea.", "for": [], "against": []}}, {"AAA": "Balanced."}
-        judges = [{"AAA": {"score": 2, "verdict": "Weak."}}, {"AAA": {"score": 4, "verdict": "Good."}}]
-        ok = {"cleared": True, "checked": panel.code("Balanced.", notes["AAA"], [j["AAA"] for j in judges])}
-        self.assertIn("disagree", panel.uncleared({"AAA": ok}, verdicts, notes, judges)[0])
-        self.assertEqual(panel.uncleared({"AAA": {**ok, "split": "Price against growth."}}, verdicts, notes, judges), [])
+        cases = self.case(scores=(2, 4))
+        ok = {"cleared": True, "checked": cases["AAA"]["code"]}
+        self.assertIn("disagree", self.refused(cases, ok))
+        self.assertEqual(self.refused(cases, {**ok, "split": "Price against growth."}), "")
+
+    def test_the_manager_sees_both_links_and_the_target(self):
+        shown = dict(panel.claims("Balanced.", {**self.NOTE, "targetNote": "Old targets."}, None))
+        self.assertEqual(shown["Sales rose."], ["https://a.example", "https://b.example"])
+        self.assertEqual(shown["Average analyst target: $12.00 (average)"], ["https://t.example"])
+        self.assertIn("Old targets.", shown)
+
+    def test_a_company_without_a_note_can_still_be_reviewed(self):
+        c = self.case(note=False)["AAA"]
+        self.assertEqual([s for s, _ in panel.claims(c["verdict"], c["note"], None)], ["Balanced.", "Sales rose 64%."])
+
+    def test_price_to_sales_follows_a_corrected_value(self):
+        self.assertEqual(self.case()["AAA"]["judgesSaw"], {})
+        c = self.case(note={**self.NOTE, "marketCap": {"value": 1.7025e9}})["AAA"]
+        self.assertEqual([c["filed"]["priceToSales12m"], c["judgesSaw"]["priceToSales12m"]], [5.0, 6.0])
 
     def test_figures_missing_from_the_filings_are_pointed_out(self):
-        known = panel.numbers({"a": 340_500_000, "b": [["2026-09-30", 64.0]], "c": None, "d": {"e": -2_600_000_000}, "f": True})
-        self.assertEqual(panel.unmatched("Sales rose 64% to $340.5M, and it owes $2.6B.", known), [])
-        self.assertEqual(panel.unmatched("Profit was $126.8M, up 12.5%, on $1,200 a day.", known), ["$126.8M", "12.5%", "$1,200"])
+        known = panel.figures(self.EVIDENCE, self.NOTE)
+        for text, missing in {
+                "Sales rose 64% to $340.5M, and it owes $2.6B.": [], "It lost $30.3M on about 127M shares, at 6 times sales.": [],
+                "Profit was $126.8M, up 12.5%, on $1,200 a day.": ["$126.8M", "12.5%", "$1,200"],
+                # A target isn't a growth rate, and 12 months isn't 12%.
+                "It cut its target from $70 to $40. Sales rose 12%.": ["$70", "$40", "12%"],
+                "Sales fell 64%, but it made $30.3M.": ["64%", "$30.3M"],
+                "At 570 times sales, it signed a 900 MW deal for 3M shares.": ["570 times", "900 MW", "3M shares"],
+                "Sales fell for eight quarters. On October 29, 2026 it said so.": ["eight quarters"],
+                "Average target from 6ix, Dec 17: $12.00.": ["$12.00"],
+                "Margins declined 7 points.": ["7 points"]}.items():
+            with self.subTest(text):
+                self.assertEqual(panel.unmatched(text, known), missing)
+
+    def test_software_built_and_bought_both_count(self):
+        def f(v, start="2026-01-01"):
+            return {"units": {"USD": [{"start": start, "end": "2026-09-30", "val": v, "filed": "2026-11-01"}]}}
+        end = dt.date(2026, 9, 30)
+        self.assertEqual(panel.software({"PaymentsToDevelopSoftware": f(4), "PaymentsToAcquireSoftware": f(30)}, end)["value"], 34)
+        self.assertEqual(panel.software({"PaymentsToDevelopSoftware": f(4), "PaymentsForSoftware": f(34)}, end)["value"], 34)
+        self.assertIsNone(panel.software({}, end))
 
     def test_brief_gives_the_right_number_of_judges(self):
         d = json.loads((ROOT / "config/judges.json").read_text())
@@ -77,6 +144,7 @@ class Panel(unittest.TestCase):
         d = json.loads((ROOT / "site/data/panel.json").read_text())
         for t, c in d["companies"].items():
             self.assertEqual({len(c["scores"]), len(c["said"])}, {len(d["judges"])}, t)
+            self.assertEqual(bool(c["split"]), panel.split(c["scores"]), t)
 
 
 if __name__ == "__main__":

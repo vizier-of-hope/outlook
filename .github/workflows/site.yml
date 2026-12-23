@@ -31,6 +31,7 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Keep the history saved on the live site
         # Stops here if it can't, because publishing without it would lose those days.
+        # Also marks notes edited since the AI manager checked them, so their details say so.
         run: python scripts/update.py --history-only
       - name: Read the latest SEC filings
         # If SEC is unreachable the site still publishes with the committed data.

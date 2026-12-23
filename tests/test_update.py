@@ -201,7 +201,8 @@ class Signals(unittest.TestCase):
 
     def test_cash_and_debt_warnings(self):
         def points(**k):
-            return u.money_points({"cash": 100e6, "debt": None, "fromOperations": 10e6, "months": 12, "capex": None, **k})
+            m = {"cash": 100e6, "debt": None, "fromOperations": 10e6, "months": 12, "capex": None, "spentOn": "equipment and buildings", **k}
+            return u.money_points({"capexMonths": m["months"], "capexAgainst": m["fromOperations"], **m})
         self.assertEqual(points(fromOperations=-93.5e6, cash=90.5e6, months=9)[2], ["cash"])
         self.assertEqual(points(fromOperations=-10e6)[2], [])  # ten years of cash left
         self.assertEqual(points(debt=979e6, cash=66e6, fromOperations=60e6)[2], ["debt"])
@@ -262,13 +263,43 @@ class Money(unittest.TestCase):
             return {"units": {"USD": [fact("2026-01-01", "2026-09-30", v)]}}
         cash = {"NetCashProvidedByUsedInOperatingActivities": nine(67)}
         gaap = {**cash, "PaymentsToAcquirePropertyPlantAndEquipment": nine(3), "PaymentsToDevelopSoftware": nine(52)}
-        self.assertEqual([u.money(gaap, "2026-09-30")[k] for k in ("capex", "software")], [55, True])
+        self.assertEqual([u.money(gaap, "2026-09-30")[k] for k in ("capex", "spentOn")], [55, "equipment, buildings and software"])
+        gaap["PaymentsToAcquireSoftware"] = nine(30)  # built and bought are different spending
+        self.assertEqual(u.money(gaap, "2026-09-30")["capex"], 85)
+        gaap["PaymentsForSoftware"] = nine(82)  # the same two in one line
+        self.assertEqual(u.money(gaap, "2026-09-30")["capex"], 85)
         gaap = {**cash, "PaymentsToAcquireProductiveAssets": nine(55), "PaymentsToDevelopSoftware": nine(52)}
         self.assertEqual(u.money(gaap, "2026-09-30")["capex"], 55)
 
+    def test_software_alone_can_raise_the_spending_warning(self):
+        def nine(v):
+            return {"units": {"USD": [fact("2026-01-01", "2026-09-30", v)]}}
+        gaap = {"CashAndCashEquivalentsAtCarryingValue": self.at(90e6), "NetCashProvidedByUsedInOperatingActivities": nine(10e6),
+                "PaymentsToDevelopSoftware": nine(52e6)}
+        m = u.money(gaap, "2026-09-30")
+        self.assertEqual([m["capex"], m["spentOn"]], [52e6, "software"])
+        self.assertEqual(u.money_points(m)[2], ["spending"])
+        self.assertIn("$52M on software in the past 9 months", u.money_points(m)[1][0])
+
+    def test_spending_and_cash_cover_the_same_months(self):
+        year = [fact("2025-10-01", "2025-12-31", 5), fact("2026-01-01", "2026-03-31", 5), fact("2026-04-01", "2026-06-30", 5), fact("2026-07-01", "2026-09-30", 5)]
+        so_far = lambda v: fact("2026-01-01", "2026-09-30", v)
+        gaap = {"NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [*year, so_far(15)]}},
+                "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [*year, so_far(15)]}}}
+        self.assertEqual([u.money(gaap, "2026-09-30")[k] for k in ("fromOperations", "months", "capex")], [20, 12, 20])
+        gaap["PaymentsToDevelopSoftware"] = {"units": {"USD": [so_far(9)]}}  # only known for nine months
+        m = u.money(gaap, "2026-09-30")
+        self.assertEqual([m[k] for k in ("capex", "capexMonths", "capexAgainst")], [24, 9, 15])
+        self.assertEqual([m[k] for k in ("fromOperations", "months")], [20, 12])  # cash and debt checks keep the full year
+
+    def test_edited_and_uncovered_notes_are_marked(self):
+        notes = {"AAA": {"read": "Tea."}, "BBB": {"read": "Coffee."}, "CCC": {"read": "Milk."}}
+        panel = {"companies": {"AAA": {"note": u.fingerprint({"read": "Tea."})}, "BBB": {"note": u.fingerprint({"read": "Cocoa."})}}}
+        self.assertEqual(u.unchecked(notes, panel), ["BBB", "CCC"])
+
     def test_cash_flow_uses_the_year_so_far_when_a_year_is_not_filed(self):
         gaap = {"NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [fact("2026-01-01", "2026-09-30", 13)]}}}
-        self.assertEqual(u.flow(gaap, u.OPERATING_CASH, "2026-09-30"), (13, 9))
+        self.assertEqual(u.totals(gaap, u.OPERATING_CASH, "2026-09-30"), {9: 13})
 
 
 class History(unittest.TestCase):

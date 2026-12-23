@@ -7,21 +7,23 @@
   (a separate AI manager checks it, using "manager" in config/judges.json, and writes DIR/manager.json)
   python scripts/panel.py publish DIR    check them, and write site/data/panel.json
 
-`review` needs verdicts.json. Run it again after fixing what the manager found, and have the manager check
-the changes: `publish` stops unless every company is cleared and nothing has changed since.
-
-`publish` also needs, in DIR:
+`review` needs, in DIR:
   verdicts.json  one sentence per ticker summing up all the judges
+  why.json       one sentence for each company whose average moved by MOVED or more; the script names them
+Run it again after fixing what the manager found, and have the manager check the changes. `publish` stops
+unless every company is cleared and nothing the manager saw has changed since.
+
+`publish` also needs:
   prices.json    {"asOf": "2026-12-22", "fund": 728.70, "prices": {"TICKER": 12.34}}: closing prices, all on
                  the same day, for SPY (a fund that tracks the S&P 500) and for every company ever judged
                  (run `python scripts/panel.py tracked` for the list). A company that split its shares since
                  the last review goes in "splits": {"TICKER": 2} for a 2-for-1. One that was bought or
                  delisted goes in "gone": ["TICKER"] and keeps its last price.
-  why.json       one sentence for each company whose average moved by MOVED or more; the script names them
+  accepted.json  only if the manager couldn't confirm a claim that you are keeping: {"the manager's exact
+                 words": "why it stays"}
 Don't run `evidence` while update.py is running: together they would exceed SEC's limits.
 """
 import datetime as dt
-import hashlib
 import json
 import pathlib
 import re
@@ -48,7 +50,6 @@ BALANCE = {
 FLOWS = {
     "operatingCashFlow": ["NetCashProvidedByUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
-    "softwareSpending": ["PaymentsToDevelopSoftware", "PaymentsToAcquireSoftware", "PaymentsForSoftware"],
     "intangiblesBought": ["PaymentsToAcquireIntangibleAssets"],
     "operatingIncome": ["OperatingIncomeLoss"], "netIncome": ["NetIncomeLoss", "ProfitLoss"],
     "stockCompensation": ["ShareBasedCompensation"], "stockSold": ["ProceedsFromIssuanceOfCommonStock"],
@@ -65,6 +66,20 @@ def near(gaap, concepts, end, unit="USD"):
             f = max(rows, key=lambda f: (f["end"], (u.day(f["end"]) - u.day(f.get("start", f["end"]))).days, f["filed"]))
             return {"concept": name, "value": f["val"], "from": f.get("start"), "to": f["end"]}
     return None
+
+
+def software(gaap, end):
+    """Building software and buying it are different spending, so both count. One label covers the two together."""
+    built, bought, together = (near(gaap, [c], end) for c in u.SOFTWARE)
+    if built and bought and (built["from"], built["to"]) == (bought["from"], bought["to"]):
+        built = {**built, "concept": f"{built['concept']} + {bought['concept']}", "value": built["value"] + bought["value"]}
+    return max((x for x in (built, bought, together) if x), key=lambda x: (x["to"], x["value"]), default=None)
+
+
+def price_to_sales(note, year, quarter):
+    value = (note.get("marketCap") or {}).get("value")
+    return {"priceToSales12m": round(value / year, 1) if value and year else None,
+            "priceToLatestQuarterTimesFour": round(value / quarter / 4, 1) if value else None}
 
 
 def shares(gaap, end):
@@ -92,7 +107,6 @@ def evidence(folder):
     for t in wanted:
         c, note = by[t], notes.get(t)
         gaap, end = facts[path(c["cik"])]["facts"]["us-gaap"], u.day(c["quarterEnd"])
-        value = ((note or {}).get("marketCap") or {}).get("value")
         out[t] = {
             "name": c["name"], "industry": c["sector"], "onList": "watchlist" if c.get("yourPick") else "fastest growers" if t in top else "next best growth scores",
             "growthScoreOnSite": c["score"], "scoreParts": c["scoreParts"], "quarterEnd": c["quarterEnd"],
@@ -101,10 +115,9 @@ def evidence(folder):
             "siteCashAndDebtCheck": c["money"],
             "balance": {k: near(gaap, v, end) for k, v in BALANCE.items()},
             "yearAgo": {k: near(gaap, BALANCE[k], end - dt.timedelta(days=365)) for k in ("inventory", "unpaidCustomerBills")},
-            "yearToDate": {k: near(gaap, v, end) for k, v in FLOWS.items()},
+            "yearToDate": {**{k: near(gaap, v, end) for k, v in FLOWS.items()}, "softwareSpending": software(gaap, end)},
             "dilutedShares": {"now": shares(gaap, end), "yearAgo": shares(gaap, end - dt.timedelta(days=365))},
-            "priceToSales12m": round(value / c["revenueTTM"], 1) if value and c["revenueTTM"] else None,
-            "priceToLatestQuarterTimesFour": round(value / c["revenue"] / 4, 1) if value else None,
+            **price_to_sales(note or {}, c["revenueTTM"], c["revenue"]),
             # A note replaces the automatic points on the page, so visitors see one or the other.
             "shownOnSite": note or c["signals"],
         }
@@ -123,83 +136,140 @@ def check(judges, verdicts, tickers):
     return wrong + [f"verdicts.json: nothing for {t}" for t in tickers if not verdicts.get(t)]
 
 
-def wording(note):
-    """The sentences a visitor reads about a company."""
-    text = lambda p: p if isinstance(p, str) else p["text"]
-    return [note["read"], *(text(p) for side in ("for", "against") for p in note[side])]
+def figures(filed, note):
+    """The filed figures by kind, so that a percentage can't be matched with a score or a number of months."""
+    quarters, cash = filed.get("salesByQuarter", []), filed.get("siteCashAndDebtCheck", {})
+    lines = [x["value"] for k in ("balance", "yearAgo", "yearToDate") for x in filed.get(k, {}).values() if x]
+    kinds = {
+        "money": [filed.get("revenueTTM"), *(q[1] for q in quarters), *(cash.get(k) for k in ("cash", "debt", "fromOperations", "capex", "capexAgainst")),
+                  *lines, *((note.get(k) or {}).get("value") for k in ("price", "marketCap"))],
+        "percent": [*(q[2] for q in quarters), *(filed.get(k) for k in ("growthTTM", "grossMargin", "operatingMargin", "marginChange"))],
+        "times": [filed.get("priceToSales12m"), filed.get("priceToLatestQuarterTimesFour")],
+        "shares": list(filed.get("dilutedShares", {}).values())}
+    return {k: [n for n in v if n is not None] for k, v in kinds.items()}
 
 
-def numbers(value):
-    """Every number anywhere in the filed figures."""
-    if isinstance(value, dict):
-        value = list(value.values())
-    if isinstance(value, (list, tuple)):
-        return [n for v in value for n in numbers(v)]
-    return [abs(value)] if isinstance(value, (int, float)) and not isinstance(value, bool) else []
+ABOUT = r"(?: (?:by|about|only|just|nearly|almost|over|roughly|another|more than|at least))*\s*$"
+UP, DOWN, LOST, MADE = (re.compile(rf"\b(?:{words}){ABOUT}", re.I) for words in (
+    "rose|risen|grew|grown|up|jumped|climbed|increased|gained", "fell|fallen|down|dropped|declined|decreased|shrank|slipped",
+    "lost|loses|losing|loss of|losses of|used|used up|burned", "made|earned|profit of|profits of|brought in|bring in"))
+FIGURE = re.compile(r"(?P<dollar>\$)?(?P<n>\d+(?:,\d{3})*(?:\.\d+)?)(?P<scale>[MBT]\b)?(?![A-Za-z])(?P<pct>%)?(?:[ -](?P<unit>[A-Za-z]+))?"
+                    r"|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (?:quarters|years)\b")
+MONTH = re.compile(r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(?:\d+, )?$")
 
 
 def unmatched(text, known):
-    """Dollar amounts and percentages in `text` that aren't among the filed figures, allowing for rounding."""
+    """Figures in `text` that aren't among the filed ones, allowing for rounding. It only shows
+    that a number exists in the filings, not that the sentence uses it correctly."""
     out = []
-    for m in re.finditer(r"\$([\d,]+(?:\.\d+)?)([MBT]?)|([\d,]+(?:\.\d+)?)%", text):
-        digits = (m[1] or m[3]).replace(",", "")
-        scale = {"M": 1e6, "B": 1e9, "T": 1e12}.get(m[2], 1)
+    for m in FIGURE.finditer(text):
+        before, n = text[:m.start()], m["n"]
+        if n and not (m["dollar"] or m["pct"] or m["scale"]) and (MONTH.search(before) or re.fullmatch(r"(?:19|20)\d\d", n)):
+            continue  # a date
+        kind = ("money" if m["dollar"] else "percent" if m["pct"] or m["unit"] in ("point", "points")
+                else m["unit"] if m["unit"] in ("times", "shares") else None) if n else None
+        scale = {"M": 1e6, "B": 1e9, "T": 1e12}.get(m["scale"], 1)
+        pool = known.get(kind, [])
+        # "Fell 12%" has to match a fall, "lost $30M" a loss.
+        if kind == "percent" and DOWN.search(before) or kind == "money" and LOST.search(before):
+            pool = [-x for x in pool if x < 0]
+        elif kind == "percent" and UP.search(before) or kind == "money" and MADE.search(before):
+            pool = [x for x in pool if x > 0]
+        digits = (n or "").replace(",", "")
         slack = 0.51 * scale * 10 ** -len(digits.partition(".")[2])
-        if not any(abs(float(digits) * scale - n) <= slack for n in known):
-            out.append(m[0])
+        if kind == "times":
+            slack = max(slack, float(digits) / 100)  # "about 570 times" for 571
+        if not any(abs(float(digits) * scale - abs(x)) <= slack for x in pool):
+            out.append(m[0] if kind != "money" and not m["pct"] else m[0].split(" ")[0].rstrip("-"))
     return out
 
 
-def code(verdict, note, answers):
-    """Changes whenever anything a visitor reads does, so an old clearance can't cover new text:
-    the verdict, the note and its links, and each judge's score and sentence."""
-    links = [None if isinstance(p, str) else [p.get("source"), p.get("also")] for side in ("for", "against") for p in note[side]]
-    said = [[a["score"], a["verdict"]] for a in answers]
-    return hashlib.sha256(json.dumps([verdict, wording(note), links, said]).encode()).hexdigest()[:8]
+def claims(verdict, note, why):
+    """(text, links) for everything a visitor reads about a company, apart from the judges."""
+    links = lambda p: [x for x in (p.get("source"), p.get("also")) if x]
+    points = [*([note["read"]] if note.get("read") else []), *note["for"], *note["against"]]
+    out = [(verdict, []), *((p, []) if isinstance(p, str) else (p["text"], links(p)) for p in points)]
+    if target := note.get("target"):
+        out.append((f"Average analyst target: ${target['value']:.2f} ({target['note']})", links(target)))
+    out += [(note[k], []) for k in ("targetNote", "marketCapNote") if note.get(k)]
+    return out + ([(f"Why the score moved: {why}", [])] if why else [])
 
 
 def split(scores):
     return max(scores) - min(scores) >= SPLIT
 
 
-def review(folder):
-    read = lambda f: json.loads((folder / f).read_text())
-    companies, verdicts = read("evidence.json")["companies"], read("verdicts.json")
-    notes = json.loads((ROOT / "site/data/notes.json").read_text())
-    judges = [read(f"judge{i}.json") for i in range(1, len(json.loads((ROOT / "config/judges.json").read_text())["judges"]) + 1)]
-    old = read("review.json") if (folder / "review.json").exists() else {}
+def build(companies, notes, signals, judges, verdicts, before, why):
+    """{ticker: case}: all that the manager checks and `publish` puts on the site. The code covers the
+    whole case, so a clearance ends when any of it changes: the note with its price, target and links,
+    the verdict, the judges' scores and sentences, the reason a score moved, or the filed figures."""
     out = {}
     for t, c in companies.items():
-        filed = {k: v for k, v in c.items() if k != "shownOnSite"}
-        note = notes[t]
-        known = numbers([filed, note.get("price"), note.get("marketCap")])
-        source = {p["text"]: p.get("source") for side in ("for", "against") for p in note[side] if not isinstance(p, str)}
-        shown = {"verdict": verdicts[t], "note": wording(note)}
-        scores = [j[t]["score"] for j in judges]
+        note = notes.get(t) or signals.get(t) or c["shownOnSite"]  # without a note, the page shows the automatic points
+        said = [j[t] for j in judges]
+        scores = [a["score"] for a in said]
+        average = round(statistics.mean(scores), 1)
+        moved = t in before and abs(average - before[t]) >= MOVED - 0.01
+        # Prices in the note may have been corrected since the evidence was gathered.
+        filed = {**{k: v for k, v in c.items() if k != "shownOnSite"}, **price_to_sales(note, c["revenueTTM"], c["salesByQuarter"][-1][1])}
+        case = {"verdict": verdicts[t], "note": note, "said": [[a["score"], a["verdict"]] for a in said], "why": why.get(t) if moved else None, "filed": filed}
+        out[t] = {**case, "code": u.fingerprint(case), "scores": scores, "average": average, "was": before.get(t), "moved": moved,
+                  "judgesSaw": {k: c[k] for k in ("priceToSales12m", "priceToLatestQuarterTimesFour") if c[k] != filed[k]}}
+    return out
+
+
+def today():
+    return dt.datetime.now(dt.timezone.utc).date().isoformat()
+
+
+def gather(folder):
+    """The judges, their answers and every company's case. `review` and `publish` both start here."""
+    read = lambda f: json.loads((folder / f).read_text()) if (folder / f).exists() else {}
+    people = json.loads((ROOT / "config/judges.json").read_text())["judges"]
+    companies, judges, verdicts = read("evidence.json")["companies"], [read(f"judge{i}.json") for i in range(1, len(people) + 1)], read("verdicts.json")
+    if wrong := check(judges, verdicts, companies):
+        sys.exit("\n".join(wrong))
+    before = {t: s for r in rounds() if r["judged"] != today() for t, s in r["scores"].items()}
+    signals = {c["ticker"]: c["signals"] for c in u.site_file("fundamentals")["companies"]}
+    cases = build(companies, u.site_file("notes"), signals, judges, verdicts, before, read("why.json"))
+    if unexplained := [f"{t} ({c['was']} to {c['average']})" for t, c in cases.items() if c["moved"] and not c["why"]]:
+        sys.exit("why.json: say in one sentence why these moved: " + ", ".join(unexplained))
+    return people, judges, cases
+
+
+def review(folder):
+    _, judges, cases = gather(folder)
+    manager = json.loads((folder / "manager.json").read_text()) if (folder / "manager.json").exists() else {}
+    out = {}
+    for t, c in cases.items():
+        known, m = figures(c["filed"], c["note"]), manager.get(t, {})
         out[t] = {
-            "code": code(verdicts[t], note, [j[t] for j in judges]),
-            "changed": t in old and old[t]["code"] != code(verdicts[t], note, [j[t] for j in judges]), "judgesDisagree": split(scores), "shown": shown,
-            "claims": [{"text": s, "source": source.get(s), "notInFiledFigures": unmatched(s, known)} for s in [verdicts[t], *shown["note"]]],
+            "code": c["code"], "needsCheck": m.get("cleared") is not True or m.get("checked") != c["code"], "judgesDisagree": split(c["scores"]),
+            "claims": [{"text": s, "sources": links, "notInFiledFigures": unmatched(s, known)} for s, links in claims(c["verdict"], c["note"], c["why"])],
             "judges": [{"judge": i, **{k: j[t].get(k) for k in ("score", "confidence", "verdict", "deciding", "misleading")}} for i, j in enumerate(judges, 1)],
-            "price": note.get("price"), "marketCap": note.get("marketCap"), "filed": filed}
+            "judgesSaw": c["judgesSaw"], "price": c["note"].get("price"), "marketCap": c["note"].get("marketCap"), "filed": c["filed"]}
     (folder / "review.json").write_text(by_line(out) + "\n")
     print(f"{len(out)} companies, {sum(len(c['claims']) for c in out.values())} claims.",
           f"{sum(bool(x['notInFiledFigures']) for c in out.values() for x in c['claims'])} have a figure that needs its source opened.",
-          "\nChanged since the last review:", " ".join(t for t, c in out.items() if c["changed"]) or "none",
+          "\nFor the manager to check:", " ".join(t for t, c in out.items() if c["needsCheck"]) or "none",
           "\nJudges disagree:", " ".join(t for t, c in out.items() if c["judgesDisagree"]) or "none")
 
 
-def uncleared(manager, verdicts, notes, judges):
+def uncleared(manager, cases, accepted):
     """Reasons the manager's check doesn't cover what is about to be published."""
     wrong = []
-    for t in verdicts:
-        m, scores = manager.get(t, {}), [j[t]["score"] for j in judges]
+    for t, c in cases.items():
+        m = manager.get(t, {})
         if m.get("cleared") is not True:
             wrong.append(f"manager.json: {t} isn't cleared")
-        elif m.get("checked") != code(verdicts[t], notes[t], [j[t] for j in judges]):
-            wrong.append(f"{t}: its text, links or scores changed after the manager checked it, so run review and have it checked again")
-        if split(scores) and not m.get("split"):
+        elif m.get("checked") != c["code"]:
+            wrong.append(f"{t}: something changed after the manager checked it, so run review and have it checked again")
+        elif m.get("problems"):
+            wrong.append(f"manager.json: {t} is cleared but still lists a problem")
+        if split(c["scores"]) and not m.get("split"):
             wrong.append(f"manager.json: say why the judges disagree on {t}")
+        wrong += [f"{t}: the manager couldn't confirm this, so drop the claim or say in accepted.json why it stays: {x}"
+                  for x in m.get("couldNotConfirm") or [] if not accepted.get(x)]
     return wrong
 
 
@@ -228,38 +298,31 @@ def log(past, today, scores, growth, top, quote):
 
 def publish(folder):
     read = lambda f: json.loads((folder / f).read_text())
-    companies = read("evidence.json")["companies"]
-    people = json.loads((ROOT / "config/judges.json").read_text())["judges"]
-    judges, verdicts = [read(f"judge{i}.json") for i in range(1, len(people) + 1)], read("verdicts.json")
-    if wrong := check(judges, verdicts, companies):
-        sys.exit("\n".join(wrong))
+    people, _, cases = gather(folder)
     if not (folder / "manager.json").exists():
         sys.exit("manager.json is missing: nothing goes live until the manager has checked it.")
-    manager, notes = read("manager.json"), json.loads((ROOT / "site/data/notes.json").read_text())
-    if wrong := uncleared(manager, {t: verdicts[t] for t in companies}, notes, judges):
+    manager, accepted = read("manager.json"), read("accepted.json") if (folder / "accepted.json").exists() else {}
+    if wrong := uncleared(manager, cases, accepted):
         sys.exit("\n".join(wrong))
-    data = json.loads((ROOT / "site/data/fundamentals.json").read_text())
-    now = {c["ticker"]: c["quarterEnd"] for c in data["companies"]}
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-    averages = {t: round(statistics.mean(j[t]["score"] for j in judges), 1) for t in companies}
-    before = {t: s for r in rounds() if r["judged"] != today for t, s in r["scores"].items()}
-    moved = [t for t, s in averages.items() if t in before and abs(s - before[t]) >= MOVED - 0.01]
-    why = read("why.json") if (folder / "why.json").exists() else {}
-    if unexplained := [f"{t} ({before[t]} to {averages[t]})" for t in moved if not why.get(t)]:
-        sys.exit("why.json: say in one sentence why these moved: " + ", ".join(unexplained))
-    record = log(rounds(), today, averages, {c["ticker"]: c["score"] for c in data["companies"] if c["ticker"] in companies},
+    data, notes = u.site_file("fundamentals"), u.site_file("notes")
+    record = log(rounds(), today(), {t: c["average"] for t, c in cases.items()}, {c["ticker"]: c["score"] for c in data["companies"] if c["ticker"] in cases},
                  [t["ticker"] for t in data["top"]], read("prices.json"))
-    out = {t: {"quarterEnd": c.get("quarterEnd") or now[t], "verdict": verdicts[t],
-               "scores": [j[t]["score"] for j in judges], "said": [j[t]["verdict"] for j in judges],
-               "split": manager[t]["split"] if split([j[t]["score"] for j in judges]) else None,
-               "was": before.get(t), "why": why[t] if t in moved else None}
-           for t, c in companies.items()}
+    out = {t: {"quarterEnd": c["filed"]["quarterEnd"], "verdict": c["verdict"], "scores": c["scores"], "said": [s for _, s in c["said"]],
+               "split": manager[t]["split"] if split(c["scores"]) else None, "was": c["was"], "why": c["why"],
+               "note": u.fingerprint(notes[t]) if t in notes else None}
+           for t, c in cases.items()}
     (ROOT / "site/data/panel.json").write_text(json.dumps({
-        "judged": today,
+        "judged": today(),
         "judges": [{k: p[k] for k in ("name", "asks")} for p in people], "manager": True, "companies": out}, indent=1, ensure_ascii=False) + "\n")
     RECORD.write_text('{\n "rounds": [\n' + ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in record) + "\n ]\n}\n")
-    for t, c in sorted(out.items(), key=lambda x: -statistics.mean(x[1]["scores"])):
-        print(f"{t:6}{statistics.mean(c['scores']):.1f}  {c['scores']}")
+    for t, c in sorted(cases.items(), key=lambda x: -statistics.mean(x[1]["scores"])):
+        print(f"{t:6}{c['average']:.1f}  {c['scores']}")
+    print("Notes the manager hasn't checked:", " ".join(u.mark_unchecked()) or "none")
+    for t in cases:
+        for x in manager[t].get("couldNotConfirm") or []:
+            print(f"Published without confirmation, {t}: {x} Kept because: {accepted[x]}")
+    for x in manager.get("_panel", {}).get("biggestProblems", []):
+        print("The manager's biggest finding:", x)
 
 
 if __name__ == "__main__":

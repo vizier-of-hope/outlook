@@ -12,6 +12,7 @@ arithmetic on it; nothing is estimated.
 import argparse
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import pathlib
@@ -43,7 +44,7 @@ OPERATING_CASH = ["NetCashProvidedByUsedInOperatingActivities",
                   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]
 CAPEX = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
          "PaymentsToAcquireOilAndGasPropertyAndEquipment", "PaymentsToExploreAndDevelopOilAndGasProperties"]
-SOFTWARE = ["PaymentsToDevelopSoftware", "PaymentsToAcquireSoftware", "PaymentsForSoftware"]
+SOFTWARE = ["PaymentsToDevelopSoftware", "PaymentsToAcquireSoftware", "PaymentsForSoftware"]  # built, bought, both
 CASH = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"]
 INVESTMENTS = ["MarketableSecuritiesCurrent", "ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
                "OtherShortTermInvestments", "HeldToMaturitySecuritiesCurrent"]
@@ -436,19 +437,27 @@ def on(gaap, concepts, end):
     return max((f["val"] for f in rows if f), default=None)
 
 
-def flow(gaap, concepts, end):
-    """(total, months) for the 12 months to `end`, or for the year so far when a
-    company hasn't filed four quarters yet."""
+def totals(gaap, concepts, end):
+    """{months: total} for the periods ending on `end`: 12 months when four quarters
+    are known, and every period as it was filed, such as the year so far."""
+    out, rows = {}, [(f["filed"], f["val"], round((day(end) - day(f["start"])).days / 30.4)) for c in concepts if c in gaap
+                     for f in gaap[c]["units"].get("USD", []) if f["end"] == end and "start" in f and (day(end) - day(f["start"])).days < 380]
+    for _, total, months in sorted(rows):  # the latest filing wins, then the largest figure
+        out[months] = total
     q = pick(gaap, concepts)
     ends = [e for e in sorted(q) if e <= end]
     if ends and ends[-1] == end and (total := year_total(q, ends[-4:])) is not None:
-        return total, 12
-    rows = [(day(end) - day(f["start"]), f["filed"], f["val"]) for c in concepts if c in gaap
-            for f in gaap[c]["units"].get("USD", []) if f["end"] == end and "start" in f]
-    if not rows:
-        return None, None
-    span, _, total = max(r for r in rows if r[0].days < 380)
-    return total, round(span.days / 30.4)
+        out[12] = total
+    return out
+
+
+def software(gaap, end):
+    """The same for software. Building it and buying it are different spending, so
+    both count when a company reports both. One label covers the two together."""
+    built, bought, together = (totals(gaap, [c], end) for c in SOFTWARE)
+    # With only one of them in this filing, the other is an older name for the same line.
+    parts = {m: built[m] + bought[m] for m in built if m in bought} if built and bought else totals(gaap, SOFTWARE[:2], end)
+    return {m: max(x[m] for x in (parts, together) if m in x) for m in {*parts, *together}}
 
 
 def debt(gaap, end):
@@ -473,31 +482,33 @@ def money(gaap, end):
     figure wasn't found in the filing data, which isn't the same as zero."""
     # Plain cash if it is reported: the other tags can include money that is set aside.
     cash = next((v for c in CASH if (v := on(gaap, [c], end)) is not None), None)
-    made, months = flow(gaap, OPERATING_CASH, end)
-    spent, spent_months = flow(gaap, CAPEX, end)
+    made, equipment = totals(gaap, OPERATING_CASH, end), totals(gaap, CAPEX, end)
     # Software has its own line next to equipment. "Productive assets" usually covers both already.
-    software, software_months = flow(gaap, SOFTWARE, end)
-    if spent is None or software_months != spent_months or flow(gaap, ["PaymentsToAcquireProductiveAssets"], end)[0] is not None:
-        software = None
-    spent = spent if not software else spent + software
+    code = {} if totals(gaap, ["PaymentsToAcquireProductiveAssets"], end) else software(gaap, end)
+    months = max(made, default=None)
+    # Compare spending with operations over the longest period, of six months or more, that every line covers.
+    lines = [x for x in (equipment, code) if any(x.values())]
+    same = next((m for m in sorted(made, reverse=True) if m >= 6 and all(m in x for x in lines)), months)
+    spent = {name: x[same] for name, x in (("equipment and buildings", equipment), ("software", code)) if x.get(same)}
     return {"cash": None if cash is None else cash + (on(gaap, INVESTMENTS, end) or 0), "debt": debt(gaap, end),
-            "fromOperations": made, "months": months, "capex": spent if spent_months == months else None,
-            "software": bool(software) and spent_months == months}
+            "fromOperations": made.get(months), "months": months,
+            "capex": sum(spent.values()) if spent else equipment.get(same), "capexMonths": same, "capexAgainst": made.get(same),
+            "spentOn": "equipment, buildings and software" if len(spent) == 2 else next(iter(spent), "equipment and buildings")}
 
 
 def money_points(c):
     """(points for, points against, warning names) from cash, debt and cash flow."""
     up, down, flags = [], [], []
-    cash, owed, made, spent = c["cash"], c["debt"], c["fromOperations"], c["capex"]
+    cash, owed, made, spent, against = c["cash"], c["debt"], c["fromOperations"], c["capex"], c["capexAgainst"]
     if cash is None or made is None:
         return up, down, flags
     year, span = made * 12 / c["months"], f"in the past {c['months']} months"
     if year < 0 and cash < -2 * year:
         flags.append("cash")
         down.append(f"It is using up cash: operations took {usd(-made)} {span}, and it has {usd(cash)} left.")
-    elif year > 0 and spent and spent > 1.25 * made:
+    elif year > 0 and spent and spent > 1.25 * against > 0:
         flags.append("spending")
-        down.append(f"It spends more than it brings in: {usd(spent)} on {'equipment, buildings and software' if c.get('software') else 'equipment and buildings'} {span}, against {usd(made)} from operations.")
+        down.append(f"It spends more than it brings in: {usd(spent)} on {c['spentOn']} in the past {c['capexMonths']} months, against {usd(against)} from operations.")
     if owed and owed > 25e6 and (owed - cash > 4 * year if year > 0 else owed > 1.25 * cash):
         flags.append("debt")
         down.append(f"Its debt is heavy: {usd(owed)}, against {usd(cash)} in cash"
@@ -692,14 +703,44 @@ def keep_history(site):
     return days, names
 
 
+def fingerprint(value):
+    """Changes whenever anything in `value` does."""
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def unchecked(notes, panel):
+    """Companies whose research note isn't the one the panel's manager cleared: it was
+    edited since, or the company isn't in the panel. The page says so."""
+    return sorted(t for t, n in notes.items() if panel["companies"].get(t, {}).get("note") != fingerprint(n))
+
+
+def site_file(name):
+    return json.loads((ROOT / f"site/data/{name}.json").read_text())
+
+
+def save(data, path):
+    """Write the site's main data file, with one company to a line."""
+    body = ",\n".join(f' "{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in data.items() if k != "companies")
+    lines = ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in data["companies"])
+    pathlib.Path(path).write_text(f'{{\n{body},\n "companies": [\n{lines}\n ]\n}}\n')
+
+
+def mark_unchecked():
+    """Bring that list up to date without a new scan."""
+    data = {**site_file("fundamentals"), "uncheckedNotes": unchecked(site_file("notes"), site_file("panel"))}
+    save(data, ROOT / "site/data/fundamentals.json")
+    return data["uncheckedNotes"]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--history-only", action="store_true", help="only copy the live site's saved history, then stop")
+    ap.add_argument("--history-only", action="store_true", help="only copy the live site's saved history and mark notes the manager hasn't checked, then stop")
     ap.add_argument("--out", default=ROOT / "site/data/fundamentals.json")
     args = ap.parse_args()
     config = json.loads((ROOT / "config/watchlist.json").read_text())
     if args.history_only:
-        return print(f"History: {len(keep_history(config['liveSite'])[0])} days")
+        print(f"History: {len(keep_history(config['liveSite'])[0])} days")
+        return print("Notes the manager hasn't checked:", " ".join(mark_unchecked()) or "none")
     store = ROOT / "config/industries.json"
     industry = json.loads(store.read_text())
     picks = {c["cik"]: c for c in config["watchlist"]}
@@ -807,12 +848,11 @@ def main():
         "top": [{"ticker": t, "new": t not in then} for t in top],
         "judged": judged(rows),
         "changes": changes(top, then, since, rows, deals, names),
+        "uncheckedNotes": unchecked(site_file("notes"), site_file("panel")),
         "companies": rows,
         "failed": failed,
     }
-    body = ",\n".join(f' "{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in out.items() if k != "companies")
-    lines = ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in rows)
-    pathlib.Path(args.out).write_text(f'{{\n{body},\n "companies": [\n{lines}\n ]\n}}\n')
+    save(out, args.out)
     write_history(days, names)
     print(f"History: {len(days)} days, from {days[0]['date']}")
     for t in out["judged"]:
