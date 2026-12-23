@@ -15,7 +15,7 @@
   <nav aria-label="Sections">
     <a class="logo" href="#top">Outlook</a>
     <div class="scroll links">
-      <a href="#best">Best overall</a><a href="#leaders">Fastest growers</a><a href="#picks">Your watchlist</a><a href="#changes">What changed</a><a href="#companies">All companies</a><a href="#record">Track record</a><a href="#method">Method</a>
+      <a href="#best">Best overall</a><a href="#leaders">Fastest growers</a><a href="#picks">Your watchlist</a><a href="#advisors">Before you invest</a><a href="#changes">What changed</a><a href="#companies">All companies</a><a href="#record">Track record</a><a href="#method">Method</a>
     </div>
   </nav>
   <h1 id="top">Loading the latest filings</h1>
@@ -48,25 +48,31 @@
     <ul id="picklist" class="rows"></ul>
   </section>
 
-  <section class="band tint" id="changes">
+  <section class="band tint" id="advisors">
+    <h2>Before you invest</h2>
+    <p class="intro" id="advisorsintro"></p>
+    <div id="advisorlist" class="advisors"></div>
+  </section>
+
+  <section class="band" id="changes">
     <h2>What changed</h2>
     <p class="intro" id="changesintro"></p>
     <div id="changelist" class="thirds"></div>
   </section>
 
-  <section class="band" id="targets">
+  <section class="band tint" id="targets">
     <h2>How much room analysts see</h2>
     <p class="intro" id="targetintro"></p>
     <details class="fold"><summary>Show the gap for each company</summary><div id="targetbars" class="bars"></div></details>
   </section>
 
-  <section class="band tint" id="market">
+  <section class="band" id="market">
     <h2>Market today</h2>
     <p class="intro">The most active stocks and biggest movers on US exchanges, live from TradingView. A big one-day move is a reason to look, not a reason to buy.</p>
     <div id="hotlist" class="widget tall"></div>
   </section>
 
-  <section class="band" id="companies">
+  <section class="band tint" id="companies">
     <h2>All fast growers</h2>
     <p class="intro" id="allintro"></p>
     <div class="filters">
@@ -83,14 +89,14 @@
     <button id="more" class="close wide" type="button" hidden>Show all</button>
   </section>
 
-  <section class="band tint" id="record">
+  <section class="band" id="record">
     <h2>Is the panel any good?</h2>
     <p class="intro">Too early to say. Every score is logged with the share price that day, then compared with a fund that tracks the S&amp;P 500.</p>
     <div id="recordbox"></div>
     <p class="from">It will take a year or more, and many more companies, before the results mean much. Changes in price leave out dividends. A company that is bought or delisted keeps its last price.</p>
   </section>
 
-  <section class="band" id="method">
+  <section class="band tint" id="method">
     <h2>How the scores work</h2>
     <details class="fold"><summary>Growth score</summary>
       <p>Each weekday the site reads the latest quarterly sales of every company that files with the SEC. It keeps those listed on NYSE or Nasdaq with sales of at least $25M a quarter, growing at least 20% in each of the last two quarters and over the past year. The same quarter a year ago must have been at least $10M, so growth isn't from almost nothing.</p>
@@ -106,7 +112,11 @@
     <details class="fold"><summary>Panel score</summary>
       <p>Seven AI judges with different outlooks read the same evidence. Each gives a score from 1 to 5 for the whole picture: the business, its finances, the share price and the risks. 5 means strong on nearly everything, 3 is evenly balanced and 1 is close to a gamble. The panel score is their average. Where scores tie, the company with fewer cash and debt warnings comes first, then the one with the lower price for its sales.</p>
       <p>They judge about 30 companies about twice a month: the fastest growers list, the next best growth scores and the watchlist. A company that has just joined may have no verdict. All seven are the same kind of AI working from the same evidence, so when they agree it isn't proof.</p>
-      <p>Before a review goes live, an eighth AI, the manager, checks the notes, the verdicts and the judges' figures against company filings and other sources. No panel score or verdict is published until it has cleared every company. If a note is edited later, or belongs to a company outside the panel, its details say that the manager hasn't checked it. It doesn't score companies or overrule a judge. Where judges are 2 or more points apart, it explains why in the company's details. It's the same kind of AI too, so it can still miss things.</p>
+      <p>Before a review goes live, a separate AI, the manager, checks the notes, the verdicts and the judges' figures against company filings and other sources. No panel score or verdict is published until it has cleared every company. If a note is edited later, or belongs to a company outside the panel, its details say that the manager hasn't checked it. It doesn't score companies or overrule a judge. Where judges are 2 or more points apart, it explains why in the company's details. It's the same kind of AI too, so it can still miss things.</p>
+    </details>
+    <details class="fold"><summary>The four advisors</summary>
+      <p>The judges look at one company at a time. The advisors look at the ranked companies together, and at what owning some of them could mean for someone's finances. They don't score anything or change a panel score.</p>
+      <p>Each works alone, from the same facts about the ranked companies and the same list of official money and tax rules. The manager checks what they say before it goes live. They are AI, not licensed advisors. They were told to keep to general points, because they know nothing about you.</p>
     </details>
     <details class="fold"><summary>Cash and debt warnings</summary>
       <p><strong>Using up cash:</strong> operations lose cash, and what's left would last less than two years at that pace. <strong>Heavy debt:</strong> debt after cash is more than four years of the cash its operations bring in, or they bring in none. <strong>Spends more than it brings in:</strong> operations bring in cash, but spending on equipment, buildings and software is at least a quarter more than that. Some companies report software under a label of their own, which this check misses.</p>

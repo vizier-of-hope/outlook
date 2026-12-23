@@ -355,6 +355,17 @@
     $("#changesintro").textContent = `The list of fastest growers now, against ${date(since)}. Panel scores are compared with the review before, and moves under 0.4 are left out.`;
   }
 
+  /* ---------- advisors ---------- */
+  function drawAdvisors(panel) {
+    const point = ({ text, source }) => h("li", {}, text, source ? [" ", source.startsWith("#") ? h("a", { href: source }, "See the test") : link(source, host(source))] : null);
+    $("#advisors").hidden = !panel.advisors?.length;
+    $("#advisorsintro").textContent = `Four AI advisors looked at the ranked companies together, and at what owning some of them could mean for your money. They are AI, not licensed advisors, and they know nothing about you. Written ${date(panel.judged)}.`;
+    $("#advisorlist").append(...(panel.advisors ?? []).map((a) => h("article", {},
+      h("h3", {}, a.name), h("p", { class: "from" }, a.asks), h("p", { class: "view" }, a.view),
+      h("p", {}, h("strong", {}, "Ask yourself: "), a.ask),
+      h("details", { class: "fold" }, h("summary", {}, "Why"), h("ul", {}, a.points.map(point))))));
+  }
+
   /* ---------- track record ---------- */
   const BANDS = [["Panel score 3.5 or more", (s) => s >= 3.5], ["Panel score 2.5 to 3.4", (s) => s >= 2.5 && s < 3.5], ["Panel score under 2.5", (s) => s < 2.5]];
   function drawRecord(record) {
@@ -490,6 +501,7 @@
     $("#picksintro").textContent =
       `Companies you chose to follow, scored the same way as the rest. ${passing.length ? `${list(passing)} ${passing.length === 1 ? "passes" : "pass"} the site's growth limits, but the lowest growth score in the top 12 is ${Math.min(...top.map((c) => c.score))}, against ${list(mine.filter((c) => passing.includes(c.ticker)).map((c) => String(c.score)))} here.` : "None is growing fast enough for the top 12 right now."}`;
     $("#picklist").append(rowHeads("Company", "Panel", "Sales growth", "Price to sales"), ...mine.map((c) => verdictRow(c)));
+    drawAdvisors(panel);
     drawChanges(data, panel, byTicker, open);
     drawRecord(record);
 

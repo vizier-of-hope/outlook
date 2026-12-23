@@ -51,6 +51,34 @@ class Panel(unittest.TestCase):
         notes = {} if note is False else {"AAA": note or self.NOTE}
         return panel.build({"AAA": {**self.EVIDENCE, **(evidence or {})}}, notes, {}, judges, {"AAA": verdict}, before or {}, why or {})
 
+    RULES = [{"fact": "Shares are risky.", "source": "https://sec.example"}]
+
+    def test_advisors_count_only_the_ranked_companies(self):
+        cases = {"AAA": self.case()["AAA"], "BBB": self.case(note={**self.NOTE, "read": "It sells chips to AI data centers."})["AAA"], "PICK": self.case()["AAA"]}
+        for c in cases.values():
+            c["filed"] = {**c["filed"], "name": "Tea Co", "industry": "Food", "operatingMargin": -5.0, "siteCashAndDebtCheck": {"flags": ["debt"], "fromOperations": 1e6}}
+        facts = panel.together(cases, ["PICK"], self.RULES)
+        self.assertEqual((facts["ranked"], facts["byIndustry"]), (2, {"Food": ["AAA", "BBB"]}))
+        self.assertEqual(facts["notesMentionAI"], {"count": 1, "companies": ["BBB"]})
+        self.assertEqual((facts["cashOrDebtWarning"]["count"], facts["operationsUsedCashOver12Months"]["count"], facts["worthUnder10B"]["count"]), (2, 0, 2))
+
+    def test_companies_set_up_abroad_are_named(self):
+        r = lambda code, name: {"stateOfIncorporation": code, "stateOfIncorporationDescription": name}
+        self.assertEqual(panel.set_up_abroad({"US": r("DE", "DE"), "NONE": r("", ""), "IL": r("L3", "Israel")}), {"IL": "Israel"})
+
+    def test_advisors_answers_are_complete_and_link_only_to_known_pages(self):
+        good = {"view": "Shares can halve.", "ask": "Could you wait?", "points": [{"text": "They swing.", "source": "https://sec.example"}, {"text": "Some lose money."}]}
+        self.assertEqual(panel.check_advice([good], self.RULES), [])
+        for bad in ({}, {**good, "ask": ""}, {**good, "points": good["points"][:1]}, {**good, "points": [*good["points"], {"text": "Look.", "source": "https://other.example"}]}):
+            self.assertTrue(panel.check_advice([bad], self.RULES), bad)
+
+    def test_advisors_need_the_managers_clearance_too(self):
+        group = {"_advisors": {"code": "abc"}}
+        ok = {"cleared": True, "checked": "abc"}
+        self.assertEqual(panel.uncleared({"_advisors": ok}, group, {}), [])
+        self.assertTrue(panel.uncleared({}, group, {}))
+        self.assertTrue(panel.uncleared({"_advisors": {**ok, "checked": "old"}}, group, {}))
+
     def refused(self, cases, clearance, accepted=()):
         return " ".join(panel.uncleared({"AAA": clearance}, cases, dict(accepted)))
 

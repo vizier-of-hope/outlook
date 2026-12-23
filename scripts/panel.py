@@ -3,6 +3,9 @@
 
   python scripts/panel.py evidence DIR   write DIR/evidence.json from SEC filings and the site's notes
   (seven separate AI judges read it, using config/judges.json, and write DIR/judge1.json to judge7.json)
+  python scripts/panel.py facts DIR      write DIR/facts.json: what the ranked companies have in common
+  (four separate AI advisors read it, using "advisors" in config/judges.json, and write DIR/advisor1.json to
+  advisor4.json. They look at the list as a whole and don't score it. `facts` needs verdicts.json.)
   python scripts/panel.py review DIR     write DIR/review.json: everything the manager has to check
   (a separate AI manager checks it, using "manager" in config/judges.json, and writes DIR/manager.json)
   python scripts/panel.py publish DIR    check them, and write site/data/panel.json
@@ -35,6 +38,7 @@ import update as u
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORD = ROOT / "site/data/record.json"
 SPLIT = 2  # the manager explains why the judges disagree when they are this many points apart
+ADVISORS = "_advisors"  # their key in review.json and manager.json
 MOVED = 0.4  # with seven judges, three of them moving a point; less than that is mostly noise
 BALANCE = {
     "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
@@ -218,6 +222,80 @@ def build(companies, notes, signals, judges, verdicts, before, why):
     return out
 
 
+AI = re.compile(r"\bAI\b|data cent(?:er|re)", re.I)
+
+
+def together(cases, picks, rules, abroad=None):
+    """What the ranked companies have in common, for the advisors. The watchlist is left out: the visitor chose it."""
+    ranked = {t: c for t, c in cases.items() if t not in picks}
+    text = lambda c: " ".join(s for s, _ in claims(c["verdict"], c["note"], None))
+    which = lambda test: (lambda found: {"count": len(found), "companies": found})([t for t, c in ranked.items() if test(c)])
+    value = lambda c: (c["note"].get("marketCap") or {}).get("value")
+    industries = {}
+    for t, c in ranked.items():
+        industries.setdefault(c["filed"]["industry"], []).append(t)
+    flags = lambda c: c["filed"]["siteCashAndDebtCheck"]["flags"]
+    return {
+        "readMe": "Facts about the companies the panel ranked. Counts are of these companies only. A note mentioning AI doesn't prove that AI drives its sales, so read the note.",
+        "ranked": len(ranked),
+        "byIndustry": dict(sorted(industries.items(), key=lambda x: -len(x[1]))),
+        "notesMentionAI": which(lambda c: AI.search(text(c))),
+        "worthUnder2B": which(lambda c: value(c) and value(c) < 2e9), "worthUnder10B": which(lambda c: value(c) and value(c) < 1e10),
+        "operatingLossLatestQuarter": which(lambda c: (c["filed"]["operatingMargin"] or 0) < 0),
+        "operationsUsedCashOver12Months": which(lambda c: (c["filed"]["siteCashAndDebtCheck"]["fromOperations"] or 0) < 0),
+        "cashOrDebtWarning": which(flags),
+        "panelScore4OrMore": which(lambda c: c["average"] >= 4), "panelScoreUnder2.5": which(lambda c: c["average"] < 2.5),
+        # US tax rules treat these differently. SEC's record leaves the place out for a few companies.
+        "setUpOutsideTheUS": abroad or {},
+        "generalFacts": rules,
+        "companies": {t: {"name": c["filed"]["name"], "industry": c["filed"]["industry"], "panelScore": c["average"], "value": value(c),
+                          "priceToSales": c["filed"]["priceToSales12m"], "warnings": flags(c), "text": [s for s, _ in claims(c["verdict"], c["note"], None)]}
+                      for t, c in ranked.items()}}
+
+
+def check_advice(said, rules):
+    """Problems with the advisors' answers. They may only link to pages that were read for them."""
+    known, wrong = {r["source"] for r in rules}, []
+    for i, a in enumerate(said, 1):
+        points = a.get("points") or []
+        if not a.get("view") or not a.get("ask") or not 2 <= len(points) <= 3 or not all(p.get("text") for p in points):
+            wrong.append(f"advisor {i}: needs a view, a question and two or three points")
+        wrong += [f"advisor {i}: links to a page that isn't in generalFacts: {p['source']}" for p in points if p.get("source") and p["source"] not in known]
+    return wrong
+
+
+def advice(folder, cases):
+    """The advisors' case for the manager. Its clearance ends if their text or any fact they were given changes."""
+    config = json.loads((ROOT / "config/judges.json").read_text())["advisors"]
+    if not (folder / "abroad.json").exists():
+        sys.exit("Run `panel.py facts DIR` first, then the four advisors.")
+    abroad = json.loads((folder / "abroad.json").read_text())
+    facts = together(cases, u.site_file("fundamentals")["yourPicks"], config["facts"], abroad)
+    read = lambda i: json.loads((folder / f"advisor{i}.json").read_text()) if (folder / f"advisor{i}.json").exists() else {}
+    answers = [read(i) for i in range(1, len(config["people"]) + 1)]
+    said = [{"name": p["name"], "asks": p["asks"], "view": a.get("view"), "ask": a.get("ask"),
+             "points": [{k: x[k] for k in ("text", "source") if x.get(k)} for x in a.get("points") or []]} for p, a in zip(config["people"], answers)]
+    return {"said": said, "facts": facts, "wrong": check_advice(answers, config["facts"]), "code": u.fingerprint({"said": said, "facts": facts})}
+
+
+def set_up_abroad(records):
+    """{ticker: country}. For US companies, SEC repeats the state's code instead of naming a country."""
+    places = {t: (r["stateOfIncorporation"], r["stateOfIncorporationDescription"]) for t, r in records.items()}
+    return {t: name for t, (code, name) in places.items() if name and name != code}
+
+
+def write_facts(folder):
+    data = u.site_file("fundamentals")
+    path = {c["ticker"]: f"/submissions/CIK{c['cik']:010d}.json" for c in data["companies"] if c["ticker"] in data["judged"]}
+    records = u.fetch_all(path.values())
+    if missing := [t for t, p in path.items() if not records[p]]:
+        sys.exit(f"SEC didn't answer for {' '.join(missing)}, so run this again.")
+    (folder / "abroad.json").write_text(json.dumps(set_up_abroad({t: records[p] for t, p in path.items()})) + "\n")
+    facts = advice(folder, gather(folder)[2])["facts"]
+    (folder / "facts.json").write_text(by_line({k: v if isinstance(v, dict) else {"is": v} for k, v in facts.items()}) + "\n")
+    print(f"{facts['ranked']} companies.", ", ".join(f"{k}: {v['count']}" for k, v in facts.items() if isinstance(v, dict) and "count" in v))
+
+
 def today():
     return dt.datetime.now(dt.timezone.utc).date().isoformat()
 
@@ -248,10 +326,19 @@ def review(folder):
             "claims": [{"text": s, "sources": links, "notInFiledFigures": unmatched(s, known)} for s, links in claims(c["verdict"], c["note"], c["why"])],
             "judges": [{"judge": i, **{k: j[t].get(k) for k in ("score", "confidence", "verdict", "deciding", "misleading")}} for i, j in enumerate(judges, 1)],
             "judgesSaw": c["judgesSaw"], "price": c["note"].get("price"), "marketCap": c["note"].get("marketCap"), "filed": c["filed"]}
-    (folder / "review.json").write_text(by_line(out) + "\n")
+    group = advice(folder, cases)
+    if group["wrong"]:
+        sys.exit("\n".join(group["wrong"]))
+    m = manager.get(ADVISORS, {})
+    group_review = {
+        "code": group["code"], "needsCheck": m.get("cleared") is not True or m.get("checked") != group["code"],
+        "claims": [{"advisor": a["name"], "text": s, "sources": [x] if x else []} for a in group["said"]
+                   for s, x in [(a["view"], None), *((p["text"], p.get("source")) for p in a["points"]), (a["ask"], None)]],
+        "facts": group["facts"]}
+    (folder / "review.json").write_text(by_line({**out, ADVISORS: group_review}) + "\n")
     print(f"{len(out)} companies, {sum(len(c['claims']) for c in out.values())} claims.",
           f"{sum(bool(x['notInFiledFigures']) for c in out.values() for x in c['claims'])} have a figure that needs its source opened.",
-          "\nFor the manager to check:", " ".join(t for t, c in out.items() if c["needsCheck"]) or "none",
+          "\nFor the manager to check:", " ".join(t for t, c in {**out, ADVISORS: group_review}.items() if c["needsCheck"]) or "none",
           "\nJudges disagree:", " ".join(t for t, c in out.items() if c["judgesDisagree"]) or "none")
 
 
@@ -266,7 +353,7 @@ def uncleared(manager, cases, accepted):
             wrong.append(f"{t}: something changed after the manager checked it, so run review and have it checked again")
         elif m.get("problems"):
             wrong.append(f"manager.json: {t} is cleared but still lists a problem")
-        if split(c["scores"]) and not m.get("split"):
+        if split(c.get("scores", [0])) and not m.get("split"):
             wrong.append(f"manager.json: say why the judges disagree on {t}")
         wrong += [f"{t}: the manager couldn't confirm this, so drop the claim or say in accepted.json why it stays: {x}"
                   for x in m.get("couldNotConfirm") or [] if not accepted.get(x)]
@@ -302,7 +389,8 @@ def publish(folder):
     if not (folder / "manager.json").exists():
         sys.exit("manager.json is missing: nothing goes live until the manager has checked it.")
     manager, accepted = read("manager.json"), read("accepted.json") if (folder / "accepted.json").exists() else {}
-    if wrong := uncleared(manager, cases, accepted):
+    group = advice(folder, cases)
+    if wrong := group["wrong"] + uncleared(manager, {**cases, ADVISORS: group}, accepted):
         sys.exit("\n".join(wrong))
     data, notes = u.site_file("fundamentals"), u.site_file("notes")
     record = log(rounds(), today(), {t: c["average"] for t, c in cases.items()}, {c["ticker"]: c["score"] for c in data["companies"] if c["ticker"] in cases},
@@ -313,12 +401,12 @@ def publish(folder):
            for t, c in cases.items()}
     (ROOT / "site/data/panel.json").write_text(json.dumps({
         "judged": today(),
-        "judges": [{k: p[k] for k in ("name", "asks")} for p in people], "manager": True, "companies": out}, indent=1, ensure_ascii=False) + "\n")
+        "judges": [{k: p[k] for k in ("name", "asks")} for p in people], "manager": True, "advisors": group["said"], "companies": out}, indent=1, ensure_ascii=False) + "\n")
     RECORD.write_text('{\n "rounds": [\n' + ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in record) + "\n ]\n}\n")
     for t, c in sorted(cases.items(), key=lambda x: -statistics.mean(x[1]["scores"])):
         print(f"{t:6}{c['average']:.1f}  {c['scores']}")
     print("Notes the manager hasn't checked:", " ".join(u.mark_unchecked()) or "none")
-    for t in cases:
+    for t in [*cases, ADVISORS]:
         for x in manager[t].get("couldNotConfirm") or []:
             print(f"Published without confirmation, {t}: {x} Kept because: {accepted[x]}")
     for x in manager.get("_panel", {}).get("biggestProblems", []):
@@ -328,6 +416,6 @@ def publish(folder):
 if __name__ == "__main__":
     if sys.argv[1:] == ["tracked"]:
         sys.exit(print("SPY", *tracked(rounds())))
-    if len(sys.argv) != 3 or sys.argv[1] not in ("evidence", "review", "publish"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("evidence", "facts", "review", "publish"):
         sys.exit(__doc__)
-    {"evidence": evidence, "review": review, "publish": publish}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {"evidence": evidence, "facts": write_facts, "review": review, "publish": publish}[sys.argv[1]](pathlib.Path(sys.argv[2]))

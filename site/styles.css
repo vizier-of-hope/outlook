@@ -92,6 +92,14 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px }
 .thirds ul { list-style: none; margin: 0; padding: 0 }
 .thirds li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px }
+.advisors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px }
+.advisors h3 { margin: 0 }
+.advisors .from { margin: 2px 0 10px }
+.advisors .view { font-size: 18px; line-height: 1.45 }
+.advisors .fold { margin: 0 }
+.advisors ul { list-style: none; margin: 0; padding: 0 }
+.advisors li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px }
+.advisors li a { color: var(--soft); font-size: 14px; white-space: nowrap }
 .inline { font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
 .fold { border-top: 1px solid var(--rule); max-width: 80ch }
 .fold:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: 28px }
@@ -189,7 +197,7 @@ dialog::backdrop { background: #00201bb3 }
 #tip strong { display: block }
 
 @media (max-width: 860px) {
-  .thirds { grid-template-columns: minmax(0, 1fr) }
+  .thirds, .advisors { grid-template-columns: minmax(0, 1fr) }
   nav { gap: 12px }
 }
 @media (max-width: 600px) {

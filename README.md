@@ -20,7 +20,7 @@ Then open http://localhost:8000.
 |---|---|---|
 | Fastest growers, industry trends, growth scores, cash and debt, and who joined or left | SEC filings, through `scripts/update.py` | Every weekday |
 | Price charts and today's movers | TradingView's embed widgets | Live |
-| Best overall, and the panel's verdicts | `site/data/panel.json`, from seven AI judges | Only when the panel is run. A company with newer results than its verdict says so |
+| Best overall, the panel's verdicts and the advisors | `site/data/panel.json`, from seven AI judges and four AI advisors | Only when the panel is run. A company with newer results than its verdict says so |
 | Track record | `site/data/record.json`: every panel score and share price, one entry per review | Only when the panel is run |
 | Each day's top 12 | `site/data/history.json` | Every weekday, on the live site |
 | Research notes, and the prices and targets in them | `site/data/notes.json`, written by hand | Only when edited. A note older than 21 days says so on the page |
@@ -70,19 +70,26 @@ and the brief they all get.
    see another's answer. They write `DIR/judge1.json` to `DIR/judge7.json`.
 4. Check their figures and quotes, then sum up each company in one sentence in
    `DIR/verdicts.json`.
-5. Put that day's closing prices in `DIR/prices.json`, for SPY (a fund that tracks the S&P 500)
+5. Run `python3 scripts/panel.py facts DIR` and give each of four more separate AI sessions the
+   resulting `DIR/facts.json`, with the brief and one outlook from `advisors` in
+   `config/judges.json`. They write `DIR/advisor1.json` to `DIR/advisor4.json`: an investment
+   advisor, a financial advisor, a wealth manager and a virtual family office. They look at the
+   ranked companies together and at how they'd fit into someone's finances. They don't score.
+   Every money or tax rule they use has to be in `generalFacts`, with its official page.
+   Check those rules are still right before each review.
+6. Put that day's closing prices in `DIR/prices.json`, for SPY (a fund that tracks the S&P 500)
    and every company ever judged: `python3 scripts/panel.py tracked` lists them. The top of
    `scripts/panel.py` shows the format, including splits and companies that were bought.
-6. `python3 scripts/panel.py review DIR` gathers everything into `DIR/review.json` for the
+7. `python3 scripts/panel.py review DIR` gathers everything into `DIR/review.json` for the
    manager. It first asks for a reason, in `DIR/why.json`, for any score that moved by 0.4 or
    more. The manager is one more separate AI session, using the `manager` brief in
    `config/judges.json`. It checks the notes, targets, verdicts and judges' answers against the
    filings and their sources, and writes `DIR/manager.json`. It doesn't score companies or change a score. If a judge
    misread a fact and it mattered, that judge scores the company again. If the evidence itself
    was wrong or incomplete, all seven do, from one identical message.
-7. Fix what it found, run `review` again and have the manager check the changes, until it has
+8. Fix what it found, run `review` again and have the manager check the changes, until it has
    cleared every company.
-8. `python3 scripts/panel.py publish DIR` writes the panel and the track record. It stops if the
+9. `python3 scripts/panel.py publish DIR` writes the panel and the track record. It stops if the
    manager hasn't cleared a company, or if anything the manager saw changed afterwards: text,
    links, prices, targets, scores or filed figures. If the manager couldn't confirm a claim,
    drop it, or say in `DIR/accepted.json` why it stays.

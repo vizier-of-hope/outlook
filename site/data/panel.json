@@ -31,6 +31,81 @@
   }
  ],
  "manager": true,
+ "advisors": [
+  {
+   "name": "Investment advisor",
+   "asks": "What would you really own?",
+   "view": "Owning several of these can spread risk less than it seems: many lean on AI spending, outside funding or high prices for what they sell.",
+   "ask": "If spending on AI slowed sharply, how many of the shares and funds I own, or am thinking of buying, could fall together?",
+   "points": [
+    {
+     "text": "At least eight of the 27 lean on AI or data center spending: SpaceX, Sandisk, SiTime, Lattice, MaxLinear, Astera Labs, CoreWeave and Solaris. They span four industries, but can fall together if it slows."
+    },
+    {
+     "text": "Higher selling prices drove much of the growth at four companies: Sandisk (memory chips), International Seaways (tanker rates), Granite Ridge (oil and gas) and Kennametal (tungsten tools). If those prices fall, sales can too."
+    },
+    {
+     "text": "Nine of the 27 used up cash just running their business over the past year. If loans or new investors become scarce, they can suffer together, especially small ones like UroGen and BlackSky."
+    }
+   ]
+  },
+  {
+   "name": "Financial advisor",
+   "asks": "Is your own money ready for this?",
+   "view": "Look first at your savings, any debts and when you'll need the money, because shares in any of these 27 companies can fall sharply.",
+   "ask": "If shares like these lost half their value in the same month I lost my job, which bills or plans would be at risk?",
+   "points": [
+    {
+     "text": "The US market regulator, the SEC, says to pay off high-interest credit cards quickly, whatever the market is doing, and keep emergency savings. Fast growth at Palantir or Sandisk doesn't change that.",
+     "source": "https://www.sec.gov/investor/pubs/tenthingstoconsider.htm"
+    },
+    {
+     "text": "Iovance's shares fell about a third in one day, October 29, after updated lung cancer trial results. A fall like that turns $3,000 set aside for a car into about $2,000."
+    },
+    {
+     "text": "The SEC says shares are very risky in the short term. Repay's board turned down a $5.25-a-share offer in July, and anyone who must sell now would get about a third less.",
+     "source": "https://www.sec.gov/investor/pubs/assetallocation.htm"
+    }
+   ]
+  },
+  {
+   "name": "Wealth manager",
+   "asks": "What would you keep after tax?",
+   "view": "A high score here says nothing about your tax bill, your currency, or whether your job and other shares already depend on the same industry.",
+   "ask": "After tax and any rise or fall in the dollar, how much of a gain or dividend from these shares would I keep?",
+   "points": [
+    {
+     "text": "If you work in chips, owning shares in any of the six chip companies here, like Sandisk, means one slump can hit your pay and savings together. The same goes for the five drug makers."
+    },
+    {
+     "text": "Outside retirement accounts, US taxpayers generally pay higher tax rates on profit from shares held a year or less than on longer-held shares.",
+     "source": "https://www.irs.gov/taxtopics/tc409"
+    },
+    {
+     "text": "Unless you're a US citizen or live there permanently, your estate must file a US return if your US property, including shares in 25 of these 27 companies, tops $60,000 at death. Tax isn't automatic.",
+     "source": "https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns"
+    }
+   ]
+  },
+  {
+   "name": "Virtual family office (VFO)",
+   "asks": "Who makes sure it all fits together?",
+   "view": "Any shares owned from this list should sit in one written plan that the family and any tax, legal or investment professional can follow.",
+   "ask": "If I couldn't manage these shares tomorrow, who would know what I own, where it's held and which professional to call first?",
+   "points": [
+    {
+     "text": "Agree who decides, and who records what was bought, when, at what cost and in which account. SiTime and Sandisk have split their shares, so older share counts and prices won't match new ones."
+    },
+    {
+     "text": "News comes even when the owner is ill: Corcept is due a US drug decision by March 17, 2027. Ask a lawyer who could legally act for them, and whether the will covers these shares."
+    },
+    {
+     "text": "The AI judges ranked 27 companies without knowing you. Ask professionals how they're paid: US brokers and advisers must give ordinary investors a summary, Form CRS, of fees, conflicts of interest and any disciplinary history.",
+     "source": "https://www.investor.gov/CRS"
+    }
+   ]
+  }
+ ],
  "companies": {
   "URGN": {
    "quarterEnd": "2026-09-30",
@@ -394,7 +469,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "5668014e"
+   "note": "34b8caab"
   },
   "IOVA": {
    "quarterEnd": "2026-09-30",
