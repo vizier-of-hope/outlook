@@ -19,6 +19,7 @@ Then open http://localhost:8000.
 |---|---|---|
 | The top 12, industry trends, scores, and the points for and against | SEC filings, through `scripts/update.py` | Every weekday |
 | Price charts and today's movers | TradingView's embed widgets | Live |
+| Panel verdicts | `site/data/panel.json`, from five AI judges | Only when the panel is run. A company with newer results than its verdict says so |
 | Research notes, and the prices and targets in them | `site/data/notes.json`, written by hand | Only when edited. A note older than 21 days says so on the page |
 
 Run the scan yourself (about three minutes, paced to stay inside SEC's limits):
@@ -48,12 +49,29 @@ look up thousands of them every day. The script adds new companies to it.
 A company without a research note shows points worked out from its filings. To add a note,
 copy an entry in `site/data/notes.json` and give every claim a `source`.
 
+## The panel of judges
+
+The growth score ignores price, debt and cash, so five AI judges also score the top 12 and
+the watchlist from 1 to 5 on the whole picture. `config/judges.json` holds each judge's
+outlook and the brief they all get.
+
+1. Write or refresh the research notes first. The judges read them, and prices come from them.
+2. `python3 scripts/panel.py evidence DIR` gathers the figures from SEC filings into one file.
+3. Give each of five separate AI sessions the brief, one outlook and that file. None should
+   see another's answer. They write `DIR/judge1.json` to `DIR/judge5.json`.
+4. Check their figures and quotes, then sum up each company in one sentence in
+   `DIR/verdicts.json`.
+5. `python3 scripts/panel.py publish DIR` checks nothing is missing and writes the site's file.
+
+The judges are the same kind of AI reading the same evidence, so agreement isn't proof. Their
+scores haven't been tested against share returns.
+
 ## Scoring
 
 The weights and limits are at the top of the scoring section in `scripts/update.py`, and
 the page's Method section explains them. If you change one, change the other.
 
-The score describes the business, not the stock. In a test on a random sample of US
+The growth score describes the business, not the stock. In a test on a random sample of US
 companies from 2011 to 2026, higher scores didn't go with better share returns. The Method
 section says what was found and what the test leaves out.
 

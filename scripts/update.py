@@ -407,8 +407,34 @@ def goodwill_added(gaap, since):
     return now - then
 
 
-def signals(m, gaap, dei):
-    """Up to two plain points each way, all from the filings."""
+def usd(v):
+    """A dollar amount as the page writes it."""
+    return f"${v / 1e9:.2f}B" if v >= 1e9 else f"${v / 1e6:.{0 if v >= 10e6 else 1}f}M"
+
+
+def losses(m):
+    """(operating loss last quarter, the same a year earlier) in dollars, or None
+    when either quarter wasn't a loss or can't be compared."""
+    om, change = m["operatingMargin"], m["marginChange"]
+    if om is None or change is None or not -100 <= om < 0 or om - change >= 0:
+        return None
+    return -om / 100 * m["revenue"], (change - om) / 100 * m["revenue"] / (1 + m["growth"] / 100)
+
+
+def steps(quarters):
+    """Percent change in sales on the quarter before, for the last two quarters."""
+    last = [q.get("revenue") for q in quarters[-3:]]
+    if len(last) < 3 or not all(v and v > 0 for v in last):
+        return None
+    ends = [day(q["end"]) for q in quarters[-3:]]
+    if any((y - x).days > 105 for x, y in zip(ends, ends[1:])):
+        return None
+    return (last[2] / last[1] - 1) * 100, (last[1] / last[0] - 1) * 100
+
+
+def signals(m, gaap, dei, sic=0):
+    """Plain points each way, all from the filings, most telling first. The cards
+    show two of each. Every line has to hold in dollars, not only in percentages."""
     up, down = [], []
     g, was, om = m["growth"], m["growthBefore"], m["operatingMargin"]
     streak = 0
@@ -420,30 +446,44 @@ def signals(m, gaap, dei):
     bought = goodwill_added(gaap, year_ago_end)
     shares, shares_then = (latest(dei, "EntityCommonStockSharesOutstanding", "shares", d)
                            for d in ("9999", year_ago_end))
+    loss, step = losses(m), steps(m["quarters"])
 
     if was is not None and g - was >= 5:
-        up.append(f"Growth sped up to {g:,.0f}%, from {was:,.0f}% the quarter before.")
+        up.append(f"Growth on a year ago sped up to {g:,.0f}%, from {was:,.0f}% the quarter before.")
     if streak >= 4:
         up.append(f"Sales have grown more than {MIN_GROWTH}% for {'at least ' if streak == len(m['quarters']) else ''}{streak} quarters in a row.")
-    if om is not None and om > 0:
-        up.append(f"It is profitable, with an operating margin of {om:.0f}%.")
-    if m["marginChange"] is not None and m["marginChange"] >= 5 and om is not None and om <= 0:
-        up.append(f"Losses are shrinking: its operating margin improved by {m['marginChange']:.0f} points in a year.")
+    if om is not None and om >= 3:
+        up.append(f"It made an operating profit last quarter: {om:.0f}% of sales.")
+    if loss and loss[0] < 0.9 * loss[1]:
+        up.append(f"Losses are shrinking: it lost {usd(loss[0])} on operations last quarter, against {usd(loss[1])} a year earlier.")
     if (m["grossMargin"] or 0) >= 60:
         up.append(f"It keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs.")
 
     if bought > 0.1 * (m["revenueTTM"] or m["revenue"] * 4):
-        down.append("It bought other businesses in the past year, so part of this growth was purchased.")
-    if om is not None and om < 0:
-        down.append(f"It is losing money: its operating margin is \u2212{abs(om):,.0f}%.")
+        down.append("It bought other businesses in the past year. That may explain some or even most of this growth.")
+    if loss and loss[0] > 1.1 * loss[1]:
+        down.append(f"Losses are growing: it lost {usd(loss[0])} on operations last quarter, against {usd(loss[1])} a year earlier.")
+    elif om is not None and om < 0:
+        down.append(f"It is losing money: its operating margin is \u2212{abs(om):,.{0 if om <= -1 else 1}f}%.")
+    elif om is not None and om < 3:
+        down.append(f"Profit is thin: operating profit was {om:.1f}% of sales last quarter."
+                    if om >= 0.1 else "It only broke even on operations last quarter.")
+    if sector(sic) in ("Oil and gas", "Mining and metals") or sic == 4412:
+        down.append("Its sales depend on prices it doesn't set, such as oil, metals or shipping rates. Those can fall quickly.")
+    if g >= 100 and step and step[0] < step[1] and step[1] > 0 and (1 + step[0] / 100) ** 4 - 1 < g / 200:
+        down.append(f"The climb is slowing: sales {'rose' if step[0] >= 0 else 'fell'} {abs(step[0]):.0f}% on the quarter before, after a {step[1]:.0f}% rise in the one before that.")
+    falls = sum((q["growth"] or 0) < 0 for q in m["quarters"])
+    if falls >= 3:
+        down.append(f"Sales are uneven: they were down on a year earlier in {falls} of the last {len(m['quarters'])} quarters.")
     if was is not None and was - g >= 5:
         down.append(f"Growth slowed to {g:,.0f}%, from {was:,.0f}% the quarter before.")
     # A bigger jump is usually a stock split, not new shares being sold.
     if shares and shares_then and 1.1 <= shares / shares_then <= 1.45:
         down.append(f"It has {(shares / shares_then - 1) * 100:.0f}% more shares than a year ago, so each one owns less of the company.")
     if m["grossMargin"] is not None and m["grossMargin"] < 25:
-        down.append(f"Margins are thin: it keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs.")
-    return {"for": up[:2], "against": down[:2]}
+        down.append(f"Margins are thin: it keeps {m['grossMargin']:.0f} cents of each sales dollar after direct costs."
+                    if m["grossMargin"] > 0 else "It sells at a loss: direct costs alone were more than its sales.")
+    return {"for": up[:3], "against": down[:4]}
 
 
 def featured(rows):
@@ -546,7 +586,7 @@ def main():
             gaap = {k: facts["us-gaap"][k] for k in concepts if k in facts["us-gaap"]}
             base["float"] = latest(dei, "EntityPublicFloat", "USD")
             m = analyse(gaap)
-            row = {**base, **m, "signals": signals(m, gaap, dei)}
+            row = {**base, **m, "signals": signals(m, gaap, dei, industry[str(c)])}
         except Exception as e:  # one bad filing must not blank the whole site
             return {**base, "reason": str(e)}, None
         try:

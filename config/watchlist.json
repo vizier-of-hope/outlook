@@ -14,7 +14,7 @@
   "APP": {"buying": "Criteo", "announced": "2026-12-16", "source": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm"},
   "DVN": {"buying": "Coterra, completed 2026-05-07", "source": "https://www.worldoil.com/news/2026/5/7/devon-completes-coterra-merger-expands-delaware-basin-position/"}
  },
- "industryFixes": {"1181412": 3760, "1753539": 3760, "1836833": 3760, "1697500": 3620, "4281": 3728},
+ "industryFixes": {"1679049": 4412, "1181412": 3760, "1753539": 3760, "1836833": 3760, "1697500": 3620, "4281": 3728},
  "nyseAmerican": ["REPX", "GPUS", "NXB", "LSF", "UUUU"],
  "names": {
   "TWST": "Twist Bioscience",

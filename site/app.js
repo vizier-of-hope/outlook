@@ -111,23 +111,49 @@
     ];
   }
 
-  const priceToSales = (c, n) =>
-    n?.marketCap && c.revenueTTM ? n.marketCap.value / c.revenueTTM : null;
-
   const priced = (p) =>
     `${date(p.asOf, { month: "short", day: "numeric" })}${p.note ? `, ${p.note}` : ""}`;
+  // Market value against sales. A company too new to have filed a full year is
+  // measured on its latest quarter times four instead.
+  function priceToSales(c, n) {
+    const value = n?.marketCap?.value;
+    const ps = value ? value / (c.revenueTTM || c.revenue * 4) : null;
+    return h("div", {}, h("dt", {}, "Price to sales"),
+      h("dd", {}, ps ? `${ps < 10 ? ps.toFixed(1) : Math.round(ps).toLocaleString("en-US")}×` : "n/a"),
+      h("small", {}, !n ? "no price researched yet" : !ps ? n.marketCapNote
+        : `at $${n.price.value.toFixed(2)}, ${priced(n.price)}${c.revenueTTM ? "" : "; on last quarter's sales times four"}`));
+  }
+  const salesGrowth = (c) => h("div", {}, h("dt", {}, "Sales growth"), h("dd", {}, pct(c.growth)),
+    h("small", {}, c.growthTTM == null ? "latest quarter" : `latest quarter; ${pct(c.growthTTM)} over 12 months`));
+
+  /* ---------- the panel of judges ---------- */
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  function verdict(c, panel) {
+    const p = panel.companies[c.ticker];
+    if (!p) return h("p", { class: "verdict none" }, "The panel hasn't judged this company yet.");
+    return h("div", { class: "verdict" },
+      h("div", {}, h("b", {}, mean(p.scores).toFixed(1)), " of 5"),
+      h("p", {}, h("strong", {}, "Panel verdict: "), p.verdict,
+        c.quarterEnd > p.quarterEnd && h("span", { class: "stale" }, " Judged before its latest results.")));
+  }
+  function judges(c, panel) {
+    const p = panel.companies[c.ticker];
+    if (!p) return [];
+    return [h("h3", {}, "What each judge said"),
+      h("p", { class: "from" }, `Five AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.`),
+      h("ul", { class: "judges" }, panel.judges.map((j, i) => h("li", {},
+        h("b", { "aria-label": `${p.scores[i]} of 5` }, String(p.scores[i])),
+        h("div", {}, h("strong", {}, j.name), h("span", {}, ` ${j.asks}`), h("p", {}, p.said[i])))))];
+  }
+
   function facts(c, n) {
-    const ps = priceToSales(c, n);
     return h("dl", { class: "facts" },
-      h("div", {}, h("dt", {}, "Sales growth"), h("dd", {}, pct(c.growth)),
-        h("small", {}, c.growthTTM == null ? "latest quarter" : `latest quarter; ${pct(c.growthTTM)} over 12 months`)),
+      salesGrowth(c),
       h("div", {}, h("dt", {}, "Operating margin"),
         h("dd", { class: c.operatingMargin < 0 ? "bad" : null }, pct(c.operatingMargin, false)),
-        h("small", {}, c.operatingMargin == null ? "not reported" : c.operatingMargin < 0 ? "losing money" : "making money")),
+        h("small", {}, c.operatingMargin == null ? "not reported" : c.operatingMargin < 0 ? "loss before interest and tax" : "profit before interest and tax")),
       n
-        ? h("div", {}, h("dt", {}, "Price to sales"),
-            h("dd", {}, ps ? `${Math.round(ps)}×` : "n/a"),
-            h("small", {}, ps ? `at $${n.price.value.toFixed(2)} (${priced(n.price)})` : n.marketCapNote))
+        ? priceToSales(c, n)
         : h("div", {}, h("dt", {}, "Gross margin"), h("dd", {}, pct(c.grossMargin, false)), h("small", {}, c.grossMargin == null ? "not reported" : "after direct costs")));
   }
 
@@ -140,22 +166,23 @@
   }
   const bothWays = (o) => h("div", { class: "why" },
     reasons("For", o.for.length ? o.for : ["Nothing stands out in the filings."]),
-    reasons("Against", o.against.length ? o.against : ["Nothing stands out in the filings, but they don't cover the share price."]));
+    reasons("Against", o.against.length ? o.against : ["This check found no warning sign, but it doesn't cover debt, cash or the share price."]));
 
-  function card(c, note, open, rank, isNew) {
+  function card(c, note, panel, open, rank, isNew) {
     return h("article", { class: "card", id: c.ticker.toLowerCase() },
       h("header", {},
         rank ? h("span", { class: "rank" }, String(rank)) : null,
         h("h3", {}, c.name), h("strong", {}, c.ticker), isNew ? h("span", { class: "new" }, "New this month") : null),
-      h("p", { class: "theme" }, `${c.sector}. Score ${c.score} of 100. `, chip(c.stance)),
+      h("p", { class: "theme" }, `${c.sector}. Growth score ${c.score} of 100. `, chip(c.stance)),
       note ? h("p", { class: "summary" }, note.read) : null,
-      h("dl", { class: "facts two" },
-        h("div", {}, h("dt", {}, "Sales growth"), h("dd", {}, pct(c.growth)),
-          h("small", {}, c.growthTTM == null ? "latest quarter" : `latest quarter; ${pct(c.growthTTM)} over 12 months`)),
+      verdict(c, panel),
+      h("dl", { class: "facts" },
+        salesGrowth(c),
         h("div", {}, h("dt", {}, "Sales, 12 months"), h("dd", {}, c.revenueTTM ? money(c.revenueTTM) : "n/a"),
-          h("small", {}, c.revenueTTM ? `to ${quarter(c.quarterEnd)}` : "no full year in its filings yet"))),
+          h("small", {}, c.revenueTTM ? `to ${quarter(c.quarterEnd)}` : "no full year in its filings yet")),
+        priceToSales(c, note)),
       quarterBars(c),
-      bothWays(note ? { for: note.for.slice(0, 2), against: note.against.slice(0, 2) } : c.signals),
+      bothWays({ for: (note || c.signals).for.slice(0, 2), against: (note || c.signals).against.slice(0, 2) }),
       h("button", { type: "button", class: "close wide", onclick: () => open(c), "aria-label": `Details and live chart for ${c.name}` }, "Details and live chart"));
   }
 
@@ -204,7 +231,7 @@
           "aria-label": `${c.name}, sales ${pct(c.growth)}`,
           onclick: () => { hideTip(); open(c); },
           onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); open(c); } },
-          ...tips(`${pct(c.growth)} sales growth`, `${c.name} (${c.ticker})\n${c.stance}, score ${c.score}`),
+          ...tips(`${pct(c.growth)} sales growth`, `${c.name} (${c.ticker})\n${c.stance}, growth score ${c.score}`),
         },
         h("svg:circle", { cx: px, cy: py, r: 13, fill: "transparent" }),
         h("svg:circle", { class: "dot", cx: px, cy: py, r: c.yourPick ? r + 1.5 : r })));
@@ -260,7 +287,7 @@
   /* ---------- detail dialog ---------- */
   const PARTS = { growth: "Sales growth", acceleration: "Growth speeding up", grossMargin: "Gross margin", marginChange: "Margin improving" };
   const WEIGHTS = { growth: 40, acceleration: 20, grossMargin: 20, marginChange: 20 };
-  function openDetail(c, notes) {
+  function openDetail(c, notes, panel) {
     const d = $("#detail"), n = notes[c.ticker];
     const live = h("div", { class: "widget" });
     const reported = Object.keys(c.scoreParts);
@@ -275,8 +302,10 @@
            age > 21 && h("p", { class: "stale" }, `This note is ${age} days old. Check for newer news.`),
            bothWays(n)]
         : [bothWays(c.signals), h("p", { class: "from" }, "Worked out from the filings. No one has researched this company for the site yet, so check the news before relying on it.")],
-      facts(c, n), ...quarterBars(c),
-      h("p", { class: "qhead" }, `Where the score of ${c.score} comes from`),
+      panel.companies[c.ticker] && verdict(c, panel),
+      facts(c, n), ...quarterBars(c), ...judges(c, panel),
+      h("h3", {}, `Where the growth score of ${c.score} comes from`),
+      h("p", { class: "from" }, "It covers growth and margins only, not price, debt or cash."),
       h("div", { class: "parts" }, Object.keys(PARTS).map((k) => {
         const max = WEIGHTS[k] * scale, v = c.scoreParts[k];
         return h("div", {}, h("span", {}, PARTS[k]),
@@ -294,7 +323,7 @@
   function table(data, open) {
     const cols = [
       ["Company", (c) => c.name, false], ["Rating", (c) => c.score, false],
-      ["Score", (c) => c.score, true], ["Sales growth", (c) => c.growth, true],
+      ["Growth score", (c) => c.score, true], ["Sales growth", (c) => c.growth, true],
       ["12-month growth", (c) => c.growthTTM, true], ["Gross margin", (c) => c.grossMargin, true],
       ["Operating margin", (c) => c.operatingMargin, true], ["Sales, 12 months", (c) => c.revenueTTM, true],
     ];
@@ -345,12 +374,12 @@
   const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
   const count = (n) => n.toLocaleString("en-US");
 
-  function start(data, notes) {
+  function start(data, notes, panel) {
     const byTicker = Object.fromEntries(data.companies.map((c) => [c.ticker, c]));
     const mine = data.yourPicks.map((t) => byTicker[t]).filter(Boolean);
     const top = data.top.map((t) => byTicker[t.ticker]);
     const fresh = data.top.filter((t) => t.new).length;
-    const open = (c) => openDetail(c, notes);
+    const open = (c) => openDetail(c, notes, panel);
     const featured = new Set([...mine, ...top].map((c) => c.ticker));
     const growers = data.companies.filter((c) => !c.yourPick);
     // The six fastest industries, each with its best-scoring fast growers.
@@ -367,16 +396,16 @@
     $("#stripnote").append(data.rows.some((t) => t.companies.some((c) => c.yourPick)) ? [h("span", { class: "key" }), "Your watchlist. "] : "",
       `The six fastest industries. Dots are their highest-scoring fast growers, placed by how much the latest quarter's sales grew on a year ago. The white line marks the typical company in the whole industry. Choose a dot for details. Filings read ${date(data.updated)}.`);
     $("#figures").append(...top.slice(0, 3).map((c, i) => h("a", { href: `#${c.ticker.toLowerCase()}` },
-      h("strong", {}, `${i + 1}. ${c.name}`), h("span", { class: "big" }, pct(c.growth)), h("span", {}, `sales growth, score ${c.score}`))));
+      h("strong", {}, `${i + 1}. ${c.name}`), h("span", { class: "big" }, pct(c.growth)), h("span", {}, `sales growth. ${panel.companies[c.ticker] ? `Panel: ${mean(panel.companies[c.ticker].scores).toFixed(1)} of 5` : "Not judged yet"}`))));
 
     $("#topintro").textContent =
-      `The highest scores in today's scan, with at most three from one industry. ${fresh ? `${fresh} of the ${top.length} ${fresh === 1 ? "wasn't" : "weren't"} on this list a month ago.` : "The same companies led a month ago."} The list changes as companies file new results.`;
-    $("#toplist").append(...top.map((c, i) => card(c, notes[c.ticker], open, i + 1, data.top[i].new)));
+      `The highest growth scores in today's scan, with at most three from one industry. Growth isn't the whole story, so five AI judges also weigh the finances, price and risks of each one. ${fresh ? `${fresh} of the ${top.length} ${fresh === 1 ? "wasn't" : "weren't"} on this list a month ago.` : "The same companies led a month ago."} The list changes as companies file new results.`;
+    $("#toplist").append(...top.map((c, i) => card(c, notes[c.ticker], panel, open, i + 1, data.top[i].new)));
 
     const passing = mine.filter((c) => c.growth >= 20 && c.growthBefore >= 20 && c.stance !== "Speculative").map((c) => c.ticker);
     $("#picksintro").textContent =
       `Companies you chose to follow, scored the same way as the rest. ${passing.length ? `${list(passing)} ${passing.length === 1 ? "is" : "are"} growing fast enough to be in the running for the top 12.` : "None is growing fast enough for the top 12 right now."}`;
-    $("#picklist").append(...mine.map((c) => card(c, notes[c.ticker], open)));
+    $("#picklist").append(...mine.map((c) => card(c, notes[c.ticker], panel, open)));
 
     const rows = drawTargets([...mine, ...top].filter((c) => notes[c.ticker]).map((c) => ({ c, n: notes[c.ticker] })));
     const tight = rows.filter((r) => r.room != null && r.room < 5);
@@ -387,7 +416,7 @@
     whenNear($("#hotlist"), (box) => widget(box, "hotlists",
       { exchange: "US", dateRange: "1D", showChart: true, height: 480, showSymbolLogo: true },
       "https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/", "See today's movers on TradingView"));
-    $("#allintro").textContent = `Every company that passed today's scan, plus your watchlist. Choose one for its last nine quarters, score and live chart.`;
+    $("#allintro").textContent = `Every company that passed today's scan, plus your watchlist. Choose one for its last nine quarters, growth score and live chart. The panel has judged only the top 12 and your watchlist.`;
     table(data, open);
 
     $("#sources").append("Sales and margins: ", link("https://www.sec.gov/search-filings", "SEC filings"),
@@ -404,7 +433,7 @@
     if (!r.ok) throw new Error(`${f}.json returned ${r.status}`);
     return r.json();
   });
-  Promise.all([load("fundamentals"), load("notes")]).then(([d, n]) => start(d, n)).catch((e) => {
+  Promise.all([load("fundamentals"), load("notes"), load("panel")]).then((files) => start(...files)).catch((e) => {
     console.error(e);
     $("#top").textContent = "The data didn't load";
     $("#lede").textContent = location.protocol === "file:"

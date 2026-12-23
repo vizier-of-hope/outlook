@@ -1,7 +1,7 @@
 {
   "TWST": {
     "researched": "2026-12-23",
-    "read": "The business is in good shape, but the share price already sits close to the average target and has been swinging wildly.",
+    "read": "Growth is steady and picking up, but it still loses a lot of money. The share price already sits close to the average target and has been swinging wildly.",
     "price": {
       "value": 128.61,
       "asOf": "2026-12-22",
@@ -23,11 +23,15 @@
         "source": "https://www.sec.gov/Archives/edgar/data/0001581280/000158128026000053/twst-2026930xex991.htm"
       },
       {
-        "text": "It broke even on adjusted EBITDA for the first time.",
+        "text": "It broke even for the first time on its own adjusted measure, which leaves out large costs such as stock pay.",
         "source": "https://www.investing.com/news/company-news/twist-bioscience-fy2026-q4-slides-ebitda-milestone-stock-drops-19-93CH-5022298"
       }
     ],
     "against": [
+      {
+        "text": "It lost $130.2M in fiscal 2026 under standard accounting.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm"
+      },
       {
         "text": "Its fiscal 2027 forecast of $550M to $560M means growth slowing to about 21%.",
         "source": "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
@@ -40,7 +44,7 @@
   },
   "QNT": {
     "researched": "2026-12-23",
-    "read": "The most exciting story of your three, and the riskiest. The headline growth flatters it: over nine months, sales actually fell. You would be paying nearly 600 times sales while its biggest owner is free to sell. Only for money you can afford to lose.",
+    "read": "A promising technology with plenty of cash and very little in sales. The headline growth flatters it: over nine months, sales actually fell. The price is nearly 600 times sales, and its biggest owner is free to sell.",
     "price": {
       "value": 64.71,
       "asOf": "2026-12-22",
@@ -63,8 +67,9 @@
         "source": "https://www.quantinuum.com/press-releases/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook"
       },
       {
-        "text": "It booked $98M of orders in one quarter, including Oracle, and holds more than $1.9B in cash with no debt.",
-        "source": "https://www.fool.com/earnings/call-transcripts/2026/11/07/quantinuum-qnt-q3-2026-earnings-call-transcript/"
+        "text": "It booked $98M of orders in one quarter, including Oracle. It holds more than $1.9B in cash with no debt, after selling $1.6B of shares this year.",
+        "source": "https://www.fool.com/earnings/call-transcripts/2026/11/07/quantinuum-qnt-q3-2026-earnings-call-transcript/",
+        "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
       }
     ],
     "against": [
@@ -72,6 +77,10 @@
         "text": "Sales for the first nine months fell to $22.3M from $23.9M, because early 2025 included a large one-off hardware sale.",
         "source": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm",
         "also": "https://www.atlaspeakresearch.com/report/9c1600"
+      },
+      {
+        "text": "It lost $133M on operations last quarter, on about $9M of sales.",
+        "source": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
       },
       {
         "text": "About 127M shares, nearly all Honeywell's, were registered in December for possible sale, just after the post-listing lock-up ended.",
@@ -85,7 +94,7 @@
   },
   "NTSK": {
     "researched": "2026-12-23",
-    "read": "The steadiest of your three: recurring sales, a raised forecast and real demand for AI security. The jump since earnings has already carried it past the average target.",
+    "read": "Recurring sales, a raised forecast and real demand for AI security. But growth is easing, and the jump since earnings has already carried it past the average target.",
     "price": {
       "value": 38.64,
       "asOf": "2026-12-22",
@@ -113,18 +122,18 @@
     ],
     "against": [
       {
-        "text": "Early backer Lightspeed is selling, and still holds more than 25M shares it can convert and sell.",
-        "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
+        "text": "It lost $71M on operations last quarter, and $379M overall in nine months.",
+        "source": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/ntsk-20261031.htm"
       },
       {
-        "text": "It still loses money under standard accounting, including an $86.4M paper loss on its convertible notes.",
-        "source": "https://www.marketbeat.com/stocks/NASDAQ/NTSK/earnings/"
+        "text": "Early backer Lightspeed is selling, and still holds more than 25M shares it can convert and sell.",
+        "source": "https://www.investing.com/news/insider-trading-news/lightspeed-sells-158556-in-netskope-stock-93CH-5075460"
       }
     ]
   },
   "SITM": {
     "researched": "2026-12-23",
-    "read": "It makes the timing chips that keep AI data centers in sync. Even without the business it bought in July, sales more than doubled. Very strong numbers, at a price that assumes they continue.",
+    "read": "It makes the timing chips that keep AI data centers in sync. Even without the business it bought in July, sales more than doubled. But profit is thin, and the price assumes the growth continues.",
     "price": {
       "value": 163.0,
       "asOf": "2026-12-22",
@@ -143,7 +152,7 @@
         "source": "https://www.benzinga.com/news/26/11/62900637/sitime-q3-2026-earnings-call-transcript"
       },
       {
-        "text": "It left the quarter with sales running above $1B a year.",
+        "text": "It left the quarter with sales running above $1B a year, including the business it bought.",
         "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
       }
     ],
@@ -153,8 +162,9 @@
         "source": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000076/sitm-q326x8kxexx991.htm"
       },
       {
-        "text": "The Renesas purchase took about $1.5B in cash plus 4.13M new shares.",
-        "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm"
+        "text": "It paid about $1.5B in cash plus 4.13M new shares (before the split) for the Renesas business. It now has $1.32B of convertible debt against $324M in cash.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/d35227dex991.htm",
+        "also": "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000077/sitm-20260930.htm"
       }
     ]
   },
@@ -333,7 +343,7 @@
         "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
       },
       {
-        "text": "It's close to breaking even: it lost $1.5M last quarter, against $33.3M a year earlier.",
+        "text": "It lost only $1.5M last quarter, against $33.3M a year earlier.",
         "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
       }
     ],
@@ -343,8 +353,9 @@
         "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
       },
       {
-        "text": "Cash fell to $90.5M from $120.5M at the start of the year, even after borrowing another $75M.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
+        "text": "Operations used $93.5M of cash in nine months. It has $90.5M left, even after borrowing another $75M.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm",
+        "also": "https://www.sec.gov/Archives/edgar/data/0001668243/000143774926034769/ex_1036873.htm"
       }
     ]
   },
@@ -377,15 +388,16 @@
     ],
     "against": [
       {
-        "text": "$75M of last quarter's sales was a one-time payment from Bayer. Without it, sales rose about 130%.",
-        "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
+        "text": "$75M of last quarter's sales was a one-time payment from Bayer. Without it, sales rose about 130% and the operating loss was about $87M, not $11.6M.",
+        "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas",
+        "also": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
       },
       {
         "text": "Attruby's growth is slowing: 14% on the quarter before, down from 35% at the end of 2025.",
         "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
       },
       {
-        "text": "It owes about $2.5B in convertible debt.",
+        "text": "It owes about $2.5B in convertible notes and $0.88B tied to royalties, against $1.5B in cash.",
         "source": "https://www.sec.gov/Archives/edgar/data/0001743881/000174388126000034/bbio-20260930.htm"
       }
     ]
@@ -414,7 +426,7 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
       },
       {
-        "text": "It now expects 2026 sales of $140M to $150M, after raising the low end from $130M.",
+        "text": "It now expects 2026 sales of $140M to $150M, after raising the low end from $130M. That needs at least $43M in the last three months, more than any quarter in the past two years.",
         "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results"
       }
     ],
@@ -463,6 +475,10 @@
         "source": "https://www.sec.gov/Archives/edgar/data/0001844452/000162828026073512/lunr-20260930.htm"
       },
       {
+        "text": "Its operating loss more than doubled, to $34.2M from about $15M a year earlier.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm"
+      },
+      {
         "text": "Over nine months it still spent $112M more cash than it brought in.",
         "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
       }
@@ -480,7 +496,6 @@
       "value": 2042000000000,
       "note": "13.58B shares of both classes on the latest 10-Q"
     },
-    "marketCapNote": "Its filings don't cover a full year yet, so no multiple is shown.",
     "target": {
       "value": 251.36,
       "note": "Investing.com average. Other services list $237 to $285",
@@ -502,9 +517,13 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
       },
       {
-        "text": "In December it agreed to lease up to $51.3B of AI equipment. One analyst thinks its debt could peak near $400B.",
+        "text": "In December it agreed to lease up to $51.3B of AI equipment, on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
         "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
-        "also": "https://247wallst.com/investing/2026/12/18/spacexs-400-billion-debt-mountain-would-rival-ge-at-its-peak/"
+        "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+      },
+      {
+        "text": "Over nine months it still lost $413M overall.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
       }
     ]
   },
@@ -537,9 +556,8 @@
     ],
     "against": [
       {
-        "text": "That forecast implies $25.8M to $27.8M for October to December, down from $35.1M the quarter before. It points to holidays and a slower end to the year.",
-        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm",
-        "also": "https://www.earningswhispers.com/article/DCTH/2611099034"
+        "text": "That forecast implies $25.8M to $27.8M for October to December. That is down from $35.1M the quarter before, though above $20.7M a year earlier.",
+        "source": "https://www.sec.gov/Archives/edgar/data/0000872912/000162828026071894/dcth-q32026erex991.htm"
       },
       {
         "text": "$32.7M of its $35.1M in sales came from one product, Hepzato.",
@@ -581,7 +599,7 @@
         "source": "https://theinference.org/article/nand-contract-prices-fell-8-in-november-the-first-drop-in-23-months-and-bnp-paribas-cuts-micron-s-target"
       },
       {
-        "text": "Analysts are cutting their targets. Goldman Sachs went to $180 from $250 in December.",
+        "text": "Analysts are cutting their targets, so the average shown on this site may be too high. Goldman Sachs went to $180 from $250 in December.",
         "source": "https://price-target.com/2026/12/03/180449/"
       }
     ]
@@ -605,7 +623,7 @@
     },
     "for": [
       {
-        "text": "It raised its 2026 sales forecast to more than $175M, from more than $145M.",
+        "text": "It raised its 2026 sales forecast to more than $175M, from more than $145M. That needs about $55M for October to December, just under last quarter's $57.9M.",
         "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
       },
       {
@@ -625,6 +643,121 @@
       {
         "text": "Its reported $35.2M profit included a one-time tax gain of $12.9M.",
         "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
+      }
+    ]
+  },
+  "INSW": {
+    "researched": "2026-12-23",
+    "read": "It owns oil tankers. Sales jumped because daily ship rates did, and those can fall just as quickly.",
+    "price": {
+      "value": 107.22,
+      "asOf": "2026-12-22",
+      "source": "https://www.tradingview.com/symbols/NYSE-INSW/"
+    },
+    "marketCap": {
+      "value": 5485000000,
+      "note": "51.2M shares on the latest 10-Q"
+    },
+    "target": {
+      "value": 109.8,
+      "note": "MarketBeat average, Dec 21",
+      "source": "https://www.marketbeat.com/instant-alerts/consensus-international-seaways-inc-insw-what-are-brokerages-saying-about-this-stock-2026-12-21/"
+    },
+    "for": [
+      {
+        "text": "It made a record $344M profit last quarter, including a $53M gain from selling a ship.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+      },
+      {
+        "text": "It has about $700M of debt, and $964M of cash and available credit.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+      }
+    ],
+    "against": [
+      {
+        "text": "Shipping rates drive its growth. Its supertankers earned $154,597 a day, against $34,809 a year earlier.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
+      },
+      "Before this run, sales had fallen from a year earlier in five quarters in a row. Last quarter they rose only 3% on the quarter before."
+    ]
+  },
+  "AMBQ": {
+    "researched": "2026-12-23",
+    "read": "It makes chips that use very little power. Sales have doubled and it has plenty of cash, but losses haven't shrunk yet.",
+    "price": {
+      "value": 49.14,
+      "asOf": "2026-12-22",
+      "source": "https://www.tradingview.com/symbols/NYSE-AMBQ/"
+    },
+    "marketCap": {
+      "value": 1223000000,
+      "note": "24.9M shares on the latest 10-Q"
+    },
+    "target": {
+      "value": 62.17,
+      "note": "MarketBeat average, Dec 16",
+      "source": "https://www.dailypolitical.com/2026/12/16/ambiq-micro-inc-nyseambq-stock-has-consensus-target-price-of-62-17-according-to-brokerages.html"
+    },
+    "for": [
+      {
+        "text": "Sales rose 110% to $38.1M. Seven customers each bought more than $1M, up from three a year earlier.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
+      },
+      {
+        "text": "It holds $363.5M in cash, after raising $245M from new shares this year.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526454445/ambq-ex99_1.htm"
+      }
+    ],
+    "against": [
+      {
+        "text": "It lost $10.0M on operations last quarter, about the same as a year earlier, although sales doubled.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
+      },
+      {
+        "text": "It has 36% more shares than a year ago, so each one owns less of the company.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1500412/000119312526455152/ambq-20260930.htm"
+      }
+    ]
+  },
+  "VSEC": {
+    "researched": "2026-12-23",
+    "read": "It supplies and repairs aircraft parts. The business is profitable and growing, but most of its 91% growth came from buying other companies.",
+    "price": {
+      "value": 197.47,
+      "asOf": "2026-12-22",
+      "source": "https://www.tradingview.com/symbols/NASDAQ-VSEC/"
+    },
+    "marketCap": {
+      "value": 5543000000,
+      "note": "28.1M shares on the latest 10-Q"
+    },
+    "target": {
+      "value": 254.0,
+      "note": "MarketBeat average, Dec 13",
+      "source": "https://www.defenseworld.net/2026/12/13/vse-corporation-nasdaqvsec-stock-has-consensus-price-target-of-254-00.html"
+    },
+    "for": [
+      {
+        "text": "Without purchases, sales still grew about 17%. Profit reached $47.3M, from $3.9M a year earlier.",
+        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+      },
+      {
+        "text": "It raised its 2026 growth forecast to between 65% and 66.5%, from 61% to 64%.",
+        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+      }
+    ],
+    "against": [
+      {
+        "text": "About 74 of its 91 points of growth came from companies it bought.",
+        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+      },
+      {
+        "text": "Debt rose to $979M, from $296M at the start of the year.",
+        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
+      },
+      {
+        "text": "Over nine months it spent $3.4M more cash than it brought in.",
+        "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm"
       }
     ]
   }

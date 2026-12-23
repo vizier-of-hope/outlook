@@ -1,0 +1,297 @@
+{
+ "judged": "2026-12-23",
+ "judges": [
+  {
+   "name": "Long-term owner",
+   "asks": "Is the growth real and lasting?"
+  },
+  {
+   "name": "Value investor",
+   "asks": "What has to go right to justify the price?"
+  },
+  {
+   "name": "Cautious lender",
+   "asks": "Could it get through two bad years?"
+  },
+  {
+   "name": "Skeptic",
+   "asks": "Does the strongest case against it win?"
+  },
+  {
+   "name": "Generalist",
+   "asks": "Is the overall impression right?"
+  }
+ ],
+ "companies": {
+  "URGN": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Real growth of its own at a fair price. The catch is cash: operations used $93.5M in nine months, more than it has left.",
+   "scores": [
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "said": [
+    "A fast-selling new cancer drug has nearly ended the losses at a moderate price, but one drug carries everything and the business is still using up cash.",
+    "The price isn't stretched for a fast-selling new cancer drug close to profit. The real catch is that it uses far more cash than its reported losses suggest.",
+    "Its new drug is selling very fast at a fair price, but nine months used up $93.5M of cash and only new borrowing kept the cushion in place.",
+    "The case against mostly fails: the growth is real, home-grown and modestly priced at four times its current sales pace. Thin cash against its debt is the catch.",
+    "Sales of its new cancer drug are soaring, losses have nearly gone and the price isn't stretched. The catch is thin cash and real debt behind a single drug."
+   ]
+  },
+  "BBIO": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Its heart drug is a real success. But growth is slowing, debts are large, and the price already assumes much more.",
+   "scores": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "said": [
+    "Attruby is a real success, but its growth is slowing, the company still loses money and owes far more than its cash, and the price already assumes much more success.",
+    "A real and growing heart drug business, but the price already assumes years of strong growth while sales gains slow, cash flows out and debts are large.",
+    "Its heart drug is a real success, but it owes far more than it holds, still loses money, and is priced at 19 times yearly sales.",
+    "A real and valuable heart drug, but the speed-up was a one-off payment, underlying growth is slowing, and the price already needs its newer drugs to succeed.",
+    "Its heart drug is a real success and another drug was just approved. Against that, it still loses money, owes a lot, and costs about 19 times yearly sales."
+   ]
+  },
+  "BKSY": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Its main business has doubled. But total sales swing sharply, profit is almost nil, and waiting orders are shrinking.",
+   "scores": [
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "said": [
+    "Its main satellite image business has doubled, but total sales swing sharply, orders waiting to be filled are shrinking, and it has yet to show lasting profit.",
+    "Its main business doubled and it has reached breakeven, but sales are lumpy, waiting orders slipped, and nearly 6 times sales isn't cheap. Satellite spending wasn't found.",
+    "Demand is picking up, but sales are uneven, it barely breaks even, its debt slightly exceeds its cash, and its share count has grown 17%.",
+    "Its main business really has doubled, but its best quarter only just broke even, orders are shrinking and sales jump around. Too much still has to go right.",
+    "Its main business doubled, but total sales are erratic, profit is almost nil and waiting orders shrank. A score of 100 makes it look far steadier than it is."
+   ]
+  },
+  "ETON": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Very profitable with little debt. But the shares have climbed a long way this year, and one pharmacy company handles 94% of sales.",
+   "scores": [
+    4,
+    3,
+    3,
+    3,
+    4
+   ],
+   "said": [
+    "A profitable seller of rare disease drugs that brings in cash and owes little; the catch is a high price for growth that was partly bought.",
+    "A truly profitable business with little debt, but the shares went from about $17 to $72 this year, so much of the good news is already in the price.",
+    "It's profitable, brings in cash and owes little, but one pharmacy handles nearly all its sales and the share price already reflects a lot of success.",
+    "An excellent small business that makes real cash, but the shares have more than quadrupled this year, and the size of the bought growth is not disclosed.",
+    "It has fast growth, healthy profit and more cash than debt. The catch is the price, after the shares rose from about $17 to $72 this year."
+   ]
+  },
+  "LUNR": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "It bought most of its growth, and the rest grew about 3%. Its loss is bigger in dollars than a year ago.",
+   "scores": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "said": [
+    "It bought most of its size; the original business barely grew, losses are bigger in dollars and controls need fixing, though it has plenty of orders and a modest price.",
+    "The price is low compared with sales, but nearly all the growth was bought, the business still loses money, and it has an admitted weakness in its financial controls.",
+    "Buying a satellite maker made it much bigger, not yet sound: it still loses money, uses cash, and has admitted a serious weakness in its financial controls.",
+    "Growth was almost entirely bought, losses are bigger in dollars, and the share count has jumped. The low price and big order book stop it scoring lowest.",
+    "It bought most of its growth, still loses money and has used a lot of cash. A big order book and lower price help, but the enlarged company is unproven."
+   ]
+  },
+  "SPCX": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "An extraordinary business at about $2 trillion. It spends far more than it brings in, so several huge bets have to pay off.",
+   "scores": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "said": [
+    "Starlink is a superb, fast-growing business, but owners pay about 35 times a year's sales while spending on AI runs far ahead of the cash coming in.",
+    "Starlink and AI are growing fast and it has plenty of cash, but a value of about $2 trillion needs enormous future profits while spending far exceeds cash coming in.",
+    "A powerful business with deep cash reserves, but it spends far more than it brings in, and a $2.04 trillion price leaves little room for disappointment.",
+    "A remarkable business at a price that leaves little room for error, while AI spending runs far ahead of the cash coming in.",
+    "An extraordinary business with growing profits, but it is valued at about $2 trillion and spends far more than it brings in. Several huge bets must pay off."
+   ]
+  },
+  "DCTH": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Small but sound: profitable, free of debt and reasonably priced. The catch is that nearly everything rests on one treatment.",
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "said": [
+    "Small but sound: profitable, free of debt, with $104.3M in cash and investments and a reasonable price; the catch is that nearly everything rests on one treatment.",
+    "Small but profitable, free of debt and holding $104.3M, at a price that doesn't need miracles. The real catch is that nearly everything rests on one treatment.",
+    "Small but sound: it makes a profit, brings in cash, has no debt and holds $104.3M, at a reasonable price. The catch is relying on one treatment.",
+    "Small, profitable, debt-free and growing with no sign of bought sales, at a price that isn't extreme. Relying on one treatment is the real catch.",
+    "Small but sound: it is profitable, has no debt, holds $104.3M in cash and has a reasonable price. The catch is that nearly everything depends on one treatment."
+   ]
+  },
+  "SNDK": {
+   "quarterEnd": "2026-10-02",
+   "verdict": "Huge profits, at a price that looks low beside them. But a memory shortage created those profits, and it has started to ease.",
+   "scores": [
+    3,
+    3,
+    4,
+    3,
+    3
+   ],
+   "said": [
+    "Its profits are enormous and the price is low for them, but they come from a memory shortage that seems to be easing, so they may not last.",
+    "The price looks very low against last quarter's profit, but a shortage created that profit. Memory prices are now falling, so what a normal year earns is unclear.",
+    "It could ride out bad years: huge profits, $5.1B in cash and no debt found. But a shortage created those profits, and memory prices have started falling.",
+    "Growth came mainly from a shortage that is starting to ease. But at about three times its current yearly profit pace, the price already expects a sharp fall.",
+    "Profit is enormous and the price looks low beside it. But a memory shortage created that profit, and memory prices have already started falling."
+   ]
+  },
+  "SITM": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Excellent growth, even without the business it bought. But profit is thin, debt is now large, and it costs about 22 times sales.",
+   "scores": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "said": [
+    "An excellent business with strong growth of its own, but at 21.6 times sales, with thin standard profit and sizeable debt, a lot of future success is already paid for.",
+    "Excellent demand from AI data centers, but nearly 22 times sales with very thin standard profit leaves little room for demand to cool or the big purchase to disappoint.",
+    "Excellent growth even without its big purchase, set against thin profit, new shares, $1.3B of debt and a price near 22 times yearly sales.",
+    "The growth survives the test, more than doubling even without the bought business. The rich price, large debt and thin reported profit cancel out much of that strength.",
+    "Demand for its chips is excellent, even without the business it bought. But profit is thin, it borrowed heavily, and the price already assumes years of success."
+   ]
+  },
+  "INSW": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Low debt and huge profits at a modest price. But they come from very high ship rates, which it doesn't control.",
+   "scores": [
+    3,
+    3,
+    4,
+    3,
+    3
+   ],
+   "said": [
+    "A lightly indebted tanker owner making very large profits, at a low price for them, but daily ship rates drive its sales and it can't control those.",
+    "A well-financed tanker owner earning huge profits at very high ship rates. The shares look cheap on today's profit but not on what it earned a year ago.",
+    "A tanker owner with low debt and very large profits, fairly priced on today's earnings. The catch is that ship rates can fall as quickly as they rose.",
+    "Today's profits are huge and debt is low, but they come from extreme ship rates that nobody controls. The price is low only if those rates last.",
+    "Profits are huge, debt is low and the price is modest. But it all comes from a jump in tanker rates, which the company can't control and which can reverse."
+   ]
+  },
+  "AMBQ": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Fast growth of its own and plenty of cash. But it still loses about $10M a quarter and costs about 10 times sales.",
+   "scores": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "said": [
+    "Its growth is its own and it has $363.5M in cash with no debt found, but it still loses money, sold $245M of new shares this year and isn't cheap.",
+    "Sales more than doubled and cash equals about 30% of its market value, but it still loses money and has paid its way by selling new shares.",
+    "Very safe for now, with $363.5M in cash and no debt found, but still small, still losing money, and priced at about 10 times yearly sales.",
+    "Growth looks home-grown and cash is plentiful, but it still loses money and has 36% more shares. The price already allows for a good deal more growth.",
+    "Growth is quickening and it has plenty of cash with no debt found. But it isn't yet profitable and costs about 10 times yearly sales."
+   ]
+  },
+  "VSEC": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "A sound, profitable business growing about 17% by itself. Most of the headline growth was bought with debt and new shares.",
+   "scores": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "said": [
+    "A solid, profitable aircraft parts and repair business with healthy growth of its own, but it is paying for size with much more debt and many new shares.",
+    "A sound aircraft parts business growing about 17% without purchases, but the price asks a lot given heavy borrowing, many new shares and little cash left over.",
+    "A real, profitable aircraft parts business, but it was enlarged with borrowed money and new shares, and little of its profit has turned into cash so far.",
+    "The headline growth was mostly bought with debt and new shares, but the business underneath is profitable and growing about 17%. The price asks for smooth execution.",
+    "A solid, profitable aircraft parts business at a fair price. But most of its growth was bought with new debt and new shares, so the headline overstates it."
+   ]
+  },
+  "TWST": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Steady growth and plenty of cash. But it lost $130.2M last year and costs about 19 times sales.",
+   "scores": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "said": [
+    "Dependable growth of its own and plenty of cash make it a promising business, but it still loses a lot and is priced at 19.1 times sales.",
+    "Steady growth and plenty of cash, but about 19 times sales is a lot for a company that lost $130.2M last year and expects growth near 21%.",
+    "It has the cash to last for years and steady growth, but it still loses heavily and is priced at 19 times yearly sales, with little room for error.",
+    "A steadily improving business with good cash, but it still loses a lot, and 19 times yearly sales is a steep price for growth forecast near 21%.",
+    "A growing business with good cash reserves, but it still loses a lot of money. At about 19 times yearly sales, the price leaves little room for disappointment."
+   ]
+  },
+  "QNT": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "Real promise and plenty of cash. But at nearly 600 times sales, the price rests on a distant and uncertain future.",
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "said": [
+    "An early-stage company with plenty of cash but tiny sales and huge losses; at nearly 600 times sales, the price rests on sales that don't exist yet.",
+    "A $17.2B value rests on $29.3M of yearly sales, and sales fell over nine months. Plenty of cash buys time, but the price rests mostly on hope.",
+    "Plenty of cash, but it's priced at nearly 600 times yearly sales while nine-month sales fell. Almost everything about it rests on hope.",
+    "A gamble on a distant future: tiny, uneven sales, very large losses and a price near 600 times yearly sales. Its cash buys time, not proof.",
+    "A promising technology with plenty of cash, but tiny sales, huge losses and a price near 590 times yearly sales. The outcome is close to a pure guess."
+   ]
+  },
+  "NTSK": {
+   "quarterEnd": "2026-10-31",
+   "verdict": "Dependable, recurring sales. But growth is easing, losses are large, and it costs about 19 times sales.",
+   "scores": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "said": [
+    "Customers pay every year and sales grow steadily, but the company still loses about 30 cents per sales dollar and its price is already above the average analyst target.",
+    "Recurring sales are growing well, but about 19 times sales is demanding for a loss-making company whose growth is easing and whose price already exceeds the average target.",
+    "Dependable repeat sales and enough cash, but losses are large, growth is easing, and the price is 19 times yearly sales and above the average analyst target.",
+    "Customers do keep paying, but growth is slowing, losses are large and the price is already above the average target. The hopeful case looks fully paid for.",
+    "Sales are dependable and growing about 27%, but it still loses heavily and costs about 19 times yearly sales. The price is already above the average analyst target."
+   ]
+  }
+ }
+}

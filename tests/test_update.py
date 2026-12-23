@@ -160,6 +160,43 @@ class Signals(unittest.TestCase):
             {"end": "2025-09-30", "val": 0, "filed": "2025-11-01"}, {"end": "2026-09-30", "val": 50e6, "filed": "2026-11-01"}]}}}
         self.assertIn("bought other businesses", u.signals(self.base, gw, {})["against"][0])
 
+    def test_losses_are_compared_in_dollars(self):
+        # A better margin on five times the sales can still be a bigger loss.
+        s = u.signals({**self.base, "growth": 400.0, "revenue": 250e6, "operatingMargin": -13.0, "marginChange": 17.0}, {}, {})
+        self.assertFalse(any("shrinking" in t for t in s["for"]))
+        self.assertIn("lost $32M on operations last quarter, against $15M", s["against"][0])
+        s = u.signals({**self.base, "operatingMargin": -5.0, "marginChange": 25.0}, {}, {})
+        self.assertTrue(any("Losses are shrinking: it lost $1.5M" in t for t in s["for"]))
+
+    def test_a_sliver_of_profit_is_not_a_strength(self):
+        s = u.signals({**self.base, "operatingMargin": 0.9}, {}, {})
+        self.assertFalse(any("operating profit" in t for t in s["for"]))
+        self.assertIn("0.9% of sales", s["against"][0])
+
+    def test_no_negative_cents_or_minus_zero(self):
+        s = u.signals({**self.base, "operatingMargin": -0.0, "grossMargin": -3.0}, {}, {})["against"]
+        self.assertIn("It only broke even on operations last quarter.", s)
+        self.assertTrue(any("sells at a loss" in x for x in s))
+        s = u.signals({**self.base, "operatingMargin": -0.3, "marginChange": None}, {}, {})["against"]
+        self.assertIn("\u22120.3%", s[0])
+
+    def test_prices_a_company_does_not_set_are_flagged(self):
+        for sic in (4412, 1311):
+            self.assertTrue(any("doesn't set" in t for t in u.signals(self.base, {}, {}, sic)["against"]))
+        self.assertFalse(any("doesn't set" in t for t in u.signals(self.base, {}, {}, 7372)["against"]))
+
+    def test_a_jump_that_is_mostly_over_is_flagged(self):
+        def after(*sales):
+            ends = ("2026-03-31", "2026-06-30", "2026-09-30")
+            return u.signals({**self.base, "growth": 146.0, "quarters": [
+                {"end": e, "revenue": r * 1e6, "growth": 100.0} for e, r in zip(ends, sales)]}, {}, {})["against"]
+        self.assertTrue(any("rose 3% on the quarter before, after a 44% rise" in t for t in after(325, 468, 482)))
+        self.assertFalse(any("slowing" in t for t in after(300, 400, 560)))
+
+    def test_uneven_sales_are_flagged(self):
+        q = [{"growth": g} for g in (6.0, -14.0, 22.0, -11.0, -13.0, 16.0, -30.0, 50.0, 60.0)]
+        self.assertTrue(any("4 of the last 9 quarters" in t for t in u.signals({**self.base, "quarters": q}, {}, {})["against"]))
+
     def test_new_listing_is_judged_from_its_first_figure(self):
         def gaap(first_filed):
             return {"Revenues": {"units": {"USD": [fact("2025-01-01", "2025-03-31", 1, first_filed)]}},
