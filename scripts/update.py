@@ -271,6 +271,7 @@ MIN_FLOAT = 300e6      # value of publicly held shares at the last annual report
 TOP = 12
 PER_SECTOR = 3         # so one hot industry cannot fill the whole list
 MERGER_FORMS = {"DEFM14A", "PREM14A", "DEFM14C", "PREM14C", "SC 14D9"}
+MEETING_FORMS = {"PRE 14A", "PRER14A", "DEF 14A", "DEFR14A", "PREC14A", "DEFC14A"}
 
 # SEC industry codes (SIC) grouped into plain names. The first match wins.
 SECTORS = [
@@ -344,9 +345,19 @@ def fast(m):
 
 
 def merger_filed(recent, since):
-    """True when a merger vote or tender offer was filed on or after `since`."""
-    return any(f in MERGER_FORMS and d >= since
-               for f, d in zip(recent["form"], recent["filingDate"]))
+    """True when a merger vote or tender offer was filed on or after `since`, or a
+    sale was just announced. The vote papers follow an announcement by weeks. Until
+    then the sign is extra proxy material with no shareholder meeting behind it,
+    filed within days of an 8-K reporting a new agreement (item 1.01)."""
+    day = dt.date.fromisoformat
+    rows = [(f, d, i) for f, d, i in zip(recent["form"], recent["filingDate"], recent["items"]) if d >= since]
+    if any(f in MERGER_FORMS for f, _, _ in rows):
+        return True
+    deals = [day(d) for f, d, i in rows if f == "8-K" and "1.01" in i.split(",")]
+    meetings = [day(d) for f, d in zip(recent["form"], recent["filingDate"]) if f in MEETING_FORMS]
+    return any(f == "DEFA14A" and any(abs((day(d) - x).days) <= 5 for x in deals)
+               and not any(-10 <= (day(d) - m).days <= 100 for m in meetings)
+               for f, d, _ in rows)
 
 
 def listing(sub):
@@ -501,13 +512,16 @@ def main():
     store.write_text(json.dumps(dict(sorted(industry.items(), key=lambda i: int(i[0]))), separators=(",", ":")) + "\n")
 
     since = (today - dt.timedelta(days=270)).isoformat()
-    kept = {}
+    kept, deals = {}, []
     for c in wanted:
         sub = subs[path(c)]
         if not sub or not listing(sub):
             continue
-        if c not in picks and (is_financial(industry[str(c)]) or listing(sub)[0] in config["leaveOut"]
-                               or merger_filed(sub["filings"]["recent"], since)):
+        ticker = listing(sub)[0]
+        if c not in picks and (is_financial(industry[str(c)]) or ticker in config["leaveOut"]):
+            continue
+        if c not in picks and ticker not in config["buyers"] and merger_filed(sub["filings"]["recent"], since):
+            deals.append(ticker)
             continue
         kept[c] = sub
 
@@ -549,6 +563,7 @@ def main():
             if old:
                 before.append(old)
     print(f"{len(kept)} fast growers read, {len(rows)} kept, {len(failed)} failed")
+    print("Left out because of a deal:", " ".join(sorted(deals)) or "none")
     if len(failed) > 0.2 * len(kept):
         sys.exit("Too many companies failed; keeping the existing data file.")
 

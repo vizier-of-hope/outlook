@@ -33,8 +33,10 @@ Edit `config/watchlist.json`, then run the update script.
 
 - **Follow a company:** add its ticker, name and `cik` (its SEC number, from
   [EDGAR company search](https://www.sec.gov/search-filings)) to `watchlist`.
-- **Keep a company out of the top 12:** add it to `leaveOut`. Companies with a merger vote
-  or tender offer filed in the last nine months are left out automatically.
+- **Leave a company out:** add it to `leaveOut`. Most companies being bought are found from
+  their filings and left out automatically. All-stock deals often have to be added by hand.
+- **Bring back a buyer:** each scan prints the companies it left out for a deal. If one is
+  the buyer, not the target, add it to `buyers`.
 - **Fix a name or an industry:** use `names` (by ticker) or `industryFixes` (by `cik`).
 - **A live chart says "Invalid Symbol":** the company is probably on NYSE American. Add its
   ticker to `nyseAmerican`.

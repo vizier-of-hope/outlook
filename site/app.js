@@ -142,19 +142,20 @@
     reasons("For", o.for.length ? o.for : ["Nothing stands out in the filings."]),
     reasons("Against", o.against.length ? o.against : ["Nothing stands out in the filings, but they don't cover the share price."]));
 
-  function card(c, open, rank, isNew) {
+  function card(c, note, open, rank, isNew) {
     return h("article", { class: "card", id: c.ticker.toLowerCase() },
       h("header", {},
         rank ? h("span", { class: "rank" }, String(rank)) : null,
         h("h3", {}, c.name), h("strong", {}, c.ticker), isNew ? h("span", { class: "new" }, "New this month") : null),
       h("p", { class: "theme" }, `${c.sector}. Score ${c.score} of 100. `, chip(c.stance)),
+      note ? h("p", { class: "summary" }, note.read) : null,
       h("dl", { class: "facts two" },
         h("div", {}, h("dt", {}, "Sales growth"), h("dd", {}, pct(c.growth)),
           h("small", {}, c.growthTTM == null ? "latest quarter" : `latest quarter; ${pct(c.growthTTM)} over 12 months`)),
         h("div", {}, h("dt", {}, "Sales, 12 months"), h("dd", {}, c.revenueTTM ? money(c.revenueTTM) : "n/a"),
           h("small", {}, c.revenueTTM ? `to ${quarter(c.quarterEnd)}` : "no full year in its filings yet"))),
       quarterBars(c),
-      bothWays(c.signals),
+      bothWays(note ? { for: note.for.slice(0, 2), against: note.against.slice(0, 2) } : c.signals),
       h("button", { type: "button", class: "close wide", onclick: () => open(c), "aria-label": `Details and live chart for ${c.name}` }, "Details and live chart"));
   }
 
@@ -370,17 +371,18 @@
 
     $("#topintro").textContent =
       `The highest scores in today's scan, with at most three from one industry. ${fresh ? `${fresh} of the ${top.length} ${fresh === 1 ? "wasn't" : "weren't"} on this list a month ago.` : "The same companies led a month ago."} The list changes as companies file new results.`;
-    $("#toplist").append(...top.map((c, i) => card(c, open, i + 1, data.top[i].new)));
+    $("#toplist").append(...top.map((c, i) => card(c, notes[c.ticker], open, i + 1, data.top[i].new)));
 
     const passing = mine.filter((c) => c.growth >= 20 && c.growthBefore >= 20 && c.stance !== "Speculative").map((c) => c.ticker);
     $("#picksintro").textContent =
       `Companies you chose to follow, scored the same way as the rest. ${passing.length ? `${list(passing)} ${passing.length === 1 ? "is" : "are"} growing fast enough to be in the running for the top 12.` : "None is growing fast enough for the top 12 right now."}`;
-    $("#picklist").append(...mine.map((c) => card(c, open)));
+    $("#picklist").append(...mine.map((c) => card(c, notes[c.ticker], open)));
 
     const rows = drawTargets([...mine, ...top].filter((c) => notes[c.ticker]).map((c) => ({ c, n: notes[c.ticker] })));
     const tight = rows.filter((r) => r.room != null && r.room < 5);
+    const wide = rows.filter((r) => r.room > 100);
     $("#targetintro").textContent =
-      `The gap between a recent price and the average analyst target, for the companies researched so far. ${tight.length ? `${list(tight.map((r) => r.c.ticker))} trade${tight.length === 1 ? "s" : ""} close to or above that average, so the good news may already be in the price. ` : ""}Targets are opinions, are often late, and are often wrong.`;
+      `The gap between a recent price and the average analyst target, for the companies researched so far. ${tight.length ? `${list(tight.map((r) => r.c.ticker))} trade${tight.length === 1 ? "s" : ""} close to or above that average, so the good news may already be in the price. ` : ""}${wide.length ? `${list(wide.map((r) => r.c.ticker))} ${wide.length === 1 ? "has" : "have"} the widest gap. That can mean the price fell faster than analysts cut their targets, not that the shares are cheap. ` : ""}Targets are opinions, are often late, and are often wrong.`;
 
     whenNear($("#hotlist"), (box) => widget(box, "hotlists",
       { exchange: "US", dateRange: "1D", showChart: true, height: 480, showSymbolLogo: true },

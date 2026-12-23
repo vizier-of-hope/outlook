@@ -66,6 +66,7 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 .card h3 { font-size: 24px; margin: 0 }
 .card .rank { font: 700 24px/1.08 "Inter Tight", Inter, sans-serif; color: var(--soft) }
 .card .theme { color: var(--soft); font-size: 15px; margin: 8px 0 14px }
+.card .summary { margin: 0 0 16px }
 .card .chip { color: var(--green) }
 .card .chip.strong { color: var(--bg) }
 .card .chip.weaker { color: var(--soft) }

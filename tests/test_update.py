@@ -115,9 +115,17 @@ class Scan(unittest.TestCase):
         self.assertIn("CY2025", p)
 
     def test_recent_merger_vote_is_spotted(self):
-        recent = {"form": ["10-Q", "DEFM14A"], "filingDate": ["2026-11-01", "2026-09-01"]}
+        recent = {"form": ["10-Q", "DEFM14A"], "filingDate": ["2026-11-01", "2026-09-01"], "items": ["", ""]}
         self.assertTrue(u.merger_filed(recent, "2026-03-01"))
         self.assertFalse(u.merger_filed(recent, "2026-10-01"))
+
+    def test_announced_sale_is_spotted_before_the_vote_papers(self):
+        sale = {"form": ["DEFA14A", "8-K", "DEF 14A"], "filingDate": ["2026-12-15", "2026-12-15", "2026-04-29"],
+                "items": ["", "1.01,8.01,9.01", ""]}
+        self.assertTrue(u.merger_filed(sale, "2026-03-28"))
+        # The same papers around an annual meeting, or with no new agreement, are routine.
+        self.assertFalse(u.merger_filed({**sale, "filingDate": ["2026-12-15", "2026-12-15", "2026-11-20"]}, "2026-03-28"))
+        self.assertFalse(u.merger_filed({**sale, "items": ["", "2.02,9.01", ""]}, "2026-03-28"))
 
     def test_only_nyse_and_nasdaq_count_as_listed(self):
         self.assertIsNone(u.listing({"tickers": ["ABCD"], "exchanges": ["OTC"]}))
