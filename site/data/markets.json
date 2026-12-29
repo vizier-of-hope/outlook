@@ -1,0 +1,507 @@
+{
+ "asOf": "2026-12-28",
+ "markets": [
+  {
+   "name": "South Korea",
+   "index": "KOSPI",
+   "currency": "KRW",
+   "now": {
+    "date": "2026-12-28",
+    "close": 5139.09,
+    "source": "https://en.sedaily.com/market/2026/12/28/retail-investors-dump-18-trillion-won-of-samsung-sk-hynix"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 4129.68,
+    "source": "https://www.businesstoday.com.my/2025/12/27/kospi-rallies-as-samsung-sk-hynix-power-tech-led-gains/"
+   },
+   "rates": [
+    0.00097275,
+    0.000891259
+   ],
+   "own": 24.4,
+   "fx": 9.1,
+   "sgd": 35.8
+  },
+  {
+   "name": "Taiwan",
+   "index": "TAIEX",
+   "currency": "TWD",
+   "now": {
+    "date": "2026-12-28",
+    "close": 37870.34,
+    "source": "https://www.twse.com.tw/en/indices/taiex/mi-5min-hist.html"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 28556.02,
+    "source": "https://focustaiwan.tw/business/202512260011"
+   },
+   "rates": [
+    0.0393432,
+    0.040842
+   ],
+   "own": 32.6,
+   "fx": -3.7,
+   "sgd": 27.8
+  },
+  {
+   "name": "Japan",
+   "index": "Nikkei 225",
+   "currency": "JPY",
+   "now": {
+    "date": "2026-12-28",
+    "close": 59947.27,
+    "source": "https://english.news.cn/20261228/87246b00d94440eebede2687995204d4/c.html"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 50750.39,
+    "source": "https://finance.yahoo.com/quote/%5EN225/history/"
+   },
+   "rates": [
+    0.00801187,
+    0.00821703
+   ],
+   "own": 18.1,
+   "fx": -2.5,
+   "sgd": 15.2
+  },
+  {
+   "name": "United States",
+   "index": "S&P 500",
+   "currency": "USD",
+   "now": {
+    "date": "2026-12-28",
+    "close": 7418.97,
+    "source": "https://portfolio-terminal.com/markets/stock-market-close/december-28-2026"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 6929.94,
+    "source": "https://www.startribune.com/how-major-us-stock-indexes-fared-friday-12262025/601553090"
+   },
+   "rates": [
+    1.30076,
+    1.28415
+   ],
+   "own": 7.1,
+   "fx": 1.3,
+   "sgd": 8.4
+  },
+  {
+   "name": "Thailand",
+   "index": "SET Index",
+   "currency": "THB",
+   "now": {
+    "date": "2026-12-28",
+    "close": 1468.94,
+    "source": "https://www.kaohooninternational.com/markets/597351"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 1259.25,
+    "source": "https://www.kaohooninternational.com/markets/573361"
+   },
+   "rates": [
+    0.0381618,
+    0.0413039
+   ],
+   "own": 16.7,
+   "fx": -7.6,
+   "sgd": 7.8
+  },
+  {
+   "name": "United Kingdom",
+   "index": "FTSE 100",
+   "currency": "GBP",
+   "now": {
+    "date": "2026-12-24",
+    "close": 10946.32,
+    "source": "https://www.lse.co.uk/news/london-market-close-ftse-100-extends-santa-rally-amid-ma-activity-79v0purnatq6hgr.html"
+   },
+   "then": {
+    "date": "2025-12-24",
+    "close": 9870.68,
+    "source": "https://www.hl.co.uk/shares/stock-market-news/market-reports/archive/london-close-ftse-ends-lower-as-santa-fails-to-make-an-appearance"
+   },
+   "rates": [
+    1.65929,
+    1.73493
+   ],
+   "own": 10.9,
+   "fx": -4.4,
+   "sgd": 6.1
+  },
+  {
+   "name": "Singapore",
+   "index": "Straits Times Index",
+   "currency": "SGD",
+   "now": {
+    "date": "2026-12-28",
+    "close": 4827.81,
+    "source": "https://sg.finance.yahoo.com/news/singapore-shares-remain-marginally-higher-093345869.html"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 4636.15,
+    "source": "http://www.china.org.cn/world/Off_the_Wire/2025-12/26/content_118249115.shtml"
+   },
+   "rates": [
+    1,
+    1
+   ],
+   "own": 4.1,
+   "fx": 0.0,
+   "sgd": 4.1
+  },
+  {
+   "name": "Europe",
+   "index": "STOXX Europe 600",
+   "currency": "EUR",
+   "now": {
+    "date": "2026-12-24",
+    "close": 658.29,
+    "source": "https://qncnews.com/2026/12/24/stoxx-600-ends-at-highest-level-since-november-16-as-european-shares-gain-on-christmas-eve/"
+   },
+   "then": {
+    "date": "2025-12-24",
+    "close": 588.59,
+    "source": "https://www.adrbny.com/market-analysis/daily-dr-market-summary/adrnews.2025-12-24-streetaccount-summary-eu-market-recap-ftse-100-019-to-987068-dax-closed-cac40-000-to-810358-stoxx-600-002-to-58859.html"
+   },
+   "rates": [
+    1.38836,
+    1.5138
+   ],
+   "own": 11.8,
+   "fx": -8.3,
+   "sgd": 2.6
+  },
+  {
+   "name": "Australia",
+   "index": "S&P/ASX 200",
+   "currency": "AUD",
+   "now": {
+    "date": "2026-12-24",
+    "close": 9026.9,
+    "source": "https://www.ad-hoc-news.de/boerse/news/marktberichte/s-und-p-asx-200-closes-0-65-prozent-higher-at-9-026-90-on-christmas-eve/70699155"
+   },
+   "then": {
+    "date": "2025-12-24",
+    "close": 8762.7,
+    "source": "https://www.fool.com.au/2025/12/24/here-are-the-top-10-asx-200-shares-today-24-december-2025/"
+   },
+   "rates": [
+    0.84744,
+    0.860604
+   ],
+   "own": 3.0,
+   "fx": -1.5,
+   "sgd": 1.4
+  },
+  {
+   "name": "India",
+   "index": "Nifty 50",
+   "currency": "INR",
+   "now": {
+    "date": "2026-12-28",
+    "close": 25390.65,
+    "source": "https://www.kotakneo.com/news/market-news/closing-bell-28-december-2026-bse-sensex-and-nifty-50-finish-higher-after-recovering-from-early-losses/"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 26042.3,
+    "source": "https://www.venturasecurities.com/news/daily-market-updates/post-market-update-today-dec-26-nifty-sensex-fell-for-3rd-day-dragged-by-hdfc-bank-icici-bank-nifty-metal-emerges-top-gainer/"
+   },
+   "rates": [
+    0.0139529,
+    0.0142663
+   ],
+   "own": -2.5,
+   "fx": -2.2,
+   "sgd": -4.6
+  },
+  {
+   "name": "Vietnam",
+   "index": "VN-Index",
+   "currency": "VND",
+   "now": {
+    "date": "2026-12-28",
+    "close": 1556.94,
+    "source": "https://en.nhandan.vn/infographic-vn-index-down-103-on-december-28-post170864.html"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 1729.8,
+    "source": "https://pinetree.vn/en/post/20251226/market-brief-26-12-2025/"
+   },
+   "rates": [
+    5.02774e-05,
+    4.88558e-05
+   ],
+   "own": -10.0,
+   "fx": 2.9,
+   "sgd": -7.4
+  },
+  {
+   "name": "Malaysia",
+   "index": "FBM KLCI",
+   "currency": "MYR",
+   "now": {
+    "date": "2026-12-28",
+    "close": 1559.61,
+    "source": "https://www.malaymail.com/news/money/2026/12/28/bursa-malaysia-rises-for-fourth-straight-session-on-blue-chip-buying/248767"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 1677.1,
+    "source": "https://malaymail.com/news/money/2025/12/26/bursa-dips-after-strong-run-with-holiday-shortened-week-capping-gains/203335"
+   },
+   "rates": [
+    0.312851,
+    0.31831
+   ],
+   "own": -7.0,
+   "fx": -1.7,
+   "sgd": -8.6
+  },
+  {
+   "name": "China",
+   "index": "CSI 300",
+   "currency": "CNY",
+   "now": {
+    "date": "2026-12-28",
+    "close": 3899.96,
+    "source": "https://www.dapanbao.com/review/2026-12-28/"
+   },
+   "then": {
+    "date": "2025-12-26",
+    "close": 4657.24,
+    "source": "https://uk.finance.yahoo.com/quote/000300.SS/history/"
+   },
+   "rates": [
+    0.194587,
+    0.183247
+   ],
+   "own": -16.3,
+   "fx": 6.2,
+   "sgd": -11.1
+  },
+  {
+   "name": "Hong Kong",
+   "index": "Hang Seng",
+   "currency": "HKD",
+   "now": {
+    "date": "2026-12-28",
+    "close": 22383.55,
+    "source": "https://www.ad-hoc-news.de/boerse/news/marktberichte/hang-seng-closes-1-38-prozent-lower-at-22-383-55-on-monday/70705377"
+   },
+   "then": {
+    "date": "2025-12-24",
+    "close": 25818.93,
+    "source": "https://news.rthk.hk/rthk/en/component/k2/1837376-20251224.htm"
+   },
+   "rates": [
+    0.16595,
+    0.164903
+   ],
+   "own": -13.3,
+   "fx": 0.6,
+   "sgd": -12.8
+  },
+  {
+   "name": "Indonesia",
+   "index": "Jakarta Composite",
+   "currency": "IDR",
+   "now": {
+    "date": "2026-12-28",
+    "close": 5173.86,
+    "source": "https://www.cnbcindonesia.com/market/20261228154949-17-797806/awal-pekan-ihsg-ditutup-melemah-030-ke-level-517386"
+   },
+   "then": {
+    "date": "2025-12-24",
+    "close": 8537.91,
+    "source": "https://databoks.katadata.co.id/en/market/statistics/694bbef866174/idx-composite-falls-ahead-of-christmas-holiday-wednesday-december-24-2025"
+   },
+   "rates": [
+    7.05217e-05,
+    7.64956e-05
+   ],
+   "own": -39.4,
+   "fx": -7.8,
+   "sgd": -44.1
+  }
+ ],
+ "foreign": [
+  {
+   "name": "Hong Kong",
+   "from": "mainland China",
+   "currency": "HKD",
+   "amount": 454034000000.0,
+   "said": "a net HK$454 billion bought by mainland Chinese investors, about a third of 2025's total",
+   "through": "2026-12-22",
+   "source": "https://finance.eastmoney.com/a/202612233962380568.html",
+   "sgdBillions": 75.3
+  },
+  {
+   "name": "Japan",
+   "currency": "JPY",
+   "amount": 8050000000000.0,
+   "said": "a net ¥8.05 trillion bought, the most since 2013",
+   "through": "2026-12-11",
+   "source": "https://asia.nikkei.com/business/markets/equities/foreign-buying-of-japan-stocks-hits-13-year-high-as-focus-shifts-from-ai",
+   "sgdBillions": 64.5
+  },
+  {
+   "name": "Thailand",
+   "currency": "THB",
+   "amount": -2710000000.0,
+   "said": "a net ฿2.7 billion sold",
+   "through": "2026-12-24",
+   "source": "https://www.thaienquirer.com/77380/thai-enquirer-news-summary-december-29-2026/",
+   "sgdBillions": -0.1
+  },
+  {
+   "name": "Malaysia",
+   "currency": "MYR",
+   "amount": -9300000000.0,
+   "said": "a net RM9.3 billion sold",
+   "through": "2026-12-22",
+   "source": "https://www.thestar.com.my/business/business-news/2026/12/22/foreigners-sell-locals-pick-up-the-pieces-on-bursa",
+   "sgdBillions": -2.9
+  },
+  {
+   "name": "Vietnam",
+   "currency": "VND",
+   "amount": -140000000000000.0,
+   "said": "a net ₫140 trillion or so sold on the Ho Chi Minh exchange",
+   "through": "2026-12-21",
+   "source": "https://index.vn/tin-tuc/khoi-ngoai-ban-rong-gan-140-000-ty-dong-tren-hose-tu-dau-nam",
+   "sgdBillions": -7.0
+  },
+  {
+   "name": "Indonesia",
+   "currency": "IDR",
+   "amount": -105966000000000.0,
+   "said": "a net Rp106 trillion sold",
+   "through": "2026-12-18",
+   "source": "https://www.idntimes.com/business/finance/investor-asing-net-sell-rp105-96-t-ihsg-nyaris-datar-c1c2-01-3p3q3-qpjvwl",
+   "sgdBillions": -7.5
+  },
+  {
+   "name": "India",
+   "currency": "INR",
+   "amount": -1060000000000.0,
+   "said": "a net ₹1.06 trillion sold",
+   "through": "2026-12-24",
+   "source": "https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html",
+   "sgdBillions": -14.8
+  },
+  {
+   "name": "Taiwan",
+   "currency": "TWD",
+   "amount": -3494300000000.0,
+   "said": "a net NT$3.49 trillion sold",
+   "through": "2026-12-24",
+   "source": "https://thetaiwantimes.com/en/taiwan-stocks/foreign-investors",
+   "sgdBillions": -137.5
+  },
+  {
+   "name": "South Korea",
+   "currency": "KRW",
+   "amount": -231000000000000.0,
+   "said": "a net ₩231 trillion sold on the main KOSPI market, a record for a year",
+   "through": "2026-12-24",
+   "source": "https://www.jejutwn.com/news/article.html?no=465984",
+   "sgdBillions": -224.7
+  }
+ ],
+ "period": "in 2026 so far",
+ "lead": "Worldwide, US share funds took in the most new money in the week to December 23.",
+ "notes": [
+  {
+   "title": "Share funds, latest week",
+   "about": "Money into and out of funds worldwide in the week to December 23, counted by LSEG Lipper. One week can reverse the next.",
+   "items": [
+    {
+     "name": "United States",
+     "text": "US$34.5 billion in, after US$8.1 billion out the week before.",
+     "source": "https://money.usnews.com/investing/news/articles/2026-12-28/us-equity-funds-record-their-largest-weekly-inflow-in-five-weeks"
+    },
+    {
+     "name": "Europe",
+     "text": "US$8.6 billion in, after US$13.6 billion came in the week before.",
+     "source": "https://www.businesstoday.com.my/2026/12/28/global-equity-funds-see-biggest-weekly-inflow-in-five-weeks/"
+    },
+    {
+     "name": "Asia",
+     "text": "US$1.1 billion in, after US$3.6 billion came in the week before.",
+     "source": "https://www.businesstoday.com.my/2026/12/28/global-equity-funds-see-biggest-weekly-inflow-in-five-weeks/"
+    },
+    {
+     "name": "Emerging markets",
+     "text": "US$1.9 billion out, the second week of withdrawals in three.",
+     "source": "https://finwire.io/news/economy-news/global-equity-funds-draw-largest-weekly-inflow-in-five-weeks"
+    }
+   ]
+  },
+  {
+   "title": "What big fund managers hold",
+   "about": "Bank of America asked them on December 4 to 10. Each figure is the share holding more than their usual amount, minus the share holding less.",
+   "source": "https://macenews.com/bofa-global-research-fund-manager-survey-despite-lower-growth-expectations-better-inflation-outlook-has-managers-bullish-about-2027-prospects/",
+   "items": [
+    {
+     "name": "Emerging markets",
+     "text": "+19%, down from +28% in November."
+    },
+    {
+     "name": "United States",
+     "text": "+18%, up from +13%."
+    },
+    {
+     "name": "Japan",
+     "text": "−1%, down from 0%."
+    },
+    {
+     "name": "Euro countries",
+     "text": "−9%, down from −5%."
+    },
+    {
+     "name": "United Kingdom",
+     "text": "−19%, up from −21%."
+    }
+   ]
+  },
+  {
+   "title": "What has changed lately",
+   "about": "The totals for the year hide some turns.",
+   "items": [
+    {
+     "name": "India",
+     "text": "Foreign investors sold for most of 2026, then bought a record ₹1.56 trillion in November and kept buying in December.",
+     "source": "https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html"
+    },
+    {
+     "name": "Japan",
+     "text": "Foreign investors bought a record ¥9.7 trillion in the first half, and have sold more than they bought since.",
+     "source": "https://asia.nikkei.com/business/markets/equities/foreign-buying-of-japan-stocks-hits-13-year-high-as-focus-shifts-from-ai"
+    },
+    {
+     "name": "Hong Kong",
+     "text": "Mainland Chinese investors bought much less than in 2025, and sold a net HK$28 billion in October.",
+     "source": "https://finance.eastmoney.com/a/202612233962380568.html"
+    },
+    {
+     "name": "Taiwan",
+     "text": "Foreign investors sold US$33 billion in November, the most in any month since at least 2008, amid doubts about returns from AI spending.",
+     "source": "https://www.investing.com/news/economy-news/asian-equities-see-third-month-of-foreign-outflows-as-investors-reassess-ai-bets-5078306"
+    },
+    {
+     "name": "Singapore",
+     "text": "Small investors had put in a net S$6.8 billion this year by November 20. No matching total for big investors was found.",
+     "source": "https://dollarsandsense.sg/actively-traded-sgx-stocks-that-appealed-to-both-retail-and-institutional-investors/"
+    }
+   ]
+  }
+ ]
+}

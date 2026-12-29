@@ -355,6 +355,71 @@
     $("#changesintro").textContent = `The list of fastest growers now, against ${date(since)}. Panel scores are compared with the review before, and moves under 0.4 are left out.`;
   }
 
+  /* ---------- markets around the world ---------- */
+  // Funds listed in the US that follow each market: the free widget can't show most of the indexes themselves.
+  const FUNDS = { "United States": "AMEX:SPY", Singapore: "AMEX:EWS", "Hong Kong": "AMEX:EWH", China: "AMEX:ASHR", Japan: "AMEX:EWJ", "South Korea": "AMEX:EWY", Taiwan: "AMEX:EWT", India: "CBOE:INDA", Malaysia: "AMEX:EWM", Indonesia: "AMEX:EIDO", Thailand: "AMEX:THD", Vietnam: "CBOE:VNM", Australia: "AMEX:EWA", "United Kingdom": "AMEX:EWU", Europe: "AMEX:VGK" };
+  const point = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+  const billions = (v) => `${v > 0 ? "+" : "−"}S$${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : Math.round(Math.abs(v))}B`;
+  // Bars either side of zero. The CSS margins leave room for the labels.
+  const scale = (values) => {
+    const max = Math.max(0, ...values), span = max - Math.min(0, ...values), zero = (max - span) / -span * 100;
+    return { zero, bar: (v, cls, text) => {
+      const w = Math.abs(v) / span * 100;
+      return [h("i", { class: `${v < 0 ? "down" : "up"} ${cls}`, style: `${v < 0 ? `left:${zero - w}%` : `left:${zero}%`};width:${w}%` }),
+        h("b", { class: cls, style: v < 0 ? `right:${100 - zero + w}%` : `left:${zero + w}%` }, text)];
+    } };
+  };
+  function drawWorld(world) {
+    const { markets, foreign } = world, by = (k) => [...markets].sort((a, b) => b[k] - a[k]);
+    const [own] = by("own"), [sgd] = by("sgd"), worst = by("sgd").pop(), fx = by("fx"), up = fx[0], down = fx[fx.length - 1];
+    const old = Math.floor((Date.now() - parse(world.asOf)) / DAY);
+    const became = (m) => `${m.name}: its currency ${m.fx < 0 ? "fell" : "rose"} ${Math.abs(m.fx).toFixed(1)}%, so ${point(m.own)} became ${point(m.sgd)}.`;
+    $("#worldintro").append(`How ${markets.length} stock markets did over a year, in their own currency and after changing it to Singapore dollars. `,
+      own === sgd ? `${own.name} did best both ways, at ${point(own.own)} and ${point(sgd.sgd)} in Singapore dollars.`
+        : `${own.name} did best in its own currency (${point(own.own)}), but ${sgd.name} did best in Singapore dollars (${point(sgd.sgd)}).`,
+      ` ${worst.name} did worst (${point(worst.sgd)} in Singapore dollars). Figures run to about ${date(world.asOf)} and leave out dividends.`,
+      ...(old > 21 ? [" ", h("span", { class: "stale" }, `They are ${old} days old.`)] : []));
+    const { zero, bar } = scale(markets.flatMap((m) => [m.own, m.sgd]));
+    $("#worldbars").append(...markets.map((m) => h("div", { class: "bar" },
+      h("div", { class: "who" }, h("strong", {}, m.name), h("span", {}, m.index)),
+      h("div", {
+        class: "track", tabindex: "0", role: "img",
+        "aria-label": `${m.name}: ${point(m.own)} in its own currency, ${point(m.sgd)} in Singapore dollars`,
+        ...tips(`${point(m.sgd)} in Singapore dollars`, `${point(m.own)} in its own currency\n${m.currency === "SGD" ? "Already in Singapore dollars" : `Currency against the Singapore dollar: ${point(m.fx)}`}`),
+      }, h("i", { class: "zero", style: `left:${zero}%` }), bar(m.own, "own", point(m.own)), bar(m.sgd, "sgd", point(m.sgd))))));
+    $("#worldnote").textContent = `A currency that rises against the Singapore dollar adds to the return, and one that falls takes away from it. The biggest boost was in ${became(up)} The biggest drag was in ${became(down)}`;
+    const level = (x) => [link(x.source, x.close.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 2 })), h("small", {}, date(x.date))];
+    const heads = ["Market", "Latest close", "A year earlier", "One unit in S$, now", "A year earlier", "Own currency", "Currency change", "In S$"];
+    $("#worldtable").append(h("table", { class: "plain" },
+      h("thead", {}, h("tr", {}, heads.map((t, i) => h("th", { scope: "col", class: i ? "num" : null }, t)))),
+      h("tbody", {}, markets.map((m) => h("tr", {}, h("th", { scope: "row" }, m.name, h("small", {}, `${m.index}, ${m.currency}`)),
+        [level(m.now), level(m.then), ...m.rates.map((r) => r === 1 ? "1" : r.toLocaleString("en-US", { minimumSignificantDigits: 4, maximumSignificantDigits: 4 })), point(m.own), point(m.fx), h("strong", {}, point(m.sgd))]
+          .map((v) => h("td", { class: "num" }, v)))))));
+
+    const ins = foreign.filter((f) => f.sgdBillions > 0), outs = foreign.filter((f) => f.sgdBillions < 0).reverse();
+    const names = (a) => a.slice(0, 2).map((f) => f.name).join(" and ");
+    const sold = new Set(outs.slice(0, 2).map((f) => f.name)), led = by("sgd").slice(0, 2).map((m) => m.name);
+    $("#flowintro").textContent = `${world.lead} Of the ${foreign.length} Asian markets with a yearly total, ${ins.length < outs.length ? "only " : ""}${list(ins.map((f) => f.name))} ${ins.length === 1 ? "shows" : "show"} foreign investors buying more than they sold ${world.period}. ${ins.filter((f) => f.from).map((f) => `${f.name}'s total counts money from ${f.from} only. `).join("")}Foreign investors sold most in ${names(outs)}. ${led.every((n) => sold.has(n)) ? "Those two also had the best returns, so following foreign money wouldn't have found them." : "Money flows don't show where prices go next."} Recent weeks can be different from the year, as the last list below shows.`;
+    $("#flowtitle").textContent = `Bought minus sold by foreign investors ${world.period}, in Singapore dollars`;
+    const flows = scale(foreign.map((f) => f.sgdBillions));
+    $("#flowbars").append(...foreign.map((f) => h("div", { class: "bar" },
+      h("div", { class: "who" }, h("strong", {}, f.name), h("span", {}, `${f.from ? `Only ${f.from}, to` : "To"} ${short(f.through)}. `, link(f.source, "Source"))),
+      h("div", { class: "track", tabindex: "0", role: "img", "aria-label": `${f.name}: ${f.said}, to ${short(f.through)}`, ...tips(billions(f.sgdBillions), `${f.said}, to ${short(f.through)}`) },
+        h("i", { class: "zero", style: `left:${flows.zero}%` }), flows.bar(f.sgdBillions, "", billions(f.sgdBillions))))));
+    $("#flownote").textContent = `B means billion. Changed at the ${short(world.asOf)} exchange rate. This is a rough comparison. Bigger markets have bigger totals, and some totals cover only one exchange or include newly issued shares. Every share sold was bought by someone else, so this shows what foreign investors did, not everyone.`;
+    $("#flownotes").append(...world.notes.map((n) => h("div", {}, h("h4", {}, n.title), h("p", { class: "from" }, n.about, n.source ? [" ", link(n.source, "Source")] : null),
+      h("ul", {}, n.items.map((i) => h("li", {}, h("strong", {}, i.name), `: ${i.text}`, i.source ? [" ", link(i.source, "Source")] : null))))));
+
+    const tv = "https://www.tradingview.com/markets/world-stocks/";
+    whenNear($("#worldlive"), (box) => widget(box, "market-quotes", {
+      height: 480, showSymbolLogo: false,
+      symbolsGroups: [
+        { name: "Country funds, in US dollars", symbols: markets.filter((m) => FUNDS[m.name]).map((m) => ({ name: FUNDS[m.name], displayName: `${m.name} (${FUNDS[m.name].split(":")[1]})` })) },
+        { name: "One unit in Singapore dollars", symbols: [...new Set(markets.map((m) => m.currency))].filter((c) => c !== "SGD").map((c) => ({ name: `FX_IDC:${c}SGD`, displayName: c })) },
+      ],
+    }, tv, "See world markets on TradingView"));
+  }
+
   /* ---------- advisors ---------- */
   // Each advisor critiques the ranked companies at one level, from the companies outwards.
   const sourced = ({ text, source }) => [text, source ? [" ", source.startsWith("#") ? h("a", { href: source }, "See the test") : link(source, host(source))] : null];
@@ -468,7 +533,7 @@
   const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
   const count = (n) => n.toLocaleString("en-US");
 
-  function start(data, notes, panel, record) {
+  function start(data, notes, panel, record, world) {
     panel.unchecked = new Set(data.uncheckedNotes);
     const byTicker = Object.fromEntries(data.companies.map((c) => [c.ticker, c]));
     const mine = data.yourPicks.map((t) => byTicker[t]).filter(Boolean);
@@ -520,6 +585,7 @@
     $("#picksintro").textContent =
       `Companies you chose to follow, scored the same way as the rest. ${passing.length ? `${list(passing)} ${passing.length === 1 ? "passes" : "pass"} the site's growth limits, but the lowest growth score in the top 12 is ${Math.min(...top.map((c) => c.score))}, against ${list(mine.filter((c) => passing.includes(c.ticker)).map((c) => String(c.score)))} here.` : "None is growing fast enough for the top 12 right now."}`;
     $("#picklist").append(rowHeads("Company", "Panel", "Sales growth", "Price to sales"), ...mine.map((c) => verdictRow(c)));
+    drawWorld(world);
     drawAdvisors(panel, byTicker, open);
     drawChanges(data, panel, byTicker, open);
     drawRecord(record);
@@ -537,7 +603,7 @@
     table(data, open);
 
     $("#sources").append("Sales and margins: ", link("https://www.sec.gov/search-filings", "SEC filings"),
-      `, read ${date(data.updated)}. Live prices: `, link("https://www.tradingview.com/", "TradingView"),
+      `, read ${date(data.updated)}. Live prices: `, link("https://www.tradingview.com/", "TradingView"), ". Exchange rates: ", link("https://www.npmjs.com/package/@fawazahmed0/currency-api", "currency-api"),
       ". Other claims are linked where they appear.");
 
     const resize = new ResizeObserver(() => drawStrip(data, featured, open));
@@ -553,7 +619,7 @@
     if (!r.ok) throw new Error(`${f}.json returned ${r.status}`);
     return r.json();
   });
-  Promise.all([load("fundamentals"), load("notes"), load("panel"), load("record")]).then((files) => start(...files)).catch((e) => {
+  Promise.all([load("fundamentals"), load("notes"), load("panel"), load("record"), load("markets")]).then((files) => start(...files)).catch((e) => {
     console.error(e);
     $("#top").textContent = "The data didn't load";
     $("#lede").textContent = location.protocol === "file:"

@@ -119,7 +119,7 @@ figcaption { font-size: 14px; color: #b9d3c8; padding: 8px 0 24px; max-width: 90
 #targets .fold { max-width: none; margin: 0 }
 .limits { margin: 0; padding-left: 18px; max-width: 80ch }
 #recordbox { max-width: 80ch }
-td small { display: block; font-size: 13px; line-height: 1.3 }
+td small, th small { display: block; font-size: 13px; line-height: 1.3; font-weight: 400 }
 td .bad, small.bad { color: var(--coral) }
 .new { font-size: 14px; font-weight: 600; color: var(--coral) }
 .from { font-size: 14px; color: var(--soft) }
@@ -167,6 +167,29 @@ td .bad, small.bad { color: var(--coral) }
 .track .down { background: var(--coral); border-radius: 4px 0 0 4px }
 .track .zero { width: 1px; top: 0; height: 34px; background: var(--ink) }
 .track b { position: absolute; top: 5px; line-height: 24px; white-space: nowrap; padding: 0 8px }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--green) }
+.legend .own, .track .own { background: var(--pale) }
+.pair .track i { top: 2px; height: 14px }
+.pair .track .sgd { top: 18px }
+.pair .track b { top: 1px; line-height: 16px; font-size: 14px; background: none }
+.pair .track b.sgd { top: 17px }
+.pair .track b.own { font-weight: 400; color: var(--soft) }
+.pair .track .down, #flowbars .down { border-radius: 4px 0 0 4px }
+.pair .track .sgd.down { background: var(--green) }
+.pair .track .own.down { background: var(--pale) }
+.pair .track b.down { background: none }
+.pair .track .zero { top: 0; height: 34px }
+#flowbars .track { margin: 0 72px 0 80px }
+#world h3 { margin-top: 40px }
+#world .intro + h3 { margin-top: 0 }
+#world h4 { margin: 0 0 8px }
+#world .fold { max-width: none }
+#world .thirds { margin-top: 28px }
+#world a { white-space: nowrap }
+#world .who { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline }
+#world .bar { padding: 6px 0 }
+#worldnote { max-width: 80ch; margin-top: 16px }
 
 .filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px }
 .filters label { font-size: 14px; font-weight: 600; display: grid; gap: 4px; flex: 1 1 180px; max-width: 280px }

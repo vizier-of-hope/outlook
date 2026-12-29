@@ -21,6 +21,8 @@ Then open http://localhost:8000.
 | Fastest growers, industry trends, growth scores, cash and debt, and who joined or left | SEC filings, through `scripts/update.py` | Every weekday |
 | Price charts and today's movers | TradingView's embed widgets | Live |
 | Best overall, the panel's verdicts and the advisors | `site/data/panel.json`, from seven AI judges and four AI advisors | Only when the panel is run. A company with newer results than its verdict says so |
+| World markets: one-year returns and money flows | `config/markets.json`, written by hand, through `scripts/markets.py` | Only when edited and run. Figures older than 21 days say so on the page |
+| Live prices of country funds, and exchange rates to Singapore dollars | TradingView's embed widget | Live |
 | Track record | `site/data/record.json`: every panel score and share price, one entry per review | Only when the panel is run |
 | Each day's top 12 | `site/data/history.json` | Every weekday, on the live site |
 | Research notes, and the prices and targets in them | `site/data/notes.json`, written by hand | Only when edited. A note older than 21 days says so on the page |
@@ -108,6 +110,25 @@ The judges and the manager are the same kind of AI, so agreement isn't proof. Th
 scores haven't been tested against share returns. The track record is there to test them, and
 needs a year or more. Adding or removing a judge makes new scores harder to compare with old
 ones. Don't change past entries or drop companies that did badly.
+
+## World markets
+
+`config/markets.json` holds each market's latest closing level and the one about a year earlier,
+what foreign investors have bought and sold this year, and notes on recent flows. Each has a date
+and a link.
+
+1. Set `asOf` to the last trading day, and update both closes for every market, all from the same
+   day where markets were open. Use final closes, not midday readings, and check each against a
+   second source. Leave out indexes that count dividends, such as Germany's DAX.
+2. Update `foreign`, `lead`, `notes` and `period`. Totals count one calendar year. In January, show
+   the finished year ("over all of 2026"), and start the new one in February. Amounts are in the market's own currency (1 lakh crore rupees is 1 trillion).
+3. Run `python3 scripts/markets.py`. It gets exchange rates for each date from the free
+   `currency-api` package, works out the returns in Singapore dollars and writes
+   `site/data/markets.json`. It stops if two closes aren't about a year apart, a flow total is over
+   a month old, or a link is missing. Check two or three rates against another source.
+
+To add a market, add it to `markets`, and add a US-listed fund that follows it to `FUNDS` in `site/app.js`
+for the live prices.
 
 ## Scoring
 

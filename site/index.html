@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlook stock trends</title>
-<meta name="claude:search" content="A stock trends site that scans every US-listed company's SEC filings each weekday and features the 12 fastest-growing, highest-scoring ones, with a verdict on each from seven AI judges, sales trends by industry, a personal watchlist, live price charts and a searchable table. Deep green and white. Also a stock screener.">
+<meta name="claude:search" content="A stock trends site that scans every US-listed company's SEC filings each weekday and features the 12 fastest-growing, highest-scoring ones, with a verdict on each from seven AI judges, sales trends by industry, a personal watchlist, how 15 stock markets around the world did over a year in Singapore dollars and where money is flowing, live price charts and a searchable table. Deep green and white. Also a stock screener.">
 <meta name="description" content="The fastest-growing US companies, found by scanning every company's SEC filings each weekday.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -15,7 +15,7 @@
   <nav aria-label="Sections">
     <a class="logo" href="#top">Outlook</a>
     <div class="scroll links">
-      <a href="#best">Best overall</a><a href="#leaders">Fastest growers</a><a href="#picks">Your watchlist</a><a href="#advisors">Four levels</a><a href="#changes">What changed</a><a href="#companies">All companies</a><a href="#record">Track record</a><a href="#method">Method</a>
+      <a href="#best">Best overall</a><a href="#leaders">Fastest growers</a><a href="#picks">Your watchlist</a><a href="#world">World markets</a><a href="#advisors">Four levels</a><a href="#changes">What changed</a><a href="#companies">All companies</a><a href="#record">Track record</a><a href="#method">Method</a>
     </div>
   </nav>
   <h1 id="top">Loading the latest filings</h1>
@@ -48,28 +48,46 @@
     <ul id="picklist" class="rows"></ul>
   </section>
 
-  <section class="band tint" id="advisors">
+  <section class="band tint" id="world">
+    <h2>Markets around the world</h2>
+    <p class="intro" id="worldintro"></p>
+    <h3>One-year return, before and after changing to Singapore dollars</h3>
+    <p class="legend"><span><i class="own"></i>In the market's own currency</span><span><i></i>In Singapore dollars</span></p>
+    <div id="worldbars" class="bars pair"></div>
+    <p id="worldnote"></p>
+    <details class="fold"><summary>Closing levels, exchange rates and sources</summary><div id="worldtable" class="scroll"></div></details>
+
+    <h3>Where money is going</h3>
+    <p class="intro" id="flowintro"></p>
+    <h4 id="flowtitle"></h4>
+    <div id="flowbars" class="bars"></div>
+    <p class="from" id="flownote"></p>
+    <div id="flownotes" class="thirds"></div>
+
+    <h3>Live prices</h3>
+    <p class="from">US-listed funds that each hold one market's shares, priced in US dollars. Below them is what one unit of each currency is worth in Singapore dollars.</p>
+    <div id="worldlive" class="widget tall"></div>
+    <h3>Biggest movers on US exchanges today</h3>
+    <p class="from">Live from TradingView. A big one-day move is a reason to look, not a reason to buy.</p>
+    <div id="hotlist" class="widget tall"></div>
+  </section>
+
+  <section class="band" id="advisors">
     <h2>Four advisors, four levels</h2>
     <p class="intro" id="advisorsintro"></p>
     <div id="advisorlist" class="advisors"></div>
   </section>
 
-  <section class="band" id="changes">
+  <section class="band tint" id="changes">
     <h2>What changed</h2>
     <p class="intro" id="changesintro"></p>
     <div id="changelist" class="thirds"></div>
   </section>
 
-  <section class="band tint" id="targets">
+  <section class="band" id="targets">
     <h2>How much room analysts see</h2>
     <p class="intro" id="targetintro"></p>
     <details class="fold"><summary>Show the gap for each company</summary><div id="targetbars" class="bars"></div></details>
-  </section>
-
-  <section class="band" id="market">
-    <h2>Market today</h2>
-    <p class="intro">The most active stocks and biggest movers on US exchanges, live from TradingView. A big one-day move is a reason to look, not a reason to buy.</p>
-    <div id="hotlist" class="widget tall"></div>
   </section>
 
   <section class="band tint" id="companies">
@@ -123,6 +141,11 @@
         <li><strong>Structure, the virtual family office:</strong> who controls the votes, what is owed to earlier owners, and tax and law, from filings and official pages.</li>
       </ul>
       <p>Each works alone from the same facts. The manager checks what they say before it goes live. They are AI, not licensed advisors, and they were told to keep to general points because they know nothing about you.</p>
+    </details>
+    <details class="fold"><summary>World markets</summary>
+      <p>Each market is followed through its main share index. The return compares the latest close with the one about a year earlier. To get the Singapore dollar figure, both closes are changed at that day's exchange rate. If a market rose 10% and its currency fell 5% against the Singapore dollar, someone in Singapore gained about 4.5%.</p>
+      <p>These are price changes only. They leave out dividends, which are larger in some markets than others, as well as fund fees, taxes and the cost of changing money. The closing levels, exchange rates and money flows are gathered on a date and don't update themselves. The live prices do.</p>
+      <p>Foreign buying means what foreign investors bought minus what they sold. Each country counts it in its own way, so the comparison is rough. India's total, for example, includes newly issued shares, and South Korea's and Vietnam's each cover one exchange. No comparable total was found for the United States, Europe, the United Kingdom, China, Australia or Singapore.</p>
     </details>
     <details class="fold"><summary>Cash and debt warnings</summary>
       <p><strong>Using up cash:</strong> operations lose cash, and what's left would last less than two years at that pace. <strong>Heavy debt:</strong> debt after cash is more than four years of the cash its operations bring in, or they bring in none. <strong>Spends more than it brings in:</strong> operations bring in cash, but spending on equipment, buildings and software is at least a quarter more than that. Some companies report software under a label of their own, which this check misses.</p>
