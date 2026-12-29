@@ -1,9 +1,13 @@
 """Checks the panel's safeguards. Run: python -m unittest discover -s tests"""
+import contextlib
 import datetime as dt
+import io
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -34,6 +38,38 @@ class Panel(unittest.TestCase):
         self.assertEqual(r[0]["prices"], {"AAA": 50, "BBB": 10})
         self.assertEqual(r[1]["prices"], {"AAA": 55, "BBB": 10, "CCC": 7})
         self.assertEqual(len(panel.log(r, "2027-01-21", {"AAA": 4.0}, {}, [], {"asOf": "2027-01-20", "fund": 710, "prices": {"AAA": 55, "BBB": 9}})), 2)
+
+    def test_scores_given_between_reviews_stay_out_of_the_results(self):
+        record = {"rounds": [{"judged": "2027-01-05", "scores": {"AAA": 4.0, "BBB": 2.0}}], "rescored": [{"judged": "2027-01-09", "scores": {"BBB": 1.6}}]}
+        self.assertEqual(panel.scores_before(record, "2027-01-20"), {"AAA": 4.0, "BBB": 1.6})  # the next review compares with the latest
+        self.assertEqual(panel.scores_before(record, "2027-01-09"), {"AAA": 4.0, "BBB": 2.0})
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(panel, "RECORD", pathlib.Path(d) / "record.json"):
+            panel.save_record(record)
+            self.assertEqual(panel.track_record(), record)
+
+    def test_only_the_named_companies_can_get_new_scores(self):
+        case = lambda scores, was: {"filed": {"quarterEnd": "2026-09-30"}, "verdict": "New." if was else "Old.", "scores": scores, "said": [[s, "x"] for s in scores],
+                                    "average": scores[0], "was": was, "why": "It sold shares." if was else None, "code": "c"}
+        old = {"quarterEnd": "2026-09-30", "verdict": "Old.", "scores": [3, 3], "said": ["x", "x"], "split": None, "was": None, "why": None, "note": None}
+        cases = {"AAA": case([2, 2], 3.0), "BBB": case([3, 3], None)}
+        group = {"wrong": [], "said": [], "code": "g"}
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "site/data").mkdir(parents=True)
+            path = root / "site/data/panel.json"
+            path.write_text(json.dumps({"judged": "2026-12-23", "advisors": [], "companies": {"AAA": old, "BBB": old}}))
+            (root / "manager.json").write_text(json.dumps({"AAA": {"cleared": True, "checked": "c"}, panel.ADVISORS: {"cleared": True, "checked": "g"}}))
+            with mock.patch.multiple(panel, ROOT=root, RECORD=root / "record.json", gather=lambda f: ([], [], cases), advice=lambda f, c: group), \
+                    mock.patch.multiple(panel.u, site_file=lambda n: {}, mark_unchecked=lambda: []), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(SystemExit, "AAA: the scores"):
+                    panel.correct(root)
+                with self.assertRaisesRegex(SystemExit, "BBB isn't cleared"):
+                    panel.correct(root, ["AAA", "BBB"])
+                panel.correct(root, ["AAA"])
+                now = json.loads(path.read_text())
+                self.assertEqual((now["judged"], now["companies"]["BBB"]), ("2026-12-23", old))
+                self.assertEqual([now["companies"]["AAA"][k] for k in ("scores", "was", "why", "judged")], [[2, 2], 3.0, "It sold shares.", panel.today()])
+                self.assertEqual(panel.track_record(), {"rounds": [], "rescored": [{"judged": panel.today(), "scores": {"AAA": 2}}]})
 
     def test_record_needs_the_fund_price(self):
         with self.assertRaisesRegex(ValueError, "fund"):

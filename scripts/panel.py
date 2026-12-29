@@ -13,6 +13,9 @@
   python scripts/panel.py publish DIR    check them, and write site/data/panel.json
   python scripts/panel.py correct DIR    publish corrections to advisors and notes between reviews. The manager has to
                                          clear them first. Scores, verdicts and the track record stay as they are.
+  python scripts/panel.py rescore DIR TICKER...  the same, and publish new scores for the companies named, after all
+                                         seven judges scored them again on corrected facts. The track record keeps the
+                                         first scores and lists the new ones apart.
 
 `review` needs, in DIR:
   verdicts.json  one sentence per ticker summing up all the judges
@@ -62,7 +65,9 @@ FLOWS = {
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
     "intangiblesBought": ["PaymentsToAcquireIntangibleAssets"],
     "operatingIncome": ["OperatingIncomeLoss"], "netIncome": ["NetIncomeLoss", "ProfitLoss"],
-    "stockCompensation": ["ShareBasedCompensation"], "stockSold": ["ProceedsFromIssuanceOfCommonStock"],
+    "stockCompensation": ["ShareBasedCompensation"], "stockSold": ["ProceedsFromIssuanceOfCommonStock", "ProceedsFromIssuanceOrSaleOfEquity", "ProceedsFromIssuanceInitialPublicOffering"],
+    "preferredStockSold": ["ProceedsFromIssuanceOfPreferredStockAndPreferenceStock", "ProceedsFromIssuanceOfConvertiblePreferredStock"],
+    "otherEquitySold": ["ProceedsFromOtherEquity", "ProceedsFromIssuanceOfPrivatePlacement"],
     "acquisitions": ["PaymentsToAcquireBusinessesNetOfCashAcquired"], "buybacks": ["PaymentsForRepurchaseOfCommonStock"],
 }
 
@@ -383,7 +388,7 @@ def gather(folder):
     companies, judges, verdicts = read("evidence.json")["companies"], [read(f"judge{i}.json") for i in range(1, len(people) + 1)], read("verdicts.json")
     if wrong := check(judges, verdicts, companies):
         sys.exit("\n".join(wrong))
-    before = {t: s for r in rounds() if r["judged"] != today() for t, s in r["scores"].items()}
+    before = scores_before(track_record(), today())
     signals = {c["ticker"]: c["signals"] for c in u.site_file("fundamentals")["companies"]}
     cases = build(companies, u.site_file("notes"), signals, judges, verdicts, before, read("why.json"))
     if unexplained := [f"{t} ({c['was']} to {c['average']})" for t, c in cases.items() if c["moved"] and not c["why"]]:
@@ -437,8 +442,20 @@ def uncleared(manager, cases, accepted):
     return wrong
 
 
-def rounds():
-    return json.loads(RECORD.read_text())["rounds"] if RECORD.exists() else []
+def track_record():
+    """`rounds`: every review. `rescored`: new scores given between reviews, which don't count in the results."""
+    return {"rounds": [], "rescored": [], **(json.loads(RECORD.read_text()) if RECORD.exists() else {})}
+
+
+def scores_before(record, today):
+    """The latest score of every company before today."""
+    past = sorted((r for r in record["rounds"] + record["rescored"] if r["judged"] != today), key=lambda r: r["judged"])
+    return {t: s for r in past for t, s in r["scores"].items()}
+
+
+def save_record(record):
+    lines = lambda k: f' "{k}": [\n' + ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in record[k]) + "\n ]"
+    RECORD.write_text("{\n" + ",\n".join(lines(k) for k in ("rounds", "rescored") if record[k]) + "\n}\n")
 
 
 def tracked(past):
@@ -467,23 +484,39 @@ def dated(said, published, day):
     return [old[a["name"]] if same(a) else {**a, "updated": day} for a in said]
 
 
-def correct(folder):
+def entry(t, case, manager, notes):
+    """What the site shows about one judged company."""
+    return {"quarterEnd": case["filed"]["quarterEnd"], "verdict": case["verdict"], "scores": case["scores"], "said": [s for _, s in case["said"]],
+            "split": manager[t]["split"] if split(case["scores"]) else None, "was": case["was"], "why": case["why"],
+            "note": u.fingerprint(notes[t]) if t in notes else None}
+
+
+def correct(folder, rescored=()):
     path = ROOT / "site/data/panel.json"
     panel, cases = json.loads(path.read_text()), gather(folder)[2]
     group = advice(folder, cases)
     read = lambda f: json.loads((folder / f).read_text()) if (folder / f).exists() else {}
-    prints = {t: u.fingerprint(n) for t, n in u.site_file("notes").items()}
+    manager, site_notes = read("manager.json"), u.site_file("notes")
+    prints = {t: u.fingerprint(n) for t, n in site_notes.items()}
     notes = [t for t, c in panel["companies"].items() if t in cases and t in prints and prints[t] != c["note"]]
-    wrong = group["wrong"] + uncleared(read("manager.json"), {**{t: cases[t] for t in notes}, ADVISORS: group}, read("accepted.json"))
+    wrong = group["wrong"] + uncleared(manager, {**{t: cases[t] for t in {**dict.fromkeys(notes), **dict.fromkeys(rescored)} if t in cases}, ADVISORS: group}, read("accepted.json"))
+    wrong += [f"{t} isn't a judged company" for t in rescored if t not in cases or t not in panel["companies"]]
     # The advisors read the ranking, so it has to be the one on the site.
     wrong += [f"{t}: the scores or verdict in {folder} aren't the published ones" for t in sorted({*cases, *panel["companies"]})
-              if t not in cases or t not in panel["companies"] or any(cases[t][k] != panel["companies"][t][k] for k in ("scores", "verdict"))]
+              if t not in rescored and (t not in cases or t not in panel["companies"] or any(cases[t][k] != panel["companies"][t][k] for k in ("scores", "verdict")))]
     if wrong:
         sys.exit("\n".join(wrong))
     said = dated(group["said"], panel["advisors"], today())
     changed = [a["name"] for a in said if a not in panel["advisors"]]
     for t in notes:
         panel["companies"][t]["note"] = prints[t]
+    if rescored:
+        for t in rescored:
+            panel["companies"][t] = {**entry(t, cases[t], manager, site_notes), "judged": today()}
+            print(f"{t:6}{cases[t]['was']} to {cases[t]['average']}  {cases[t]['scores']}")
+        record = track_record()
+        record["rescored"] = [r for r in record["rescored"] if r["judged"] != today()] + [{"judged": today(), "scores": {t: cases[t]["average"] for t in rescored}}]
+        save_record(record)
     path.write_text(json.dumps({**panel, "advisors": said}, indent=1, ensure_ascii=False) + "\n")
     print("Advisors changed:", ", ".join(changed) or "none", "\nNotes changed:", " ".join(notes) or "none")
     print("Notes the manager hasn't checked:", " ".join(u.mark_unchecked()) or "none")
@@ -499,16 +532,14 @@ def publish(folder):
     if wrong := group["wrong"] + uncleared(manager, {**cases, ADVISORS: group}, accepted):
         sys.exit("\n".join(wrong))
     data, notes = u.site_file("fundamentals"), u.site_file("notes")
-    record = log(rounds(), today(), {t: c["average"] for t, c in cases.items()}, {c["ticker"]: c["score"] for c in data["companies"] if c["ticker"] in cases},
+    record = track_record()
+    record["rounds"] = log(record["rounds"], today(), {t: c["average"] for t, c in cases.items()}, {c["ticker"]: c["score"] for c in data["companies"] if c["ticker"] in cases},
                  [t["ticker"] for t in data["top"]], read("prices.json"))
-    out = {t: {"quarterEnd": c["filed"]["quarterEnd"], "verdict": c["verdict"], "scores": c["scores"], "said": [s for _, s in c["said"]],
-               "split": manager[t]["split"] if split(c["scores"]) else None, "was": c["was"], "why": c["why"],
-               "note": u.fingerprint(notes[t]) if t in notes else None}
-           for t, c in cases.items()}
+    out = {t: entry(t, c, manager, notes) for t, c in cases.items()}
     (ROOT / "site/data/panel.json").write_text(json.dumps({
         "judged": today(),
         "judges": [{k: p[k] for k in ("name", "asks")} for p in people], "manager": True, "advisors": group["said"], "companies": out}, indent=1, ensure_ascii=False) + "\n")
-    RECORD.write_text('{\n "rounds": [\n' + ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in record) + "\n ]\n}\n")
+    save_record(record)
     for t, c in sorted(cases.items(), key=lambda x: -statistics.mean(x[1]["scores"])):
         print(f"{t:6}{c['average']:.1f}  {c['scores']}")
     print("Notes the manager hasn't checked:", " ".join(u.mark_unchecked()) or "none")
@@ -521,7 +552,9 @@ def publish(folder):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["tracked"]:
-        sys.exit(print("SPY", *tracked(rounds())))
+        sys.exit(print("SPY", *tracked(track_record()["rounds"])))
+    if len(sys.argv) > 3 and sys.argv[1] == "rescore":
+        sys.exit(correct(pathlib.Path(sys.argv[2]), sys.argv[3:]))
     if len(sys.argv) != 3 or sys.argv[1] not in ("evidence", "facts", "review", "correct", "publish"):
         sys.exit(__doc__)
     {"evidence": evidence, "facts": write_facts, "review": review, "correct": correct, "publish": publish}[sys.argv[1]](pathlib.Path(sys.argv[2]))

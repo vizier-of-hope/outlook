@@ -144,7 +144,7 @@
     const p = panel.companies[c.ticker];
     if (!p) return [];
     return [h("h3", {}, "What each judge said"),
-      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(panel.judged)}. Scores are out of 5 and are opinions, not forecasts.${panel.manager ? ` A separate AI manager checked the verdicts${panel.unchecked.has(c.ticker) ? "" : " and the note above"}, but doesn't score.` : ""}`),
+      h("p", { class: "from" }, `${panel.judges.length} AI judges, ${date(p.judged || panel.judged)}. Scores are out of 5 and are opinions, not forecasts.${panel.manager ? ` A separate AI manager checked the verdicts${panel.unchecked.has(c.ticker) ? "" : " and the note above"}, but doesn't score.` : ""}`),
       p.split && h("p", { class: "split" }, h("strong", {}, "Why they disagree: "), p.split),
       h("ul", { class: "judges" }, panel.judges.map((j, i) => h("li", {},
         h("b", { "aria-label": `${p.scores[i]} of 5` }, String(p.scores[i])),
@@ -462,7 +462,8 @@
       seen.add(t);
       calls.push({ s, top: r.top.includes(t), gain: (last.prices[t] / r.prices[t] - 1) * 100, fund: (last.fund / r.fund - 1) * 100 });
     }
-    const since = `Started ${date(start.judged)} with ${n} companies, at closing prices from ${short(start.priced)}.`;
+    const again = (record.rescored || []).flatMap((r) => Object.keys(r.scores)).length;
+    const since = `Started ${date(start.judged)} with ${n} companies, at closing prices from ${short(start.priced)}.${again ? ` ${again} were scored again between reviews after corrections, but their first scores are the ones tested here.` : ""}`;
     if (!calls.length) {
       box.append(h("p", {}, `${since} The first results come with the next review, in about two weeks.`));
       return;
@@ -564,9 +565,10 @@
       h("strong", {}, c.name), h("span", { class: "big" }, `${mean(panel.companies[c.ticker].scores).toFixed(1)} of 5`), h("span", {}, `from the panel. Sales ${pct(c.growth)}`))));
 
     const SHOWN = 10, verdictRow = (c, rank) => row(c, notes[c.ticker], panel, open, { rank, line: panel.companies[c.ticker]?.verdict ?? c.sector });
+    const rejudged = Object.values(panel.companies).map((p) => p.judged).filter(Boolean).sort().pop(), again = best.filter((c) => panel.companies[c.ticker].judged).length;
     const high = best.filter((c) => mean(panel.companies[c.ticker].scores) >= 4).length;
     $("#bestintro").textContent =
-      `${best.length} of the fastest growers, ranked by ${panel.judges.length} AI judges who weigh the business, its finances, the share price and the risks. Judged ${date(panel.judged)}. ${high ? `Only ${high} scored 4 or more out of 5.` : "None scored 4 or more out of 5."} All the judges are the same kind of AI, so treat this as one opinion, not a forecast.`;
+      `${best.length} of the fastest growers, ranked by ${panel.judges.length} AI judges who weigh the business, its finances, the share price and the risks. Judged ${date(panel.judged)}${again ? `, and ${again} of them again on ${short(rejudged)} after corrections` : ""}. ${high ? `Only ${high} scored 4 or more out of 5.` : "None scored 4 or more out of 5."} All the judges are the same kind of AI, so treat this as one opinion, not a forecast.`;
     $("#bestlist").append(rowHeads("Company", "Panel", "Sales growth", "Price to sales"), ...best.slice(0, SHOWN).map((c, i) => verdictRow(c, i + 1)));
     $("#bestmore").textContent = `Show all ${best.length}`;
     $("#bestmore").hidden = best.length <= SHOWN;

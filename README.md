@@ -109,6 +109,13 @@ its own answer. Run `review` and have the manager check what changed, then run
 `python3 scripts/panel.py correct DIR` instead of `publish`. It changes only the notes and
 advisors. The scores and the track record stay as they are.
 
+If a correction could change what the judges think, have all seven score those companies again.
+Run `evidence` in a new folder, copy only those companies' entries into the working copy, and
+send every judge the same message without suggesting a score. Update their entries in
+`judge1.json` to `judge7.json`, `verdicts.json` and `why.json`, and have the manager check them.
+Then run `python3 scripts/panel.py rescore DIR TICKER TICKER`, naming those companies. The page
+shows the new scores with their date. The track record keeps testing the first ones.
+
 You can still edit a note at any time. Until the manager has checked it, the company's details
 say so. The same goes for notes on companies outside the panel.
 
