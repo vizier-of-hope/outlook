@@ -168,8 +168,8 @@
      "source": "https://www.bls.gov/news.release/cpi.htm"
     },
     {
-     "text": "If a new bill becomes law, fewer AI chips can be sold to China. That could also cut orders for the chips around them, from Astera Labs, SiTime and MaxLinear, whose notes don't mention China.",
-     "source": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html"
+     "text": "Congress voted in December 2026 to tighten limits on selling advanced AI chips to China. That could cut orders for the chips around them, from Astera Labs, SiTime and MaxLinear, whose notes don't mention China.",
+     "source": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
     }
    ],
    "strongest": [
@@ -187,20 +187,21 @@
    "weakest": [
     {
      "company": "CRWV",
-     "text": "About $11B of its debt is due within a year, against $4B in cash, so it depends on lenders at today's rates.",
+     "text": "From July to September, interest cost four times operating profit. It has since raised about $3B from shares and arranged more borrowing.",
      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
     },
     {
      "company": "ALGT",
-     "text": "Last quarter its fuel cost 55% more a gallon than a year earlier, and it owes $2.9B with interest rates up.",
+     "text": "From July to September, fuel cost 55% more a gallon than a year earlier. It owed $2.9B, and interest rates have risen.",
      "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm"
     },
     {
      "company": "KMT",
-     "text": "Operations used $201M last quarter as tungsten got pricier. Its $1.6B of unsold stock can lose value if metal prices fall.",
+     "text": "Operations used $201M from July to September as tungsten got pricier. Unsold stock of $1.6B can lose value if metal prices fall.",
      "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm"
     }
-   ]
+   ],
+   "updated": "2026-12-29"
   },
   {
    "name": "Virtual family office (VFO)",

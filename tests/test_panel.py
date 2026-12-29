@@ -118,6 +118,11 @@ class Panel(unittest.TestCase):
         self.assertTrue(panel.uncleared({}, group, {}))
         self.assertTrue(panel.uncleared({"_advisors": {**ok, "checked": "old"}}, group, {}))
 
+    def test_a_corrected_advisor_gets_a_date_and_the_others_keep_theirs(self):
+        site = [{"name": "Micro", "view": "Same."}, {"name": "Macro", "view": "Old."}, {"name": "Law", "view": "Same.", "updated": "2026-12-27"}]
+        said = [{"name": "Micro", "view": "Same."}, {"name": "Macro", "view": "New."}, {"name": "Law", "view": "Same."}]
+        self.assertEqual(panel.dated(said, site, "2026-12-29"), [site[0], {**said[1], "updated": "2026-12-29"}, site[2]])
+
     def refused(self, cases, clearance, accepted=()):
         return " ".join(panel.uncleared({"AAA": clearance}, cases, dict(accepted)))
 

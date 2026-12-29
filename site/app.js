@@ -431,7 +431,7 @@
     $("#advisors").hidden = !panel.advisors?.length;
     $("#advisorsintro").textContent = `Four AI advisors each test the judges' ranking at one level, from the companies themselves out to the economy and the law. Strongest and weakest mean at that level only. They are not tips, and the advisors are AI, not licensed. They know nothing about you. Written ${date(panel.judged)}.`;
     $("#advisorlist").append(...(panel.advisors ?? []).map((a) => h("article", {},
-      h("h3", {}, `${a.level} level: ${a.covers}`), h("p", { class: "from" }, `${a.name}. ${a.asks}`), h("p", { class: "view" }, a.view),
+      h("h3", {}, `${a.level} level: ${a.covers}`), h("p", { class: "from" }, `${a.name}. ${a.asks}${a.updated ? ` Updated ${date(a.updated)}.` : ""}`), h("p", { class: "view" }, a.view),
       h("dl", {}, h("div", {}, h("dt", {}, "Strongest"), h("dd", {}, names(a.strongest))), h("div", {}, h("dt", {}, "Weakest"), h("dd", {}, names(a.weakest)))),
       h("p", {}, h("strong", {}, "What the ranking misses: "), sourced(a.challenge)),
       h("p", {}, h("strong", {}, "Ask yourself: "), a.ask),
