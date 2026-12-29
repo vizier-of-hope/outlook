@@ -1065,22 +1065,22 @@
   ]
  },
  "CRWV": {
-  "researched": "2026-12-23",
-  "read": "Demand for its AI computing is huge, and so is the borrowing that pays for it. Interest now costs four times what the business earns from operations.",
+  "researched": "2026-12-29",
+  "read": "Demand for its AI computing is huge, and so is the borrowing that pays for it. From July to September, interest cost four times what the business earned from operations.",
   "price": {
    "value": 52.27,
    "asOf": "2026-12-22",
    "source": "https://www.tradingview.com/symbols/NASDAQ-CRWV/"
   },
   "marketCap": {
-   "value": 29069000000.0,
-   "note": "shares on the latest filing, at this price",
+   "value": 31682000000.0,
+   "note": "shares on the latest filing plus the 50 million sold in December, at this price",
    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
   },
   "target": {
    "value": 112.89,
    "note": "MarketBeat average",
-   "source": "https://www.marketbeat.com/instant-alerts/price-coreweave-nasdaq-crwv-shares-down-47-whats-next-2026-12-22/"
+   "source": "https://www.marketbeat.com/instant-alerts/analyst-coreweave-nasdaq-crwv-stock-price-target-raised-at-cantor-fitzgerald-2026-12-28/"
   },
   "for": [
    {
@@ -1088,22 +1088,30 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "Sales rose 168% to $3.7B, and it raised its 2026 forecast to between $13.0B and $13.3B.",
+    "text": "Sales rose 168% to $3.7B from July to September, and it raised its 2026 forecast to between $13.0B and $13.3B.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+   },
+   {
+    "text": "In December it raised about $3B by selling new shares and rights to shares. That adds cash, but also means about 9% more shares.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm"
    }
   ],
   "against": [
    {
-    "text": "Interest cost $846M in the quarter, against $207M of operating profit. It lost $709M.",
+    "text": "Interest cost $846M from July to September, against $207M of operating profit. It lost $709M.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "It owes about $47.5B, more than its $29.1B value. About $10.6B is due within a year, against $4.1B in cash.",
+    "text": "On September 30 it owed about $47.5B, more than its $31.7B value. About $10.6B was due within a year, against $4.1B in cash.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "It spent $23.6B on equipment and buildings in nine months, against $5.6B from operations. Two customers make up 54% of sales.",
+    "text": "In December it arranged to borrow up to $4.3B more, mainly to buy equipment for one customer's contract.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+   },
+   {
+    "text": "It spent $23.6B on equipment and buildings in the nine months to September, against $5.6B from operations. Two customers make up 54% of sales.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
    }
   ]

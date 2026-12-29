@@ -103,10 +103,11 @@ and the brief they all get.
    links, prices, targets, scores or filed figures. If the manager couldn't confirm a claim,
    drop it, or say in `DIR/accepted.json` why it stays.
 
-To correct an advisor between reviews, for example because a law has changed, update
-`config/levels.json`, have that advisor rewrite its own answer in a copy of the last `DIR`, and
-have the manager check it. Then run `python3 scripts/panel.py advisors DIR` instead of `publish`.
-It changes only the advisors and shows the date. The scores and the track record stay as they are.
+To correct something between reviews, work in a copy of the last `DIR`. For a note, edit
+`site/data/notes.json`. For an advisor, update `config/levels.json` and have that advisor rewrite
+its own answer. Run `review` and have the manager check what changed, then run
+`python3 scripts/panel.py correct DIR` instead of `publish`. It changes only the notes and
+advisors. The scores and the track record stay as they are.
 
 You can still edit a note at any time. Until the manager has checked it, the company's details
 say so. The same goes for notes on companies outside the panel.

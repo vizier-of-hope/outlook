@@ -11,7 +11,7 @@
   python scripts/panel.py review DIR     write DIR/review.json: everything the manager has to check
   (a separate AI manager checks it, using "manager" in config/judges.json, and writes DIR/manager.json)
   python scripts/panel.py publish DIR    check them, and write site/data/panel.json
-  python scripts/panel.py advisors DIR   publish only the advisors, to correct one between reviews. The manager has to
+  python scripts/panel.py correct DIR    publish corrections to advisors and notes between reviews. The manager has to
                                          clear them first. Scores, verdicts and the track record stay as they are.
 
 `review` needs, in DIR:
@@ -467,12 +467,14 @@ def dated(said, published, day):
     return [old[a["name"]] if same(a) else {**a, "updated": day} for a in said]
 
 
-def publish_advisors(folder):
+def correct(folder):
     path = ROOT / "site/data/panel.json"
     panel, cases = json.loads(path.read_text()), gather(folder)[2]
     group = advice(folder, cases)
     read = lambda f: json.loads((folder / f).read_text()) if (folder / f).exists() else {}
-    wrong = group["wrong"] + uncleared(read("manager.json"), {ADVISORS: group}, read("accepted.json"))
+    prints = {t: u.fingerprint(n) for t, n in u.site_file("notes").items()}
+    notes = [t for t, c in panel["companies"].items() if t in cases and t in prints and prints[t] != c["note"]]
+    wrong = group["wrong"] + uncleared(read("manager.json"), {**{t: cases[t] for t in notes}, ADVISORS: group}, read("accepted.json"))
     # The advisors read the ranking, so it has to be the one on the site.
     wrong += [f"{t}: the scores or verdict in {folder} aren't the published ones" for t in sorted({*cases, *panel["companies"]})
               if t not in cases or t not in panel["companies"] or any(cases[t][k] != panel["companies"][t][k] for k in ("scores", "verdict"))]
@@ -480,8 +482,11 @@ def publish_advisors(folder):
         sys.exit("\n".join(wrong))
     said = dated(group["said"], panel["advisors"], today())
     changed = [a["name"] for a in said if a not in panel["advisors"]]
+    for t in notes:
+        panel["companies"][t]["note"] = prints[t]
     path.write_text(json.dumps({**panel, "advisors": said}, indent=1, ensure_ascii=False) + "\n")
-    print("Advisors changed:", ", ".join(changed) or "none")
+    print("Advisors changed:", ", ".join(changed) or "none", "\nNotes changed:", " ".join(notes) or "none")
+    print("Notes the manager hasn't checked:", " ".join(u.mark_unchecked()) or "none")
 
 
 def publish(folder):
@@ -517,6 +522,6 @@ def publish(folder):
 if __name__ == "__main__":
     if sys.argv[1:] == ["tracked"]:
         sys.exit(print("SPY", *tracked(rounds())))
-    if len(sys.argv) != 3 or sys.argv[1] not in ("evidence", "facts", "review", "advisors", "publish"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("evidence", "facts", "review", "correct", "publish"):
         sys.exit(__doc__)
-    {"evidence": evidence, "facts": write_facts, "review": review, "advisors": publish_advisors, "publish": publish}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {"evidence": evidence, "facts": write_facts, "review": review, "correct": correct, "publish": publish}[sys.argv[1]](pathlib.Path(sys.argv[2]))
