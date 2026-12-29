@@ -91,7 +91,7 @@
    "level": "Technical",
    "covers": "the share prices",
    "asks": "What are the share prices doing, and could you live with it?",
-   "view": "Nineteen of 27 share prices are at least a fifth below their 12-month highs, including six of the nine the panel scored 3 or more.",
+   "view": "Nineteen of 27 share prices are at least a fifth below their 12-month highs, including five of the eight the panel scored 3 or more.",
    "ask": "If shares I owned halved, as seven of these have from their 12-month highs, what would I struggle to pay for next year?",
    "challenge": {
     "company": "ALAB",
@@ -114,7 +114,7 @@
    "strongest": [
     {
      "company": "BBIO",
-     "text": "5% below its 12-month high despite scoring 2.3, with the narrowest range of the 27: the high about 1.5 times the low.",
+     "text": "5% below its 12-month high despite scoring 2.1, with the narrowest range of the 27: the high about 1.5 times the low.",
      "source": "https://www.marketbeat.com/instant-alerts/analyst-bridgebio-pharma-nasdaq-bbio-earns-buy-rating-from-hc-wainwright-2026-12-21/"
     },
     {
@@ -144,7 +144,8 @@
      "text": "62% below its 12-month high and 38% below its 200-day average. The panel's lowest score, 1, points the same way.",
      "source": "https://www.defenseworld.net/2026/12/20/coreweave-inc-crwv-holdings-reduced-by-cresset-asset-management-llc.html"
     }
-   ]
+   ],
+   "updated": "2026-12-29"
   },
   {
    "name": "Wealth manager",
@@ -291,36 +292,37 @@
   },
   "BBIO": {
    "quarterEnd": "2026-09-30",
-   "verdict": "A successful heart drug and a new approval. But a one-off payment flattered last quarter, and it carries heavy losses and debt.",
+   "verdict": "A successful heart drug and a new approval. But a one-off payment flattered last quarter, losses are heavy, and lenders and preferred shareholders come before ordinary ones.",
    "scores": [
     2,
     2,
     2,
     2,
-    3,
+    2,
     3,
     2
    ],
    "said": [
-    "Attruby is a real success, but its growth is slowing, losses continue and debts are heavy, while the price already assumes much more success.",
-    "Its heart drug is a real success, but the price already assumes years of strong growth while sales gains slow, cash flows out and debts are large.",
-    "Its heart drug is a real success, but debts are far larger than its cash, it still loses money, and the price is about 18 times yearly sales.",
-    "The heart drug is real, but the latest jump was a one-off payment, underlying growth is slowing, and debts are large. The newer drugs have to deliver.",
-    "Its heart drug is a real success and a second drug was just approved, but growth is slowing, it still loses money and it owes far more than it has.",
-    "A successful heart drug plus a new approval beats what most drug makers achieve, but heavy debt and a full price leave little cushion if the heart drug keeps slowing.",
-    "Heart drug sales are real and growing on their own, but a $75M one-off payment helped last quarter, and it still lost $373M in nine months with heavy debt."
+    "Attruby is a real success, but its growth is slowing, losses continue, and lenders and preferred shareholders come first, while the price already assumes much more success.",
+    "Its heart drug is a real success, but the price assumes years of strong growth while sales gains slow, cash flows out, and lenders and preferred shareholders rank first.",
+    "Its heart drug is a real success, but it owes far more than it holds, still loses money, and relied on $934M from new preferred shares this year.",
+    "The heart drug is real, but the latest jump was a one-off payment, its growth is slowing, and about $4.3B of obligations comes ahead of ordinary shareholders.",
+    "Its heart drug is a real success, but growth is slowing, it still loses money, the price is high, and over $4B of claims rank ahead of ordinary shares.",
+    "Two approved drugs put it past the stage where most drug makers fail, but lenders and preferred shareholders come first, and the price needs its heart drug to keep growing.",
+    "Heart drug sales are growing fast, but it still lost $373M in nine months, and lenders, royalty holders and new preferred shareholders all come before ordinary ones."
    ],
    "split": null,
-   "was": null,
+   "was": 2.3,
    "why": null,
-   "note": "a926dfbf"
+   "note": "a6c69435",
+   "judged": "2026-12-29"
   },
   "BKSY": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Its newer satellites are winning business. But it still loses money over the year, and last quarter's profit was an accounting gain.",
+   "verdict": "Its newer satellites are winning business. But it still loses money over the year, last quarter's profit was an accounting gain, and it leans on selling new shares.",
    "scores": [
     2,
-    3,
+    2,
     2,
     2,
     2,
@@ -328,18 +330,19 @@
     2
    ],
    "said": [
-    "Its main satellite image business has doubled, but total sales swing sharply, waiting orders slipped, and it has yet to show lasting profit.",
-    "Its main business has doubled and it has just reached breakeven, but sales are lumpy, waiting orders slipped, and nearly 6 times sales isn't cheap for that.",
-    "Demand is improving, but sales jump around, it barely breaks even in its best quarter, and its debt is slightly larger than its cash.",
-    "Its main business did double, but its best quarter barely broke even, orders are shrinking, and sales swing widely. It still has plenty to prove.",
-    "Its main business doubled, but total sales are uneven, nine months brought a loss and waiting orders shrank, so a growth score of 100 flatters it.",
-    "Its newer satellites are working and image sales have doubled, but lumpy contracts, a shrinking order book and debt slightly above its cash keep this evenly balanced.",
-    "The core image business has grown by itself, but last quarter's profit came from an accounting gain, and it lost $25.9M on operations over nine months."
+    "Its main satellite image business has doubled, but total sales swing sharply, waiting orders slipped, and it has needed new shares while still losing money this year.",
+    "Its main business has doubled, but it has managed just one breakeven quarter, waiting orders have slipped, and it has relied on selling new shares for cash.",
+    "Demand is improving, but it lost $25.9M on operations in nine months, owes slightly more than it holds, and leaned on a $165M share sale this year.",
+    "Its main business doubled, but orders are shrinking, it barely broke even in its best quarter in two years, and new shares paid for most of its cash.",
+    "Its main business doubled, but sales are uneven, it lost money over nine months, waiting orders shrank, and much of its cash came from selling new shares.",
+    "Its newer satellites work and image sales have doubled, but satellites wear out, orders are slipping, and it sold $165M of new shares this year.",
+    "The core image business doubled, but last quarter's profit came from an accounting gain, operations lost $25.9M over nine months, and it sold $165M of new shares."
    ],
    "split": null,
-   "was": null,
+   "was": 2.3,
    "why": null,
-   "note": "a1ab90b2"
+   "note": "52f010dc",
+   "judged": "2026-12-29"
   },
   "ETON": {
    "quarterEnd": "2026-09-30",
@@ -369,7 +372,7 @@
   },
   "LUNR": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Nearly all its growth came from buying a satellite maker, while its own business barely grew and losses widened.",
+   "verdict": "Nearly all its growth came from buying a satellite maker, while its own business barely grew, losses widened, and it raised cash by selling new shares.",
    "scores": [
     2,
     2,
@@ -380,18 +383,19 @@
     2
    ],
    "said": [
-    "It bought most of its size; the original business barely grew and losses have doubled in dollars, though it has plenty of orders and a modest price.",
-    "The price is low compared with sales, but nearly all the growth was bought, the operating loss has more than doubled, and it still uses more cash than it makes.",
-    "Buying a satellite maker made it far bigger but not sounder: its operating loss more than doubled and it still uses more cash than it brings in.",
-    "The skeptic wins on growth: nearly all of it was bought, while operating losses more than doubled. A large order book and low price offer some balance.",
-    "Nearly all its growth was bought and its losses grew too, so despite a big order book and a lower price, the combined company is still unproven.",
-    "Moon missions depend on few contracts and risky launches, and its original business barely grew while losses more than doubled, so the big purchase must now prove itself.",
-    "Nearly all the growth was bought: the original business grew about 3%. Losses widened and cash is still going out, though the order book is large."
+    "It bought most of its size, partly by selling many new shares; the original business barely grew and losses have doubled, though it has plenty of orders.",
+    "The price is low compared with sales, but most growth was bought, the operating loss has more than doubled, and new shares, not the business, have supplied the cash.",
+    "Buying a satellite maker made it far bigger but not sounder: its operating loss more than doubled, and it leaned on selling $499M of new shares.",
+    "Nearly all the growth was bought, with help from new shares, and operating losses more than doubled. A big order book and low price offer some balance.",
+    "Nearly all its growth was bought, its losses grew, and it raised $499M from new shares, so despite $1.87B of waiting orders the combined company is still unproven.",
+    "Moon missions rest on few contracts and risky launches, its original business barely grew, losses more than doubled, and it has paid its way by selling new shares.",
+    "Nearly all the growth was bought: other sales grew about 3%, the operating loss more than doubled, and it sold $499M of new shares this year."
    ],
    "split": null,
-   "was": null,
+   "was": 2,
    "why": null,
-   "note": "59ecad17"
+   "note": "59ecad17",
+   "judged": "2026-12-29"
   },
   "SPCX": {
    "quarterEnd": "2026-09-30",
@@ -417,7 +421,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "8786d679"
+   "note": "3e033fc4"
   },
   "DCTH": {
    "quarterEnd": "2026-09-30",
@@ -499,7 +503,7 @@
   },
   "INSW": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Very profitable, with modest debt. But shipping rates are doing the work, and they rarely stay this high.",
+   "verdict": "Very profitable, with modest debt. But shipping rates are doing the work, they rarely stay this high, and it's adding ships while they do.",
    "scores": [
     3,
     3,
@@ -510,18 +514,19 @@
     3
    ],
    "said": [
-    "A lightly indebted tanker owner making very large profits, at a low price for them, but it can't control the daily ship rates behind those profits.",
-    "A soundly financed tanker owner that looks cheap on today's very high ship rates, but not on what it earned at last year's rates.",
-    "It has modest debt, very large cash flow and a fair price, but profits rest on ship rates that can fall as fast as they rose.",
-    "Growth came from very high ship rates, not a bigger business. Strong cash and modest debt make it sturdy, but these profits could shrink quickly.",
-    "Profit is at a record and the price is modest beside it, but it all rests on ship rates it can't control, and growth has levelled off.",
-    "Tanker rates always come back down from peaks like this, but it owns ships with resale value and has kept debt low, so it should cope with a fall.",
-    "Mostly clean accounts, with tiny stock pay and bills rising in line with sales. But profit includes a ship-sale gain and rests on shipping rates that can fall quickly."
+    "A tanker owner making very large profits at a low price for them, with modest debt, but daily ship rates drive those profits and it is adding ships.",
+    "A soundly financed tanker owner that looks cheap on today's very high ship rates, but not on last year's, and it's adding ships while rates are high.",
+    "Modest debt, very strong cash flow and a fair price outweigh a new ship order and the risk that tanker rates fall as fast as they rose.",
+    "Its profits come from very high ship rates, and it is adding ships while rates are high. Strong cash and a modest price for those profits keep it balanced.",
+    "Profit is at a record and the price is modest beside it, but it all rests on ship rates it can't control, and it's adding ships while rates are high.",
+    "Tanker rates always come back down, and buying more ships near a peak is this industry's classic mistake, but its debt is modest and its ships keep resale value.",
+    "Profit is large and stock pay tiny, but profit includes a ship-sale gain and rests on shipping rates that can fall quickly, while it takes on more ships and debt."
    ],
    "split": null,
-   "was": null,
+   "was": 3.1,
    "why": null,
-   "note": "84498616"
+   "note": "b806e6f0",
+   "judged": "2026-12-29"
   },
   "AMBQ": {
    "quarterEnd": "2026-09-30",
@@ -551,29 +556,30 @@
   },
   "VSEC": {
    "quarterEnd": "2026-09-30",
-   "verdict": "A steady, profitable trade in aircraft parts. But most of the growth was bought, with a lot of new debt and new shares.",
+   "verdict": "A steady, profitable trade in aircraft parts. But most of the growth was bought, with a lot of new debt and new shares, and little of the profit has arrived as cash.",
    "scores": [
     3,
     3,
     3,
+    2,
     3,
     3,
-    3,
-    3
+    2
    ],
    "said": [
-    "A solid, profitable aircraft parts and repair business with healthy growth of its own, but it is paying for size with heavy debt and many new shares.",
-    "A sound aircraft parts business growing about 17% on its own, but the price is full given heavy new debt and almost no spare cash so far.",
-    "It's a real, profitable aircraft parts business, but it was enlarged with borrowed money and new shares, and little of its profit has become cash.",
-    "Most of the headline growth was bought, but the business underneath is profitable and growing about 17%. The price leaves limited room for the purchases to disappoint.",
-    "A profitable aircraft parts business with decent growth of its own at a fair price, but most of its headline growth was bought and debt has more than tripled.",
-    "Aircraft need repairs in good times and bad, and its own growth is healthy, but it has bought a lot quickly and little profit has become cash.",
-    "It is profitable and its own growth is decent. But most growth was bought, debt has more than tripled, and little of the profit has arrived as cash."
+    "A profitable aircraft parts and repair business growing about 17% by itself, but heavy debt, more shares to come and little cash coming in hold it back.",
+    "A sound aircraft parts business growing about 17% without purchases, but the price is full once promised new shares, heavy debt and almost no spare cash are counted.",
+    "It's a real, profitable aircraft parts business growing about 17% without purchases, but little profit has become cash, debt has tripled, and more new shares are coming.",
+    "Most growth was bought with debt and new shares, and little of the profit has become cash. Healthy growth of about 17% without purchases doesn't outweigh that at this price.",
+    "A profitable aircraft parts business with decent growth of its own, but most of its headline growth was bought with new debt and new shares, and more shares are coming.",
+    "Aircraft need repairs in good times and bad, and its own growth is healthy, but it buys companies quickly, little profit becomes cash, and more shares are coming.",
+    "Own growth of about 17% is decent, but most growth was bought, little profit has arrived as cash, debt has more than tripled, and more shares are coming."
    ],
    "split": null,
-   "was": null,
+   "was": 3,
    "why": null,
-   "note": "82bb999b"
+   "note": "2f4a669d",
+   "judged": "2026-12-29"
   },
   "CORT": {
    "quarterEnd": "2026-09-30",
@@ -822,18 +828,19 @@
     2
    ],
    "said": [
-    "Two airlines now joined and growing about 18% together, but profit is thin, debt exceeds the value of the shares and fuel costs are out of its control.",
-    "The price looks low only if hoped-for 2027 profits arrive, and high fuel costs, $2.9B of debt and a big merger all stand in the way.",
-    "An airline with thin profit, rising fuel costs and $2.9B of debt would struggle in two bad years, even though the shares look cheap against sales.",
-    "Most growth came from buying Sun Country, fuel costs have jumped, debt is heavy and the latest quarter lost money. The hoped-for profit still has to arrive.",
-    "The two combined airlines are growing and the price is low for their sales, but it lost money last quarter, fuel costs jumped and it owes $2.9B.",
-    "Airlines rarely control their two biggest swings, fuel and fares, and it is absorbing a rival with $2.9B of debt just as fuel costs jump.",
-    "Most growth came from buying Sun Country. Reported profit is thin, debt is heavy, and cash from operations doesn't cover spending on equipment."
+    "Two airlines now joined and growing about 18% together, with smaller losses, but profit is thin, debt exceeds the shares' value and fuel costs are out of its control.",
+    "The price looks low only if hoped-for 2027 profits arrive, and high fuel costs, $2.9B of debt that has since grown and a big merger stand in the way.",
+    "An airline with thin profit, dearer fuel and over $3B of debt would struggle in two bad years, even though the shares look cheap against sales.",
+    "Most growth came from buying Sun Country. Losses are narrowing, but fuel costs have jumped, debt keeps rising and the hoped-for 2027 profit still has to arrive.",
+    "The two combined airlines are growing and last quarter's loss narrowed, but profit is thin, fuel costs jumped, and it owed $2.9B before borrowing more in October.",
+    "Airlines rarely control fuel or fares, and it is absorbing another airline with about $3B of debt, though losses have narrowed and cheaper fuel would help quickly.",
+    "Most growth came from buying Sun Country, reported profit is thin, and operations don't cover equipment spending, so its heavy debt is still rising."
    ],
    "split": null,
-   "was": null,
+   "was": 2,
    "why": null,
-   "note": "069dedbc"
+   "note": "a734aa90",
+   "judged": "2026-12-29"
   },
   "GRNT": {
    "quarterEnd": "2026-09-30",
@@ -885,33 +892,34 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "eadc5863"
+   "note": "30a02a14"
   },
   "SEI": {
    "quarterEnd": "2026-09-30",
    "verdict": "It sells power that data centers need now, on long contracts. But it bought most of last quarter's growth, mainly with new shares, borrows heavily, and leans on one customer.",
    "scores": [
-    3,
     2,
     2,
     2,
-    3,
+    2,
+    2,
     3,
     2
    ],
    "said": [
-    "Long power contracts and real profits give it staying power, but most of its recent growth was bought, spending is heavy and one customer seems to dominate.",
-    "Long contracts and real profits are attractive, but spending far beyond its own cash, heavy debt and reliance on one customer leave a lot that must go right.",
-    "Long contracts and real profit are attractive, but it spends almost three times what its operations bring in, owes $2.6B, and appears to lean on one customer.",
-    "Long contracts and real profits are genuine strengths. But most of the latest growth appears bought, one customer dominates, and spending needs heavy borrowing.",
-    "It is profitable, with long contracts and strong demand for its power, but it borrows heavily to grow and one customer may bring in over half its sales.",
-    "Data centers need power sooner than the grid can supply it, and long contracts help, but one dominant customer and heavy borrowing for equipment are serious weak spots.",
-    "It earns a profit and good cash, but much of last quarter's jump may have been bought. Spending is about three times the cash coming in, and one customer dominates."
+    "Long power contracts and real profits are genuine strengths, but most recent growth was bought, debt is climbing fast and it seems to lean on one customer.",
+    "Long contracts and real profits are attractive, but most of the latest growth was bought, borrowing is climbing fast, and it appears to lean heavily on one customer.",
+    "It's profitable with long contracts, but it spends almost three times what operations bring in, keeps borrowing to do it, and appears to lean on one customer.",
+    "Its long contracts and profits are real, but most of the latest growth was bought, and it is borrowing billions to expand while leaning on one customer.",
+    "It is profitable with long contracts, but most recent growth was bought, one customer may bring in over half its sales, and it keeps borrowing heavily to expand.",
+    "Data centers want power before the grid can supply it, and long contracts help, but it is borrowing heavily to build and appears to lean on one customer.",
+    "It earns a profit and has long contracts, but most recent growth was bought, and equipment spending is about three times the cash coming in, with heavy borrowing."
    ],
    "split": null,
-   "was": null,
+   "was": 2.4,
    "why": null,
-   "note": "c6aca436"
+   "note": "d8489c48",
+   "judged": "2026-12-29"
   },
   "KMT": {
    "quarterEnd": "2026-09-30",
@@ -978,18 +986,19 @@
     2
    ],
    "said": [
-    "Dependable growth of its own and plenty of cash make it a promising business, but it still loses a lot and costs 19.1 times sales.",
-    "Steady growth and plenty of cash, but about 19 times sales is a lot for a company that lost $130.2M and expects growth near 21%.",
-    "It has years of cash and steady growth, but it lost $130M last year and the price, about 19 times yearly sales, already assumes much better.",
-    "Its growth is genuine and losses are narrowing, but at about 19 times yearly sales the price already pays for far more than its forecast promises.",
+    "Dependable growth of its own and plenty of cash make it a promising business, but it still loses a lot and costs 18.7 times sales.",
+    "Growth is picking up and cash is ample after selling shares, but nearly 19 times sales is a lot for a company that lost $130.2M and expects slower growth.",
+    "It has years of cash after selling $425M of new shares, but it lost $130M last year and its price, about 19 times sales, assumes much better.",
+    "Its growth is genuine, but it still loses heavily, new shares supplied most of its cash, and the price is about 19 times yearly sales.",
     "Growth is steady and it has plenty of cash, but it lost $130.2M last year and costs about 19 times yearly sales, a lot for 22% growth.",
     "Supplying custom DNA to labs and drug makers avoids betting on any one drug, but research budgets swing, losses are large and the price is steep for 22% growth.",
-    "Growth is steady and cash is ample, but it still lost $130M last year, unsold stock grew faster than sales, and the price is steep for 22% growth."
+    "Growth is steady and cash is ample, but that cash came largely from selling new shares, losses remain big, and the price is steep for 22% growth."
    ],
    "split": null,
-   "was": null,
+   "was": 2,
    "why": null,
-   "note": "cf1ec6f1"
+   "note": "cf1ec6f1",
+   "judged": "2026-12-29"
   },
   "QNT": {
    "quarterEnd": "2026-09-30",

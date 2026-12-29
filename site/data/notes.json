@@ -237,7 +237,12 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/R53.htm"
    },
    {
-    "text": "It spent $1.38B on equipment in nine months, against $478M from operations. It owed about $2.6B on September 30, and sold $1.25B more notes at 7% the next day, for growth and general company needs.",
+    "text": "It has issued about 10.7M new shares this year to buy other companies. It had 17% more shares on September 30 than at the start of the year.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/R5.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/R11.htm"
+   },
+   {
+    "text": "It spent $1.38B on equipment in nine months, against $478M from operations. It owed about $2.6B on September 30. The next day it sold $1.25B more notes at 7%, for growth and general company needs, which would make about $3.85B.",
     "source": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/sei-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1697500/000119312526410682/d567251d8k.htm"
    },
@@ -404,7 +409,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
    },
    {
-    "text": "In July it also raised $934M from preferred shares, which rank ahead of ordinary ones. They pay 7% a year to start with, and can turn into ordinary shares at $137.79 each.",
+    "text": "That cash includes $934M raised in July from preferred shares, which rank ahead of ordinary ones. They pay 7% a year to start with, and can turn into ordinary shares at $137.79 each.",
     "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1743881/000114036126027445/ef20077282_ex99-1.htm"
    }
@@ -434,7 +439,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
    },
    {
-    "text": "It now expects 2026 sales of $140M to $150M. To reach even the low end, it needs its best quarter in two years.",
+    "text": "It now expects 2026 sales of $140M to $150M, up from $106.6M in 2025. To reach even the low end, it needs to repeat its best quarter in two years.",
     "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results"
    }
   ],
@@ -536,6 +541,11 @@
     "text": "In December it agreed to lease up to $51.3B of AI equipment, on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+   },
+   {
+    "text": "Much of its cash came from selling shares: it raised $85.7B when it listed in June. In August it also bought Cursor, an AI coding company, with new shares worth about $42.5B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R7.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
    },
    {
     "text": "Over nine months it still lost $413M overall.",
@@ -675,7 +685,7 @@
   },
   "marketCap": {
    "value": 5589000000.0,
-   "note": "51.2M shares on the latest 10-Q, plus about 1M more for buying Bruton",
+   "note": "51.2M shares on November 3, including 1.6M for Bruton, plus about 1M more for it since",
    "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123397/tm2629054d1_s3asr.htm"
   },
   "target": {
@@ -689,7 +699,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
    },
    {
-    "text": "On September 30 it had about $700M of debt, against $454M in cash and more it can borrow if needed. Bruton, bought since, had about $170M of debt.",
+    "text": "Its debt is modest for the cash it makes. It owed about $700M on September 30, plus about $170M with Bruton, against $798M from operations in 12 months and $454M in cash.",
     "source": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926123058/tm2629068d1_ex99-1.htm"
    }
   ],
@@ -758,7 +768,7 @@
   },
   "marketCap": {
    "value": 5823000000.0,
-   "note": "28.1M shares on the latest 10-Q, plus 1.4M that a seller can swap into",
+   "note": "28.1M shares on the latest 10-Q, plus 1.4M that a seller can swap into. The units below aren't counted",
    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000076/vsec-20260930.htm"
   },
   "target": {
@@ -793,6 +803,10 @@
     "text": "More shares are coming. $445M of units turn into 2.0M to 2.4M by February 2029, and a $238M stake given to one seller turns into 1.4M by May 2029. Together that's up to 14% more shares.",
     "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000076/vsec-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000076/R10.htm"
+   },
+   {
+    "text": "Little of its profit has arrived as cash. It reported $104.8M of profit in nine months, but operations brought in only $21.3M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000076/vsec-20260930.htm"
    }
   ]
  },
@@ -1188,6 +1202,11 @@
     "text": "It owed $2.9B on September 30, and in October borrowed about $178M more, partly for new aircraft. It lost $15.2M in the quarter, less than the $43.6M it lost a year earlier.",
     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000062/a2026q38-kex991.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000053/algt-20261013.htm"
+   },
+   {
+    "text": "It paid for Sun Country mostly with 8.6M new shares, worth $669M. That added 47% to its share count.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/R6.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1743907/000119312526009916/d20291d425.htm"
    }
   ]
  },
@@ -1270,6 +1289,11 @@
    {
     "text": "Operations brought in $10.3M in nine months, down from $102.9M. After spending on software and courses, it used $25.0M.",
     "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm"
+   },
+   {
+    "text": "It paid for Udemy with 117.6M new shares in May, which added 70% to its share count. By September 30 it had also bought back 34.6M shares for $192M.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/R6.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000050/projectutopiaq1proformanar.htm"
    }
   ]
  },
