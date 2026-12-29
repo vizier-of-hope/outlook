@@ -538,13 +538,17 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
    },
    {
-    "text": "In December it agreed to lease up to $51.3B of AI equipment, on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
+    "text": "In December it agreed to lease up to $51.3B of AI equipment for about five years, at about 8.3% interest. That is on top of $38.8B of debt. It also holds $89.9B in cash and securities.",
     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
    },
    {
-    "text": "Much of its cash came from selling shares: it raised $85.7B when it listed in June. In August it also bought Cursor, an AI coding company, with new shares worth about $42.5B.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R7.htm",
+    "text": "Selling shares brought in most of its cash: $85.7B when it listed in June.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R7.htm"
+   },
+   {
+    "text": "In August it bought Cursor, an AI coding company, for about $42.5B in shares and share awards. Cursor added $608M of the quarter's $14.6B in sales, in its first seven weeks. Another $23.4B in share awards for Cursor's staff will count as a cost over time.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R29.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
    },
    {
@@ -1135,7 +1139,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "Since September 30 it has raised about $3.6B by selling shares, adding about 11% more of them. It expects to fund existing orders through 2027 with this, a customer's advance payment and, above all, loans.",
+    "text": "Since September 30 it has raised about $3.6B by selling shares. It expects to fund existing orders through 2027 with this, a customer's advance payment and, above all, loans.",
     "source": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx",
     "also": "https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/"
    }
@@ -1151,8 +1155,13 @@
     "also": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "In December it arranged to borrow up to $4.3B more, mainly to buy equipment for one customer's contract.",
+    "text": "In December it arranged to borrow up to $4.35B more, mainly to buy equipment for one customer's contract.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+   },
+   {
+    "text": "Its share sales since September 30 added about 11% more shares, so each one owns less of the company. Investors who bought in December can also buy up to 50M more at $95 each until December 2031. That would add about 8% more shares, but bring in up to $4.75B.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
    },
    {
     "text": "It spent $23.6B on equipment and buildings in the nine months to September, against $5.6B from operations. Two customers make up 54% of sales.",
@@ -1255,7 +1264,7 @@
  },
  "COUR": {
   "researched": "2026-12-23",
-  "read": "It sells online courses. Buying Udemy nearly doubled its sales, but the combined business is shrinking and losing money. It has cash and no debt, which gives it time.",
+  "read": "It sells online courses. Buying Udemy nearly doubled its sales, but the combined business is shrinking and losing money. It has cash and no loans, which gives it time, but it owes nearly as much in other ways, mostly courses already paid for.",
   "price": {
    "value": 4.08,
    "asOf": "2026-12-22",
@@ -1294,6 +1303,15 @@
     "text": "It paid for Udemy with 117.6M new shares in May, which added 70% to its share count. By September 30 it had also bought back 34.6M shares for $192M.",
     "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/R6.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000050/projectutopiaq1proformanar.htm"
+   },
+   {
+    "text": "In November it said it would cut about 10% of its staff as it combines with Udemy, at a cost of $14M to $17M, almost all in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000075/cour-20261109.htm"
+   },
+   {
+    "text": "In November it also adopted a plan to discourage any investor from owning 15% or more, after one reached about 14.7%. It runs until November 2027. Such plans can put off a buyer, though Coursera says that isn't the aim.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651562/000114036126042621/ef20085154_8k.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1651562/000114036126042621/ef20085154_ex99-1.htm"
    }
   ]
  },

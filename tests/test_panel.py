@@ -70,6 +70,10 @@ class Panel(unittest.TestCase):
                 self.assertEqual((now["judged"], now["companies"]["BBB"]), ("2026-12-23", old))
                 self.assertEqual([now["companies"]["AAA"][k] for k in ("scores", "was", "why", "judged")], [[2, 2], 3.0, "It sold shares.", panel.today()])
                 self.assertEqual(panel.track_record(), {"rounds": [], "rescored": [{"judged": panel.today(), "scores": {"AAA": 2}}]})
+                cases["BBB"] = case([1, 1], 3.0)
+                (root / "manager.json").write_text(json.dumps({t: {"cleared": True, "checked": "g" if t == panel.ADVISORS else "c"} for t in ("AAA", "BBB", panel.ADVISORS)}))
+                panel.correct(root, ["BBB"])  # a second time on the same day keeps the first
+                self.assertEqual(panel.track_record()["rescored"], [{"judged": panel.today(), "scores": {"AAA": 2, "BBB": 1}}])
 
     def test_record_needs_the_fund_price(self):
         with self.assertRaisesRegex(ValueError, "fund"):

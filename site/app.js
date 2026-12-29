@@ -462,7 +462,7 @@
       seen.add(t);
       calls.push({ s, top: r.top.includes(t), gain: (last.prices[t] / r.prices[t] - 1) * 100, fund: (last.fund / r.fund - 1) * 100 });
     }
-    const again = (record.rescored || []).flatMap((r) => Object.keys(r.scores)).length;
+    const again = new Set((record.rescored || []).flatMap((r) => Object.keys(r.scores))).size;
     const since = `Started ${date(start.judged)} with ${n} companies, at closing prices from ${short(start.priced)}.${again ? ` ${again} were scored again between reviews after corrections, but their first scores are the ones tested here.` : ""}`;
     if (!calls.length) {
       box.append(h("p", {}, `${since} The first results come with the next review, in about two weeks.`));

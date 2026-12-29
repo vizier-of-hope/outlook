@@ -410,18 +410,19 @@
     2
    ],
    "said": [
-    "Starlink is a superb, fast-growing business, but the price is about 35 times a year's sales, and AI spending runs far ahead of the cash coming in.",
-    "The businesses are remarkable and cash is ample, but a value of about $2 trillion needs profits many times larger, while equipment spending far exceeds cash coming in.",
-    "It has deep reserves and strong businesses, but spends far more than it brings in, at a $2 trillion price that needs years of success.",
-    "An extraordinary business, but spending is far above the cash it brings in, and the price already assumes enormous success in AI computing.",
-    "An extraordinary business with fast-growing sales, but it is valued at about $2 trillion and spends far more than it brings in, so several huge bets must pay off.",
-    "It has what most space companies lack, its own rockets and a fast-growing internet service, but the price also needs a hugely expensive move into AI computing to succeed.",
-    "Last quarter made a real operating profit and customers pay quickly. But stock pay is large, spending far exceeds the cash coming in, and the price assumes a great deal."
+    "Starlink is a superb, fast-growing business, but the price is about 35 times yearly sales, AI spending dwarfs the cash coming in, and one customer matters a lot.",
+    "Starlink and AI are growing fast and cash is ample, but a value of about $2 trillion needs profits many times larger, while spending far exceeds cash coming in.",
+    "Its businesses are strong and reserves deep, but it spends far more than operations bring in, at a price about 35 times a year of sales.",
+    "An extraordinary business, but it spends far more than it brings in, leans on one big customer, and costs about 35 times a year of sales at its record pace.",
+    "An extraordinary, fast-growing business, but it's valued at about $2 trillion, spends far more than it brings in, and gets over a third of last quarter's sales from one customer.",
+    "Its rockets and fast-growing internet service are rare strengths, but the price also needs costly AI computing to pay off, and one customer already brings in a third of sales.",
+    "Starlink is growing strongly and last quarter made an operating profit, but spending far outruns incoming cash, a share sale covers the gap, and the price is very high."
    ],
    "split": null,
-   "was": null,
+   "was": 2,
    "why": null,
-   "note": "3e033fc4"
+   "note": "54df1f83",
+   "judged": "2026-12-29"
   },
   "DCTH": {
    "quarterEnd": "2026-09-30",
@@ -791,7 +792,7 @@
   },
   "CRWV": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Demand is huge, but interest far exceeds what the business earns, and it depends on lenders continuing to say yes.",
+   "verdict": "Demand is huge, but interest far exceeds what the business earns, and it has relied on new loans and share sales to keep building.",
    "scores": [
     1,
     1,
@@ -802,18 +803,19 @@
     1
    ],
    "said": [
-    "Demand is real and growing fast, but it loses more as it grows, interest far exceeds profit, and it depends on lenders continuing to say yes.",
-    "Demand is enormous, but interest far exceeds operating profit and debt far exceeds the company's market value, so shareholders depend on lenders and a few customers staying patient.",
-    "Demand is enormous, but it can't pay its interest from operating profit, must keep borrowing to build, and has far more debt due soon than cash.",
-    "Sales growth is real and enormous, but it runs on borrowing. Interest is four times operating profit, and heavy debts fall due soon. Shareholders carry extreme risk.",
-    "Demand is huge, but it owes $47.5B and interest costs four times its operating profit, so the outcome depends on lenders continuing to lend.",
-    "Renting out AI computers means borrowing for machines that age quickly, and it depends on two customers, constant new loans and AI demand that never pauses.",
-    "Sales growth is real, but interest far exceeds what the business earns and equipment spending is about four times the cash coming in. It depends on lenders staying willing."
+    "Demand is real and growing fast, but interest far exceeds operating profit, losses are heavy, and it relies on ever more loans and new shares.",
+    "Demand is enormous and new money buys it time, but interest is four times operating profit and debt exceeds its market value, so shareholders depend on lenders and two customers.",
+    "Demand is enormous, but operating profit covers only a quarter of its interest, it keeps selling shares and borrowing to build, and debt exceeds its share value.",
+    "Demand is real and the growth is its own, but it depends on constant borrowing, interest is four times operating profit, and share sales keep shrinking each owner's slice.",
+    "Demand is huge and it has raised $3.6B since September, but it owed about $47.5B then, interest far exceeds its operating profit, and it depends on lenders continuing to lend.",
+    "Renting out AI computers means borrowing for machines that age quickly, and it owes more than its shares are worth, leans on two customers, and needs lenders to keep agreeing.",
+    "Growth is its own and customers' bills are in step with sales, but interest is four times operating profit, and it needs constant new loans and shares to keep building."
    ],
    "split": null,
-   "was": null,
+   "was": 1,
    "why": null,
-   "note": "a8622487"
+   "note": "a454890d",
+   "judged": "2026-12-29"
   },
   "ALGT": {
    "quarterEnd": "2026-09-30",
@@ -870,10 +872,10 @@
   },
   "COUR": {
    "quarterEnd": "2026-09-30",
-   "verdict": "It has cash and no loans, which buys time. But the combined business is shrinking, even after buying a rival, and it loses money.",
+   "verdict": "It has cash and no loans, which buys time. But the combined business is shrinking, loses money, and now brings in little cash.",
    "scores": [
     2,
-    3,
+    2,
     3,
     2,
     3,
@@ -881,18 +883,19 @@
     2
    ],
    "said": [
-    "Plenty of cash and a low price give some protection, but the combined business is shrinking, still loses money and expects weaker consumer sales next year.",
-    "Cash covers about three quarters of the market value, so little is assumed, but sales are shrinking and it still loses money after a large merger.",
-    "Its $776M of cash and lack of debt buy plenty of time, and the price is low, but sales are shrinking and it still loses money.",
-    "The growth was bought, and the combined business is shrinking and losing money. A large cash pile against a low market value keeps it from the bottom.",
-    "Its $776M of cash with no debt covers much of what the company is worth, but the combined business is shrinking and still loses money.",
-    "Online course companies struggle to keep paying learners, and free AI tools make that harder, so even a big cash pile only buys time while sales shrink.",
-    "Take away the Udemy purchase and sales are shrinking. The profit it forecasts leaves out large costs, though it has plenty of cash and no borrowings."
+    "Cash, no loans and a low price give some protection, but the combined business is shrinking, loses money, brings in little cash and expects weaker consumer sales next year.",
+    "It is cheap compared with sales and has cash, but sales are shrinking, losses continue, and its cash is nearly matched by what it owes customers and others.",
+    "With $776M in cash and no loans it can survive bad years, and the price is low, but sales are shrinking and cash flow has nearly dried up.",
+    "The growth came from buying Udemy with new shares, and the combined business is shrinking and losing money. Cash, no loans and a low price keep it off the bottom.",
+    "Its cash and lack of loans buy it time and the price is low, but combined sales are shrinking, it loses money, and its operations now bring in little cash.",
+    "Online course sellers struggle to keep paying learners and free AI tools make that harder; it has no loans, but much of its cash is matched by courses still owed.",
+    "Counting Udemy in both years, sales are shrinking, it lost $126.5M in nine months, and cash from operations fell about 90%, though it has no loans."
    ],
    "split": null,
-   "was": null,
+   "was": 2.4,
    "why": null,
-   "note": "30a02a14"
+   "note": "7804b6d9",
+   "judged": "2026-12-29"
   },
   "SEI": {
    "quarterEnd": "2026-09-30",

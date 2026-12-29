@@ -515,7 +515,8 @@ def correct(folder, rescored=()):
             panel["companies"][t] = {**entry(t, cases[t], manager, site_notes), "judged": today()}
             print(f"{t:6}{cases[t]['was']} to {cases[t]['average']}  {cases[t]['scores']}")
         record = track_record()
-        record["rescored"] = [r for r in record["rescored"] if r["judged"] != today()] + [{"judged": today(), "scores": {t: cases[t]["average"] for t in rescored}}]
+        earlier = {t: s for r in record["rescored"] if r["judged"] == today() for t, s in r["scores"].items()}  # others scored again today
+        record["rescored"] = [r for r in record["rescored"] if r["judged"] != today()] + [{"judged": today(), "scores": {**earlier, **{t: cases[t]["average"] for t in rescored}}}]
         save_record(record)
     path.write_text(json.dumps({**panel, "advisors": said}, indent=1, ensure_ascii=False) + "\n")
     print("Advisors changed:", ", ".join(changed) or "none", "\nNotes changed:", " ".join(notes) or "none")
