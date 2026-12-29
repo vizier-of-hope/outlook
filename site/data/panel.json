@@ -187,7 +187,7 @@
    "weakest": [
     {
      "company": "CRWV",
-     "text": "From July to September, interest cost four times operating profit. It has since raised about $3B from shares and arranged more borrowing.",
+     "text": "July-September interest costs were four times operating profit. It has since raised about $3.6B from shares but still relies heavily on loans.",
      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
     },
     {
@@ -806,7 +806,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "f67d76f7"
+   "note": "a8622487"
   },
   "ALGT": {
    "quarterEnd": "2026-09-30",

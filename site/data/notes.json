@@ -1073,9 +1073,9 @@
    "source": "https://www.tradingview.com/symbols/NASDAQ-CRWV/"
   },
   "marketCap": {
-   "value": 31682000000.0,
-   "note": "shares on the latest filing plus the 50 million sold in December, at this price",
-   "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+   "value": 32277000000.0,
+   "note": "shares on September 30 plus the 63 million sold since, at this price",
+   "source": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
   },
   "target": {
    "value": 112.89,
@@ -1092,8 +1092,9 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "In December it raised about $3B by selling new shares and rights to shares. That adds cash, but also means about 9% more shares.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm"
+    "text": "Since September 30 it has raised about $3.6B by selling shares, adding about 11% more of them. It expects to fund existing orders through 2027 with this, a customer's advance payment and, above all, loans.",
+    "source": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx",
+    "also": "https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/"
    }
   ],
   "against": [
@@ -1102,7 +1103,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
    {
-    "text": "On September 30 it owed about $47.5B, more than its $31.7B value. About $10.6B was due within a year, against $4.1B in cash.",
+    "text": "On September 30 it owed about $47.5B, more than its $32.3B value. About $10.6B was due within a year, against $4.1B in cash.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
    },
@@ -1113,6 +1114,11 @@
    {
     "text": "It spent $23.6B on equipment and buildings in the nine months to September, against $5.6B from operations. Two customers make up 54% of sales.",
     "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+   },
+   {
+    "text": "Some lenders want new loans tied to OpenAI repaid in as little as three years, not the usual five, the Financial Times reported on December 20. CoreWeave has announced OpenAI contracts worth up to $22.4B.",
+    "source": "https://thenextweb.com/news/openai-chip-backed-debt-lenders-shorter-terms-ft",
+    "also": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Expands-Agreement-with-OpenAI-by-up-to-6-5B/default.aspx"
    }
   ]
  },
