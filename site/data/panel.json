@@ -239,7 +239,7 @@
     },
     {
      "company": "INSW",
-     "text": "Paid owners $582M in dividends from January to September 2026, about 11% of its $5.5B value. It owes about $700M."
+     "text": "Paid $582M in dividends from January to September 2026, about 10% of its $5.6B value. On September 30 it owed about $700M."
     }
    ],
    "weakest": [
@@ -258,7 +258,8 @@
      "text": "On October 30, 2026, founders' ten-vote shares were about 16% of all shares but carried about 66% of votes.",
      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
     }
-   ]
+   ],
+   "updated": "2026-12-29"
   }
  ],
  "companies": {
@@ -312,7 +313,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "4aa60be4"
+   "note": "a926dfbf"
   },
   "BKSY": {
    "quarterEnd": "2026-09-30",
@@ -338,7 +339,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "fea33922"
+   "note": "a1ab90b2"
   },
   "ETON": {
    "quarterEnd": "2026-09-30",
@@ -390,7 +391,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "33963f3f"
+   "note": "59ecad17"
   },
   "SPCX": {
    "quarterEnd": "2026-09-30",
@@ -520,7 +521,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "19704fee"
+   "note": "84498616"
   },
   "AMBQ": {
    "quarterEnd": "2026-09-30",
@@ -572,7 +573,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "68fe70ca"
+   "note": "82bb999b"
   },
   "CORT": {
    "quarterEnd": "2026-09-30",
@@ -832,7 +833,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "0c5aff5b"
+   "note": "069dedbc"
   },
   "GRNT": {
    "quarterEnd": "2026-09-30",
@@ -910,7 +911,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "ffd046a9"
+   "note": "c6aca436"
   },
   "KMT": {
    "quarterEnd": "2026-09-30",
@@ -988,7 +989,7 @@
    "split": null,
    "was": null,
    "why": null,
-   "note": "bd7d1967"
+   "note": "cf1ec6f1"
   },
   "QNT": {
    "quarterEnd": "2026-09-30",
