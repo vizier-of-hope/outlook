@@ -171,6 +171,9 @@
         `past ${m.months} months${!m.capex ? "" : `${m.capexMonths === m.months ? "" : `. The latest ${m.capexMonths} brought in ${money(m.capexAgainst)}`}, before ${money(m.capex)} on ${m.spentOn}`}`, m.fromOperations < 0 || m.flags.includes("spending"))];
   }
 
+  // Lines a company files under its own label, which the scan can't read.
+  const byHand = (x) => x && h("p", { class: "from" }, x.text, x.sources.map((s, i) => [i ? ", " : " ", link(s, host(s))]));
+
   // Sourced research points are objects; points worked out from the filings are strings.
   function reasons(title, items) {
     return h("div", {}, h("h4", {}, title), h("ul", {}, items.map((r) => typeof r === "string"
@@ -318,7 +321,7 @@
            panel.unchecked.has(c.ticker) && h("p", { class: "stale" }, panel.companies[c.ticker] ? "This note has changed since the AI manager checked it." : "This company isn't in the panel, so the AI manager hasn't checked this note."),
            bothWays(n)]
         : [verdict(c, panel), bothWays(c.signals), h("p", { class: "from" }, "Worked out from the filings. No one has researched this company for the site yet, so check the news before relying on it.")],
-      facts(c, n), n && h("p", { class: "from" }, n.target
+      facts(c, n), byHand(c.money.byHand), n && h("p", { class: "from" }, n.target
         ? ["Average analyst target: ", link(n.target.source, `$${n.target.value.toFixed(2)}`), `, ${pct(Math.abs(target), false)} ${target < 0 ? "below" : "above"} the price on ${short(n.price.asOf)} (${n.target.note}). Targets are often late and often wrong.`]
         : n.targetNote),
       ...quarterBars(c), ...levels(c, panel), ...judges(c, panel),

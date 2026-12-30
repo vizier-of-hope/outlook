@@ -1,0 +1,26 @@
+{
+ "readMe": "Cash flow and debt lines that a company files under a label of its own. SEC's data feed leaves these out, so they are copied by hand from the filing. US dollars. They count only for the quarter in quarterEnd: once the company files a newer one, the page says what's missing and update.py asks for new figures. `spending` is by number of months up to quarterEnd and is added to what the feed has. Twelve months are the last full year, minus its first nine months, plus this year's nine. `debt` replaces the feed's figure.",
+ "BBIO": {
+  "quarterEnd": "2026-09-30",
+  "debt": {"convertible notes": 2477413000, "royalty debt": 884053000, "royalty debt due within a year": 36100000},
+  "says": "Debt includes about $920M tied to royalties, added by hand from its filing.",
+  "leavesOut": "Debt leaves out what it owes on royalties.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/R17.htm", "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/R18.htm"]
+ },
+ "ALGT": {
+  "quarterEnd": "2026-09-30",
+  "spending": {"12": {"aircraft pre-delivery deposits": 335921000}, "9": {"aircraft pre-delivery deposits": 304206000}},
+  "spentOn": "planes, deposits on new ones and equipment",
+  "says": "Spending includes $336M of deposits on new planes, added by hand from its filings.",
+  "leavesOut": "Spending leaves out deposits on new planes.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/R7.htm", "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000008/R9.htm"]
+ },
+ "COUR": {
+  "quarterEnd": "2026-09-30",
+  "spending": {"12": {"capitalized internal-use software costs": 25600000, "purchases of content assets": 16300000}, "9": {"capitalized internal-use software costs": 20800000, "purchases of content assets": 13700000}},
+  "spentOn": "software, courses and equipment",
+  "says": "Spending includes $42M on software and courses, added by hand from its filings.",
+  "leavesOut": "Spending leaves out software and courses.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/R7.htm", "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000015/R8.htm"]
+ }
+}

@@ -477,9 +477,11 @@ def debt(gaap, end):
     return max(found, default=None)
 
 
-def money(gaap, end):
+def money(gaap, end, own=None):
     """Cash, debt and cash flow at the end of the latest quarter. None means the
-    figure wasn't found in the filing data, which isn't the same as zero."""
+    figure wasn't found in the filing data, which isn't the same as zero. `own` is the
+    company's entry in config/ownlabels.json, which counts only for the quarter it was read from."""
+    added = own if own and own["quarterEnd"] == end else {}
     # Plain cash if it is reported: the other tags can include money that is set aside.
     cash = next((v for c in CASH if (v := on(gaap, [c], end)) is not None), None)
     made, equipment = totals(gaap, OPERATING_CASH, end), totals(gaap, CAPEX, end)
@@ -487,13 +489,16 @@ def money(gaap, end):
     code = {} if totals(gaap, ["PaymentsToAcquireProductiveAssets"], end) else software(gaap, end)
     months = max(made, default=None)
     # Compare spending with operations over the longest period, of six months or more, that every line covers.
-    lines = [x for x in (equipment, code) if any(x.values())]
+    extra = {int(m): sum(x.values()) for m, x in added.get("spending", {}).items()}
+    lines = [x for x in (equipment, code, extra) if any(x.values())]
     same = next((m for m in sorted(made, reverse=True) if m >= 6 and all(m in x for x in lines)), months)
-    spent = {name: x[same] for name, x in (("equipment and buildings", equipment), ("software", code)) if x.get(same)}
-    return {"cash": None if cash is None else cash + (on(gaap, INVESTMENTS, end) or 0), "debt": debt(gaap, end),
+    spent = {name: x[same] for name, x in (("equipment and buildings", equipment), ("software", code), ("other", extra)) if x.get(same)}
+    return {"cash": None if cash is None else cash + (on(gaap, INVESTMENTS, end) or 0),
+            "debt": sum(added["debt"].values()) if "debt" in added else debt(gaap, end),
             "fromOperations": made.get(months), "months": months,
             "capex": sum(spent.values()) if spent else equipment.get(same), "capexMonths": same, "capexAgainst": made.get(same),
-            "spentOn": "equipment, buildings and software" if len(spent) == 2 else next(iter(spent), "equipment and buildings")}
+            "spentOn": added.get("spentOn") or ("equipment, buildings and software" if len(spent) == 2 else next(iter(spent), "equipment and buildings")),
+            **({"byHand": {"text": added["says"], "sources": added["sources"]} if added else {"text": own["leavesOut"], "sources": []}} if own else {})}
 
 
 def money_points(c):
@@ -741,6 +746,7 @@ def main():
     if args.history_only:
         print(f"History: {len(keep_history(config['liveSite'])[0])} days")
         return print("Notes the manager hasn't checked:", " ".join(mark_unchecked()) or "none")
+    own = json.loads((ROOT / "config/ownlabels.json").read_text())
     store = ROOT / "config/industries.json"
     industry = json.loads(store.read_text())
     picks = {c["cik"]: c for c in config["watchlist"]}
@@ -798,7 +804,7 @@ def main():
             gaap = {k: facts["us-gaap"][k] for k in concepts if k in facts["us-gaap"]}
             base["float"] = latest(dei, "EntityPublicFloat", "USD")
             m = analyse(gaap)
-            cash = money(gaap, m["quarterEnd"])
+            cash = money(gaap, m["quarterEnd"], own.get(ticker))
             row = {**base, **m, "money": {**cash, "flags": money_points(cash)[2]},
                    "signals": signals(m, gaap, dei, industry[str(c)], cash)}
         except Exception as e:  # one bad filing must not blank the whole site
@@ -855,6 +861,8 @@ def main():
     save(out, args.out)
     write_history(days, names)
     print(f"History: {len(days)} days, from {days[0]['date']}")
+    old = [r["ticker"] for r in rows if "byHand" in r["money"] and not r["money"]["byHand"]["sources"]]
+    print("config/ownlabels.json needs figures from a newer filing:", " ".join(old) or "none")
     for t in out["judged"]:
         r = by[t]
         print(f"{t:6}{r['score']:4} {r['growth']:6.0f}%  {r['sector']:26}{r['name']}"

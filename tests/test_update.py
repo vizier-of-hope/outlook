@@ -1,5 +1,7 @@
 import datetime as dt
+import json
 import pathlib
+import re
 import sys
 import unittest
 import urllib.error
@@ -291,6 +293,32 @@ class Money(unittest.TestCase):
         m = u.money(gaap, "2026-09-30")
         self.assertEqual([m[k] for k in ("capex", "capexMonths", "capexAgainst")], [24, 9, 15])
         self.assertEqual([m[k] for k in ("fromOperations", "months")], [20, 12])  # cash and debt checks keep the full year
+
+    def test_lines_added_by_hand_count_only_for_their_quarter(self):
+        nine = lambda v: {"units": {"USD": [fact("2026-01-01", "2026-09-30", v)]}}
+        gaap = {"CashAndCashEquivalentsAtCarryingValue": self.at(90e6), "NetCashProvidedByUsedInOperatingActivities": nine(100e6),
+                "PaymentsToAcquirePropertyPlantAndEquipment": nine(80e6), "LongTermDebt": self.at(300e6)}
+        own = {"quarterEnd": "2026-09-30", "debt": {"notes": 280e6, "royalties": 90e6}, "spending": {"9": {"deposits": 70e6}, "12": {"deposits": 99e6}},
+               "spentOn": "planes and deposits", "says": "Includes deposits.", "leavesOut": "Leaves out deposits.", "sources": ["https://a.example"]}
+        m = u.money(gaap, "2026-09-30", own)
+        self.assertEqual([m[k] for k in ("debt", "capex", "capexMonths", "spentOn")], [370e6, 150e6, 9, "planes and deposits"])
+        self.assertEqual(m["byHand"], {"text": "Includes deposits.", "sources": ["https://a.example"]})
+        self.assertIn("$150M on planes and deposits in the past 9 months", u.money_points(m)[1][0])
+        m = u.money(gaap, "2026-09-30", {**own, "quarterEnd": "2026-06-30"})  # read from an older filing
+        self.assertEqual([m[k] for k in ("debt", "capex", "spentOn")], [300e6, 80e6, "equipment and buildings"])
+        self.assertEqual(m["byHand"], {"text": "Leaves out deposits.", "sources": []})
+        self.assertNotIn("byHand", u.money(gaap, "2026-09-30"))
+
+    def test_the_file_of_lines_added_by_hand(self):
+        for ticker, own in json.loads((u.ROOT / "config/ownlabels.json").read_text()).items():
+            if ticker == "readMe":
+                continue
+            with self.subTest(ticker):
+                self.assertTrue(own["leavesOut"] and own["sources"] and all(s.startswith("https://www.sec.gov/") for s in own["sources"]))
+                self.assertTrue(own.get("debt") or own["spentOn"])
+                parts = [sum(own["spending"]["12"].values())] if "spending" in own else list(own["debt"].values()) + [sum(v for k, v in own["debt"].items() if "royalty" in k)]
+                said = float(re.search(r"\$(\d+)M", own["says"])[1])
+                self.assertTrue(any(abs(said * 1e6 - v) < 0.6e6 for v in parts), "the sum in `says` doesn't match the figures")
 
     def test_edited_and_uncovered_notes_are_marked(self):
         notes = {"AAA": {"read": "Tea."}, "BBB": {"read": "Coffee."}, "CCC": {"read": "Milk."}}

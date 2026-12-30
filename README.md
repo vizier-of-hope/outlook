@@ -48,6 +48,11 @@ Edit `config/watchlist.json`, then run the update script.
 - **Bring back a buyer:** each scan prints the companies it left out for a deal. If one is
   the buyer, not the target, add it to `buyers`.
 - **Fix a name or an industry:** use `names` (by ticker) or `industryFixes` (by `cik`).
+- **A cash or debt figure leaves something out:** SEC's data feed skips lines that a company
+  labels in its own way, such as deposits on planes. Copy the figure from the filing into
+  `config/ownlabels.json`, with links. It counts only for the quarter it was read from. After
+  a newer filing the company's details say what's missing, and the scan prints which companies
+  need new figures.
 - **A live chart says "Invalid Symbol":** the company is probably on NYSE American. Add its
   ticker to `nyseAmerican`.
 
