@@ -91,7 +91,7 @@
    "level": "Technical",
    "covers": "the share prices",
    "asks": "What are the share prices doing, and could you live with it?",
-   "view": "Nineteen of 27 share prices are at least a fifth below their 12-month highs, including five of the eight the panel scored 3 or more.",
+   "view": "Nineteen of 27 share prices are at least a fifth below their 12-month highs, including six of the nine the panel scored 3 or more.",
    "ask": "If shares I owned halved, as seven of these have from their 12-month highs, what would I struggle to pay for next year?",
    "challenge": {
     "company": "ALAB",
@@ -145,7 +145,7 @@
      "source": "https://www.defenseworld.net/2026/12/20/coreweave-inc-crwv-holdings-reduced-by-cresset-asset-management-llc.html"
     }
    ],
-   "updated": "2026-12-29"
+   "updated": "2026-12-30"
   },
   {
    "name": "Wealth manager",
@@ -303,19 +303,19 @@
     2
    ],
    "said": [
-    "Attruby is a real success, but its growth is slowing, losses continue, and lenders and preferred shareholders come first, while the price already assumes much more success.",
+    "Attruby is a real success and cash use is falling, but its growth is slowing, debts are heavy, and the price already assumes much more success.",
     "Its heart drug is a real success, but the price assumes years of strong growth while sales gains slow, cash flows out, and lenders and preferred shareholders rank first.",
-    "Its heart drug is a real success, but it owes far more than it holds, still loses money, and relied on $934M from new preferred shares this year.",
-    "The heart drug is real, but the latest jump was a one-off payment, its growth is slowing, and about $4.3B of obligations comes ahead of ordinary shareholders.",
+    "Its heart drug is a real success, but it owes more than twice its cash, still loses money, and is priced at about 18 times yearly sales.",
+    "The heart drug is real and cash use is falling, but its growth is slowing, debts are large, and the price needs the new muscle drug to succeed too.",
     "Its heart drug is a real success, but growth is slowing, it still loses money, the price is high, and over $4B of claims rank ahead of ordinary shares.",
     "Two approved drugs put it past the stage where most drug makers fail, but lenders and preferred shareholders come first, and the price needs its heart drug to keep growing.",
-    "Heart drug sales are growing fast, but it still lost $373M in nine months, and lenders, royalty holders and new preferred shareholders all come before ordinary ones."
+    "Heart drug sales are growing fast and cash use is falling, but it lost $373M in nine months, and $4.3B of debt and preferred shares ranks ahead of ordinary ones."
    ],
    "split": null,
-   "was": 2.3,
+   "was": 2.1,
    "why": null,
-   "note": "6b5e0778",
-   "judged": "2026-12-29"
+   "note": "cb37601c",
+   "judged": "2026-12-30"
   },
   "BKSY": {
    "quarterEnd": "2026-09-30",
@@ -346,29 +346,30 @@
   },
   "ETON": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Several rare-disease drugs, profits backed by cash and little debt. The unknown is how much of the growth came from a drug it bought.",
+   "verdict": "Several rare-disease drugs, profits backed by cash and little debt. The catches are a full price and one pharmacy company handling nearly all sales.",
    "scores": [
     4,
     4,
     3,
-    3,
     4,
-    5,
+    4,
+    4,
     4
    ],
    "said": [
-    "A profitable seller of rare disease drugs that brings in cash and owes little; the catch is a full price for growth that was partly bought.",
-    "A growing, truly profitable business with more cash than debt, at a price that is full but not extreme if its latest growth proves to be its own.",
+    "A profitable seller of rare disease drugs that brings in plenty of cash and owes little, at a full price; the catch is one pharmacy handling 94% of sales.",
+    "A growing, truly profitable business with more cash than debt, at a full price that looks reasonable if its recent growth holds.",
     "It's profitable, brings in cash and owes little, but nearly all sales go through one pharmacy and the price is about 14 times yearly sales.",
-    "A small, fast-growing company that makes real cash, but an unknown share of the growth was bought, and the price already pays for much of the success.",
-    "Sales have doubled, profit is healthy and it has more cash than debt, but the price is full and nearly all sales go through one pharmacy.",
-    "Rare-disease drugs face few rivals, and it sells several at a healthy profit with little debt, so it avoids the usual drug-maker traps, though the price already expects more growth.",
-    "Profit is backed by cash, and customer bills are growing slower than sales. But a one-time gain lifted profit, and it doesn't say how much growth was bought."
+    "The case against mostly fails: growth comes with real profit and cash, and cost little to buy. The catch is a full price that rests on one pharmacy company.",
+    "Sales have doubled and it earns real profit and cash, but the price is full, some growth was bought, and nearly all sales go through one pharmacy.",
+    "Rare-disease drugs face few rivals and it sells several at a healthy profit, but growth partly relies on buying new ones and its own Wilson disease drug looks weak.",
+    "Profit is backed by cash, and customer bills and unsold stock look healthy, but a one-time gain lifted profit and it doesn't say how much growth was bought."
    ],
-   "split": "Higher scorers weigh several profitable rare-disease drugs, real cash and little debt, while lower scorers weigh the full price, one pharmacy handling 94% of sales and growth that was partly bought.",
-   "was": null,
+   "split": null,
+   "was": 3.9,
    "why": null,
-   "note": "27cf82f0"
+   "note": "b485f7bd",
+   "judged": "2026-12-30"
   },
   "LUNR": {
    "quarterEnd": "2026-09-30",
@@ -383,19 +384,19 @@
     2
    ],
    "said": [
-    "It bought most of its size, partly by selling many new shares; the original business barely grew and losses have doubled, though it has plenty of orders.",
-    "The price is low compared with sales, but most growth was bought, the operating loss has more than doubled, and new shares, not the business, have supplied the cash.",
-    "Buying a satellite maker made it far bigger but not sounder: its operating loss more than doubled, and it leaned on selling $499M of new shares.",
-    "Nearly all the growth was bought, with help from new shares, and operating losses more than doubled. A big order book and low price offer some balance.",
-    "Nearly all its growth was bought, its losses grew, and it raised $499M from new shares, so despite $1.87B of waiting orders the combined company is still unproven.",
+    "It bought most of its size, partly with new shares; the original business barely grew, losses have doubled, and the bought business's chief has just left, though orders are plentiful.",
+    "The price is low compared with sales, but most growth was bought, it still loses money on operations, and new shares rather than the business paid its way.",
+    "Buying a satellite maker made it far bigger but not sounder: its operating loss more than doubled, it sold $499M of new shares, and the satellite chief has left.",
+    "Nearly all the growth was bought, operating losses more than doubled, and the head of the bought business has left. A big order book and low price offer some balance.",
+    "Nearly all its growth was bought, its losses grew and it sold $499M of new shares, so despite $1.87B of waiting orders and cash improving lately, it's still unproven.",
     "Moon missions rest on few contracts and risky launches, its original business barely grew, losses more than doubled, and it has paid its way by selling new shares.",
-    "Nearly all the growth was bought: other sales grew about 3%, the operating loss more than doubled, and it sold $499M of new shares this year."
+    "Nearly all the growth was bought, operations lost $120.6M in nine months, and new shares helped fund it, though last quarter brought in cash and the order book is large."
    ],
    "split": null,
    "was": 2,
    "why": null,
-   "note": "0d244f87",
-   "judged": "2026-12-29"
+   "note": "6aef6bdb",
+   "judged": "2026-12-30"
   },
   "SPCX": {
    "quarterEnd": "2026-09-30",
@@ -636,33 +637,7 @@
   },
   "IOVA": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Its skin cancer treatment is selling well. But it still loses money, sells new shares to pay the bills, and had a setback in lung cancer.",
-   "scores": [
-    2,
-    2,
-    2,
-    3,
-    2,
-    2,
-    2
-   ],
-   "said": [
-    "Sales of its skin cancer treatment are growing well, but it still uses a lot of cash, keeps issuing shares and leans on one product.",
-    "Sales are growing fast and losses are shrinking, but it depends on one treatment, uses a lot of cash and has kept going by selling new shares.",
-    "Sales are growing and losses are shrinking, but it has under two years of cash at last year's pace and has been selling new shares.",
-    "Growth is real and losses are shrinking fast at a moderate price. But it relies on one treatment, uses lots of cash and keeps issuing shares.",
-    "Its cancer treatment is selling well and losses are shrinking, but it still uses a lot of cash, relies on one product and had disappointing lung cancer results.",
-    "Its approved skin cancer treatment is growing, but it costs far more to supply than most drugs, and the hoped-for step into lung cancer has disappointed.",
-    "Customer bills aren't outrunning sales, and there's no sign of bought growth. But it still loses a lot, and it has been selling new shares to pay for that."
-   ],
-   "split": null,
-   "was": null,
-   "why": null,
-   "note": "a9577662"
-  },
-  "MXL": {
-   "quarterEnd": "2026-09-30",
-   "verdict": "A promising AI chip product, at a lower price than most chip makers here. But it lost money over nine months and owes twice its cash.",
+   "verdict": "Its skin cancer treatment is selling well and losses are shrinking fast. But it leans on that one treatment, has sold many new shares and had a setback in lung cancer.",
    "scores": [
     3,
     3,
@@ -673,18 +648,46 @@
     3
    ],
    "said": [
-    "Its AI data center sales are soaring and it now earns an operating profit, but cash is thin and sales slumped badly only two years ago.",
-    "Fast growth from AI data centers at a more moderate price than its rivals here, but the profit is new and hasn't yet turned into cash.",
-    "AI-related sales are growing quickly at a moderate price, but profit hasn't yet turned into cash and there is little money set aside for bad times.",
-    "Its AI-related sales have tripled without a sign of purchases, at a moderate price. But the rest is growing slowly and the business hasn't yet produced cash.",
-    "AI demand is lifting sales quickly and the price is moderate for that growth, but profits are recent and operations haven't brought in cash over the past year.",
-    "AI optical chips have finally given it a fast-growing product at a more modest price than its peers, but much larger rivals want the same orders and cash is thin.",
-    "Growth has brought operating profit, and bills and stock grew slower than sales. But stock pay is heavy, and it lost money and used cash over nine months."
+    "Sales of its cancer treatment are growing fast and cash use has dropped sharply, but it still loses money, leans on one product and has sold many new shares.",
+    "Fast growth, shrinking losses and a much lower cash drain are balanced by reliance on one treatment, a lung cancer setback and many new shares sold this year.",
+    "Sales are growing fast, losses are shrinking and its cash now lasts longer, but it relies on one treatment and has leaned on selling new shares.",
+    "Growth is its own and losses are shrinking fast at a moderate price. But its forecast points to a pause, one treatment dominates, and the lung cancer results disappointed.",
+    "Its cancer treatment is selling well, losses are shrinking and it has cash with no debt found, but it isn't profitable yet and its lung cancer results disappointed.",
+    "Last quarter its skin cancer treatment nearly covered the company's cash costs, though it still lost $22.3M, and hopes of a second big use in lung cancer have dimmed.",
+    "Customers' bills grew slower than sales, unsold stock barely rose, and losses and cash use shrank sharply, but new shares paid its way and one treatment dominates sales."
    ],
    "split": null,
-   "was": null,
+   "was": 2.1,
+   "why": "The judges saw two facts its note had missed: its operations used about $4.5M of cash last quarter, down from about $61M, and it raised its 2026 sales forecast in September.",
+   "note": "688d7292",
+   "judged": "2026-12-30"
+  },
+  "MXL": {
+   "quarterEnd": "2026-09-30",
+   "verdict": "A promising AI chip product, at a lower price than most chip makers here. It now makes an operating profit, but that hasn't turned into cash, and it owes twice its cash.",
+   "scores": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "said": [
+    "Its AI data center sales are soaring and it now earns an operating profit, but that profit isn't turning into cash yet, and debt is twice its cash.",
+    "Fast growth and rising profit at a moderate price for that growth, but the profit hasn't yet turned into cash and it owes twice the cash it holds.",
+    "Sales and profit are rising quickly at a moderate price, but the profit isn't turning into cash yet, and it has started drawing on its credit line.",
+    "Its AI-related sales have tripled, the growth looks like its own and the price is moderate. But profit isn't turning into cash, and it owes twice the cash it holds.",
+    "AI demand is lifting sales quickly and it made an operating profit last quarter, but that hasn't become cash yet, and it owes twice the cash it holds.",
+    "AI optical chips have given it a fast-growing product and an operating profit, but much larger rivals want the same orders, and growth is still using up cash.",
+    "Fast growth has brought an operating profit and customer bills grew slower than sales, but the profit isn't arriving as cash, stock pay is heavy, and borrowing is up."
+   ],
+   "split": null,
+   "was": 3,
    "why": null,
-   "note": "7aa820fc"
+   "note": "26d3fa1a",
+   "judged": "2026-12-30"
   },
   "ALAB": {
    "quarterEnd": "2026-09-30",
@@ -819,7 +822,7 @@
   },
   "ALGT": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Most of the growth came from buying another airline. Debt is heavy, fuel costs have jumped, and it lost money last quarter.",
+   "verdict": "Most of the growth came from buying another airline. Debt is heavy, fuel costs have jumped, and it doesn't expect to bring in more cash than it spends until 2029.",
    "scores": [
     2,
     2,
@@ -830,19 +833,19 @@
     2
    ],
    "said": [
-    "Two airlines now joined and growing about 18% together, with smaller losses, but profit is thin, debt exceeds the shares' value and fuel costs are out of its control.",
-    "The price looks low only if hoped-for 2027 profits arrive, and high fuel costs, $2.9B of debt that has since grown and a big merger stand in the way.",
-    "An airline with thin profit, dearer fuel and over $3B of debt would struggle in two bad years, even though the shares look cheap against sales.",
-    "Most growth came from buying Sun Country. Losses are narrowing, but fuel costs have jumped, debt keeps rising and the hoped-for 2027 profit still has to arrive.",
-    "The two combined airlines are growing and last quarter's loss narrowed, but profit is thin, fuel costs jumped, and it owed $2.9B before borrowing more in October.",
-    "Airlines rarely control fuel or fares, and it is absorbing another airline with about $3B of debt, though losses have narrowed and cheaper fuel would help quickly.",
-    "Most growth came from buying Sun Country, reported profit is thin, and operations don't cover equipment spending, so its heavy debt is still rising."
+    "Two airlines now joined and growing about 18% together, but profit is thin, debt is heavy, and it expects to spend more cash than it brings in until 2029.",
+    "The price looks low only if hoped-for 2027 profits arrive, while debt keeps rising and it doesn't expect to bring in more cash than it spends until 2029.",
+    "It earns little, owes over $3B and doesn't expect spare cash until 2029, so two bad years would hurt, even though its shares look cheap against sales.",
+    "Most growth came from buying Sun Country with new shares. Debt is still rising, fuel costs more, and it doesn't expect spare cash until 2029, so much must go right.",
+    "The combined airline is growing and looks cheap, but profit is thin, fuel costs jumped, debt is heavy, and it expects to outspend its incoming cash until 2029.",
+    "Airlines rarely control fuel or fares, and it is taking on a merger, higher pilot pay and big plane purchases at once, with no spare cash expected until 2029.",
+    "Buying Sun Country brought most of the growth, but reported profit is thin, debt is heavy, and it expects to spend more cash than it brings in until 2029."
    ],
    "split": null,
    "was": 2,
    "why": null,
-   "note": "0579c064",
-   "judged": "2026-12-29"
+   "note": "ce80493d",
+   "judged": "2026-12-30"
   },
   "GRNT": {
    "quarterEnd": "2026-09-30",
@@ -857,18 +860,19 @@
     3
    ],
    "said": [
-    "A small oil and gas producer whose growth came mostly from higher prices, and which spends more than it brings in while paying a large dividend.",
-    "The price is low against today's profit and debt is moderate, but higher oil and gas prices did most of the work and spending uses up all the cash.",
-    "The price is low and debt is manageable, but it depends on oil and gas prices and spends all it brings in before paying its dividend.",
-    "Higher oil and gas prices did most of the work, and the company spends more than it brings in. The price is low, but the payout looks stretched.",
-    "The price is low, debt is modest and it pays a regular dividend, but most of its growth came from higher oil and gas prices, which can reverse.",
-    "Nobody controls oil and gas prices, and it is spending more than it brings in while prices are high, which is when producers should be building a cushion.",
-    "Operations earn real cash, and price-protection deals explain last quarter's loss. But growth is mostly higher oil and gas prices, and spending exceeds the cash coming in."
+    "Its growth came mostly from higher oil and gas prices, and it spends more than it brings in while still paying shareholders a large dividend.",
+    "The price is low against today's profit and debt is moderate, but higher oil and gas prices did most of the work and it spends more than it brings in.",
+    "The price is low and debt is modest, but it depends on oil and gas prices and spends more than it brings in, even before its dividend.",
+    "Higher oil and gas prices did most of the work, spending uses up its cash, and big blocks of shares could be sold. A low price is the main offset.",
+    "The price is low and debt is moderate, but most growth came from higher oil and gas prices, and its spending leaves nothing to cover its dividend.",
+    "Nobody controls oil and gas prices, and it spends more than it brings in while prices are high, which is when producers should be building a cushion.",
+    "Operations earn real cash and debt is modest, but higher oil and gas prices did most of the work, and spending left nothing to cover payments to shareholders last quarter."
    ],
    "split": null,
-   "was": null,
+   "was": 2.6,
    "why": null,
-   "note": "b257c1a6"
+   "note": "91bfc948",
+   "judged": "2026-12-30"
   },
   "COUR": {
    "quarterEnd": "2026-09-30",
@@ -1016,18 +1020,19 @@
     1
    ],
    "said": [
-    "An early-stage company with plenty of cash but tiny sales and huge losses; at nearly 600 times sales, the price rests on sales that don't exist yet.",
+    "An early-stage company with plenty of cash but tiny sales and growing losses; at about 570 times sales, the price rests on sales that don't exist yet.",
     "A $16.7B value rests on $29.3M of yearly sales and very large losses, so even with plenty of cash the price depends almost entirely on hope.",
-    "It has plenty of cash, but hardly any sales, very large losses and a price near 600 times sales, so almost everything rests on hope.",
-    "A gamble on a distant future: the price is nearly 600 times tiny, uneven sales, and losses are very large. Its big cash pile buys time, not proof.",
+    "It has plenty of cash, but hardly any sales, very large losses and a price about 570 times sales, so almost everything rests on hope.",
+    "A gamble on unproven technology: the price is about 570 times tiny, uneven sales, and losses are very large. New orders and plenty of cash buy time, not proof.",
     "A promising technology with plenty of cash, but with tiny sales, very large losses and a price about 570 times yearly sales, the outcome is close to a guess.",
-    "Nobody yet knows when quantum computing will earn real money, and a price of nearly 600 times yearly sales treats success as almost certain.",
-    "The technology may be promising, but sales are tiny and fell over nine months. Losses are huge, and the price is nearly 600 times yearly sales."
+    "Nobody yet knows when quantum computing will earn real money, and a price of about 570 times yearly sales treats success as almost certain.",
+    "The technology may be promising, but nine-month sales fell to $22.3M, operations lost $765M, and the price is about 570 times a year of sales."
    ],
    "split": null,
-   "was": null,
+   "was": 1,
    "why": null,
-   "note": "07cc779e"
+   "note": "107b60d9",
+   "judged": "2026-12-30"
   },
   "NTSK": {
    "quarterEnd": "2026-10-31",

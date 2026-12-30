@@ -565,10 +565,11 @@
       h("strong", {}, c.name), h("span", { class: "big" }, `${mean(panel.companies[c.ticker].scores).toFixed(1)} of 5`), h("span", {}, `from the panel. Sales ${pct(c.growth)}`))));
 
     const SHOWN = 10, verdictRow = (c, rank) => row(c, notes[c.ticker], panel, open, { rank, line: panel.companies[c.ticker]?.verdict ?? c.sector });
-    const rejudged = Object.values(panel.companies).map((p) => p.judged).filter(Boolean).sort().pop(), again = best.filter((c) => panel.companies[c.ticker].judged).length;
+    const days = best.map((c) => panel.companies[c.ticker].judged).filter(Boolean).sort(), again = days.length;
+    const rejudged = again && (days[0] === days.at(-1) ? `on ${short(days[0])}` : `between ${short(days[0])} and ${short(days.at(-1))}`);
     const high = best.filter((c) => mean(panel.companies[c.ticker].scores) >= 4).length;
     $("#bestintro").textContent =
-      `${best.length} of the fastest growers, ranked by ${panel.judges.length} AI judges who weigh the business, its finances, the share price and the risks. Judged ${date(panel.judged)}${again ? `, and ${again} of them again on ${short(rejudged)} after corrections` : ""}. ${high ? `Only ${high} scored 4 or more out of 5.` : "None scored 4 or more out of 5."} All the judges are the same kind of AI, so treat this as one opinion, not a forecast.`;
+      `${best.length} of the fastest growers, ranked by ${panel.judges.length} AI judges who weigh the business, its finances, the share price and the risks. Judged ${date(panel.judged)}${again ? `, and ${again} of them again ${rejudged} after corrections` : ""}. ${high ? `Only ${high} scored 4 or more out of 5.` : "None scored 4 or more out of 5."} All the judges are the same kind of AI, so treat this as one opinion, not a forecast.`;
     $("#bestlist").append(rowHeads("Company", "Panel", "Sales growth", "Price to sales"), ...best.slice(0, SHOWN).map((c, i) => verdictRow(c, i + 1)));
     $("#bestmore").textContent = `Show all ${best.length}`;
     $("#bestmore").hidden = best.length <= SHOWN;

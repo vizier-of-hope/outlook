@@ -74,9 +74,9 @@
     "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
    },
    {
-    "text": "In September the US government agreed to give it up to $100M to help make its computers in the US, in return for a small stake.",
+    "text": "In September the US government agreed to put in up to $100M to help make its computers in the US, for about 0.9% of the company. None had been paid by September 30, and $44M depends on project goals.",
     "source": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-quantinuum",
-    "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026078680/quantinuum-424b3.htm"
+    "also": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026072454/qnt-20260930.htm"
    }
   ],
   "against": [
@@ -174,7 +174,7 @@
  },
  "MXL": {
   "researched": "2026-12-23",
-  "read": "It sells chips that move data inside AI data centers. Sales are rising fast, but it lost $14.5M over nine months and owes twice the cash it holds.",
+  "read": "It sells chips, including ones that move data inside AI data centers. Sales are rising fast and it made a $30.2M operating profit last quarter. But it lost $14.5M over nine months and owes twice the cash it holds.",
   "price": {
    "value": 48.47,
    "asOf": "2026-12-22",
@@ -201,7 +201,11 @@
    }
   ],
   "against": [
-   "Operations used $17.7M of cash in nine months, and pay in shares came to $67.3M.",
+   {
+    "text": "Operations used $17.7M of cash in nine months, $13.6M of it last quarter, when it reported a profit on operations. Pay in shares came to $67.3M in nine months.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1288469/000128846926000061/R8.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1288469/000128846926000051/mxl-20260630.htm"
+   },
    {
     "text": "Wells Fargo cut its target to $50 on December 17, so the average target may be out of date.",
     "source": "https://baseballnewssource.com/2026/12/17/maxlinear-nasdaqmxl-stock-price-target-lowered-at-wells-fargo-company/11386023.html"
@@ -416,8 +420,9 @@
     "source": "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
    },
    {
-    "text": "On September 30 it owed about $2.5B in convertible notes and $0.88B tied to royalties, against $1.5B in cash.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
+    "text": "On September 30 it owed about $3.4B: $2.48B in convertible notes and about $0.9B tied to royalties. It held $1.5B in cash, and $550M of the notes falls due in March. The $2.63B debt figure on this page leaves out the royalties entirely, but includes $125M of future interest.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/R17.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/R18.htm"
    },
    {
     "text": "That cash includes $934M raised in July from preferred shares, which rank ahead of ordinary ones. They pay 7% a year to start with, and can turn into ordinary shares at $137.79 each.",
@@ -493,7 +498,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
    },
    {
-    "text": "It brought in $33M more cash than it spent last quarter.",
+    "text": "It brought in $33M more cash than it spent last quarter, though over nine months it's still $112M behind.",
     "source": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm"
    }
   ],
@@ -662,7 +667,7 @@
   },
   "marketCap": {
    "value": 1983000000.0,
-   "note": "28.8M shares on the latest 10-Q"
+   "note": "28.8M shares on the latest 10-Q. Counting shares that could still be issued, 33.3M, it would be about $2.29B"
   },
   "target": {
    "value": 79.75,
@@ -694,11 +699,11 @@
     "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000009/eton-20260930.htm"
    },
    {
-    "text": "Its reported $35.2M profit included a one-time tax gain of $12.9M.",
+    "text": "Its reported $35.2M profit included a one-time tax gain of $12.9M. Its own adjusted profit, $16.5M, takes that out, adds back $5.2M of costs such as pay in shares, and counts $11.1M more tax.",
     "source": "https://www.sec.gov/Archives/edgar/data/0001710340/000171034026000006/eton-2026q332026xexx991.htm"
    },
    {
-    "text": "A small early study of a drug it's developing for Wilson disease, a build-up of copper, was mixed. In healthy volunteers it caused fewer side effects than Galzin, which Eton already sells, but blocked less copper.",
+    "text": "A drug it's developing for Wilson disease, a build-up of copper, did its main job less well than Galzin, which Eton already sells. In a small study of healthy volunteers it cut copper uptake by 12%, against 46%. But it caused fewer side effects.",
     "source": "https://www.sec.gov/Archives/edgar/data/1710340/000143774926035258/ex_1038124.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1710340/000143774926035258/eton20261104_8k.htm"
    }
@@ -919,7 +924,7 @@
  },
  "IOVA": {
   "researched": "2026-12-23",
-  "read": "Its skin cancer treatment is selling well and losses are shrinking. But the shares fell hard in October, when results in lung cancer let investors down.",
+  "read": "Its skin cancer treatment, Amtagvi, is selling well and losses are shrinking. But the shares fell hard in October, when results in lung cancer let investors down.",
   "price": {
    "value": 6.15,
    "asOf": "2026-12-22",
@@ -941,6 +946,11 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926123030/tm2628901d1_ex99-1.htm"
    },
    {
+    "text": "Its operations used about $4.5M of cash in July to September, down from about $61M in the three months before. About $21M of its $22.3M loss used no cash. The quarter before, unpaid bills and other timing took about $36M, so quarters can swing widely.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/R7.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/0001425205/000110465926091716/iova-20260630x10q.htm"
+   },
+   {
     "text": "It expects $410M to $420M of sales in 2026, raised in September from $350M to $370M. That needs about $118M to $128M for October to December, much the same as last quarter.",
     "source": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926123030/tm2628901d1_ex99-1.htm"
@@ -954,6 +964,11 @@
    {
     "text": "The shares fell about a third in one day on October 29, after updated lung cancer trial results.",
     "source": "https://www.gurufocus.com/news/9152393/iovance-biotherapeutics-iova-shares-drop-34-after-phase-2-lung-cancer-trial-results"
+   },
+   {
+    "text": "It leans on one treatment: US sales of Amtagvi were about $102M of its $121.5M in sales last quarter. The same interim chief executive has run the company since 2021.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926123030/tm2628901d1_ex99-1.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1425205/000155837025005702/iova-20250610xdef14a.htm"
    },
    {
     "text": "It used $137M of cash on operations in nine months, and raised $236M by selling new shares.",
@@ -1232,7 +1247,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000067/investordaycombineddeck.htm"
    },
    {
-    "text": "It expects joining with Sun Country to add about $180M a year to profit by late 2029, up from $140M, mostly from extra sales. Getting there costs $170M to $200M.",
+    "text": "It now expects joining with Sun Country to add about $180M a year to profit by late 2029, mostly from extra sales. Its earlier estimate was $140M. Getting there costs $170M to $200M.",
     "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000071/exhibit991investordaytrans.htm",
     "also": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000067/investordaycombineddeck.htm"
    }
@@ -1248,8 +1263,14 @@
     "also": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000053/algt-20261013.htm"
    },
    {
-    "text": "It plans to spend about $975M on planes and other equipment in 2027, its peak year, and doesn't expect to bring in more cash than it spends until 2029.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000071/exhibit991investordaytrans.htm"
+    "text": "Its operations used $211M of cash in July to September, because it paid $267M in bonuses owed to its pilots, mostly from earlier years.",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001362468/000136246826000062/a2026q38-kex991.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/0001362468/000136246826000065/algt-20260930.htm"
+   },
+   {
+    "text": "In nine months it paid $524M for planes, deposits on new ones and other equipment, while operations brought in $103M. The spending shown on this page leaves out the deposits, $304M. It plans to spend about $975M in 2027, its peak year, and doesn't expect to bring in more cash than it spends until 2029.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000071/exhibit991investordaytrans.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/R7.htm"
    },
    {
     "text": "It paid for Sun Country mostly with 8.6M new shares, worth $669M. That added 47% to its share count.",
@@ -1292,7 +1313,7 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
    },
    {
-    "text": "It lost $10.1M after a $52.7M loss on deals meant to protect it from price swings.",
+    "text": "It lost $10.1M after a $52.7M loss on deals meant to protect it from price swings. Such deals usually lose money when prices rise and help when they fall.",
     "source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844626000064/grnt-20261105xexx991.htm"
    },
    {
@@ -1301,7 +1322,7 @@
    },
    {
     "text": "Its biggest owners, funds run by Grey Rock, have handed 29.5M shares, about 22% of the company, to their own investors since August. Those investors are free to sell them.",
-    "source": "https://www.sec.gov/Archives/edgar/data/0001928446/000192844626000070/grnt-20261119xexx991.htm",
+    "source": "https://www.sec.gov/Archives/edgar/data/1928446/000110465926134355/xslSCHEDULE_13D_X02/primary_doc.xml",
     "also": "https://www.sec.gov/Archives/edgar/data/0001928446/000192844626000059/grnt-20260819xexx991.htm"
    }
   ]
