@@ -22,5 +22,21 @@
   "says": "Spending includes $42M on software and courses, added by hand from its filings.",
   "leavesOut": "Spending leaves out software and courses.",
   "sources": ["https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/R7.htm", "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000015/R8.htm"]
+ },
+ "BKSY": {
+  "quarterEnd": "2026-09-30",
+  "spending": {"12": {"satellite work in process": 44164000, "purchase of property and equipment": 15029000}, "9": {"satellite work in process": 35758000, "purchase of property and equipment": 10776000}},
+  "spentOn": "satellites and equipment",
+  "says": "Spending of $59M was added by hand from its filings.",
+  "leavesOut": "What it spends on satellites and equipment isn't shown.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/R6.htm", "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/R7.htm"]
+ },
+ "INSW": {
+  "quarterEnd": "2026-09-30",
+  "spending": {"12": {"expenditures for vessels": 351243000, "expenditures for other property": 1855000}, "9": {"expenditures for vessels": 199309000, "expenditures for other property": 1041000}},
+  "spentOn": "ships and other property",
+  "says": "Spending of $353M was added by hand from its filings. Selling ships and other property brought in $333M.",
+  "leavesOut": "What it spends on ships isn't shown.",
+  "sources": ["https://www.sec.gov/Archives/edgar/data/1679049/000110465926123078/R7.htm", "https://www.sec.gov/Archives/edgar/data/1679049/000110465926020113/R7.htm"]
  }
 }

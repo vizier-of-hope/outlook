@@ -319,7 +319,7 @@
   },
   "BKSY": {
    "quarterEnd": "2026-09-30",
-   "verdict": "Its newer satellites are winning business. But it still loses money over the year, last quarter's profit was an accounting gain, and it leans on selling new shares.",
+   "verdict": "Its newer satellites are winning business. But they cost far more than its operations bring in, last quarter's profit was an accounting gain, and it leans on loans and new shares.",
    "scores": [
     2,
     2,
@@ -330,19 +330,19 @@
     2
    ],
    "said": [
-    "Its main satellite image business has doubled, but total sales swing sharply, waiting orders slipped, and it has needed new shares while still losing money this year.",
-    "Its main business has doubled, but it has managed just one breakeven quarter, waiting orders have slipped, and it has relied on selling new shares for cash.",
-    "Demand is improving, but it lost $25.9M on operations in nine months, owes slightly more than it holds, and leaned on a $165M share sale this year.",
-    "Its main business doubled, but orders are shrinking, it barely broke even in its best quarter in two years, and new shares paid for most of its cash.",
-    "Its main business doubled, but sales are uneven, it lost money over nine months, waiting orders shrank, and much of its cash came from selling new shares.",
-    "Its newer satellites work and image sales have doubled, but satellites wear out, orders are slipping, and it sold $165M of new shares this year.",
-    "The core image business doubled, but last quarter's profit came from an accounting gain, operations lost $25.9M over nine months, and it sold $165M of new shares."
+    "Its main satellite image business has doubled, but satellites cost far more than the business brings in, debt is expensive, sales swing, and it relies on selling new shares.",
+    "Its main business has doubled and waiting orders are up 10% in a year, but satellites cost far more than operations bring in, so the price needs much bigger sales.",
+    "Demand is growing and it has about three years of cash, but satellites cost far more than its operations bring in, and it depends on a few customers.",
+    "Its main business doubled and the growth looks like its own, but satellites cost far more than it earns, and filling that gap may take more loans or new shares.",
+    "Newer satellites doubled its main business, but it only just breaks even before interest, satellite spending far exceeds the cash it brings in, and it may sell more shares.",
+    "Small satellite firms often run short of money before their satellites pay off; it has about three years of cash and improving sales, but relies on a few big customers.",
+    "Its image business is growing, but it isn't yet paying for its own satellites: it used about $71M in 12 months and relies on loans and new shares."
    ],
    "split": null,
-   "was": 2.3,
+   "was": 2.1,
    "why": null,
-   "note": "52f010dc",
-   "judged": "2026-12-29"
+   "note": "7fde6762",
+   "judged": "2026-12-30"
   },
   "ETON": {
    "quarterEnd": "2026-09-30",

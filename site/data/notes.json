@@ -433,7 +433,7 @@
  },
  "BKSY": {
   "researched": "2026-12-23",
-  "read": "It sells satellite images and analysis. Newer satellites have doubled its main business, but it only just broke even last quarter without an accounting gain, and lost $25.9M on operations over nine months.",
+  "read": "It sells satellite images and analysis. Newer satellites have doubled its main business, but it only just broke even last quarter before interest and an accounting gain, and lost $25.9M on operations over nine months.",
   "price": {
    "value": 18.85,
    "asOf": "2026-12-22",
@@ -455,13 +455,33 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
    },
    {
-    "text": "It now expects 2026 sales of $140M to $150M, up from $106.6M in 2025. To reach even the low end, it needs to repeat its best quarter in two years.",
-    "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results"
+    "text": "It now expects 2026 sales of $140M to $150M, up from $106.6M in 2025. The low end needs about $43M in October to December, and it has $45M of orders due in that time.",
+    "source": "https://finviz.com/news/416773/blacksky-reports-third-quarter-2026-results",
+    "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm"
+   },
+   {
+    "text": "Orders waiting to be filled rose 10% in a year, to $355.0M. $64.3M of them are due to become sales in 2027. A year earlier, $56.9M was due in 2026.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353925000107/bksy-20250930.htm"
+   },
+   {
+    "text": "Its operations brought in about $3.6M in July to September, after using $5.9M in the six months before. That was before $15.4M spent on satellites and equipment.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/R6.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/R6.htm"
+   },
+   {
+    "text": "It was named the only supplier of very sharp optical satellites for a planned 50-satellite network for Europe and other markets. Its release doesn't say how much that is worth to it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
    }
   ],
   "against": [
    {
-    "text": "Its $18.5M profit came from a $19.7M accounting gain. Profit from the business itself was $0.4M.",
+    "text": "Satellites cost a lot. In the 12 months to September 30 it spent $59M on satellites and equipment, plus $31M of launches paid for with loans. Its operations used $12M. It expects satellite spending to rise.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+    "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/R7.htm"
+   },
+   {
+    "text": "Its $18.5M profit came from a $19.7M accounting gain. Without that, it would have lost about $1.2M. Before interest, the business itself made $0.4M.",
     "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm"
    },
    {
@@ -470,7 +490,11 @@
     "also": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/bksy-20260630.htm"
    },
    {
-    "text": "On September 30 it owed $226M, slightly more than its $213M in cash and investments. It raised $165M this year by selling 4.2M new shares at about $39 each. They closed at $18.85 on December 22.",
+    "text": "On September 30 it owed $226M, slightly more than its $213M in cash and investments. Most of that isn't due before August 2030. It raised $165M this year by selling 4.2M new shares at about $39 each, and its current plan allows about $185M more. The shares closed at $18.85 on December 22.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm"
+   },
+   {
+    "text": "It depends on a few customers. US government agencies were half of last quarter's sales, and 43% over nine months. Two foreign customers were another 27% last quarter.",
     "source": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm"
    }
   ]
