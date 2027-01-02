@@ -331,10 +331,13 @@ def is_financial(sic):
 
 
 def periods(today):
-    """SEC's names for each calendar quarter and year since two Januaries ago."""
-    first, last = (today.year - 2) * 4, today.year * 4 + (today.month - 1) // 3
+    """SEC's names for each calendar quarter and year since three Januaries ago.
+
+    Two isn't enough early in a year. A fourth quarter is the full year less nine months, so
+    last year's needs figures from the year before, such as October 2024 in January 2027."""
+    first, last = (today.year - 3) * 4, today.year * 4 + (today.month - 1) // 3
     return [f"CY{i // 4}Q{i % 4 + 1}" for i in range(first, last + 1)] + [
-        f"CY{y}" for y in range(today.year - 2, today.year + 1)]
+        f"CY{y}" for y in range(today.year - 3, today.year + 1)]
 
 
 def scan(today):

@@ -115,7 +115,7 @@ class Scan(unittest.TestCase):
 
     def test_periods_reach_back_far_enough_for_a_year_on_year_fourth_quarter(self):
         p = u.periods(dt.date(2027, 2, 1))
-        self.assertEqual((p[0], p[8]), ("CY2025Q1", "CY2027Q1"))
+        self.assertEqual((p[0], p[12]), ("CY2024Q1", "CY2027Q1"))
         self.assertIn("CY2025", p)
 
     def test_recent_merger_vote_is_spotted(self):
@@ -148,6 +148,11 @@ class Scan(unittest.TestCase):
     def test_past_view_ignores_later_filings(self):
         facts = {"Revenues": {"units": {"USD": [fact("2025-01-01", "2025-03-31", 1, "2025-05-01"), Q3]}}}
         self.assertEqual(len(u.known_on(facts, "2025-06-01")["Revenues"]["units"]["USD"]), 1)
+
+    def test_january_still_reaches_back_for_an_odd_financial_year(self):
+        # A year ending in September 2025 starts in October 2024.
+        for day in (dt.date(2026, 12, 31), dt.date(2027, 1, 2), dt.date(2027, 9, 30)):
+            self.assertIn("CY2024Q4", u.periods(day))
 
 
 class Signals(unittest.TestCase):
