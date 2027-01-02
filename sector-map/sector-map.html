@@ -151,7 +151,7 @@ const RULES=[
   '右上角的小三角表示状态和前一个交易日不同。',
   '排名：把近 20 天涨跌、近 60 天涨跌、离 60 天高点的距离各排一次名，再取平均。默认显示前八名和固定的板块。',
   '原图没有公开算法，这些规则是对照原图推出来的近似。原图 130 格中有 112 格相同，名次不会完全一样。',
-  '美股收盘前更新时，最后一天用的是当时的价格，收盘后再更新一次就准了。',
+  '填过密钥后，只要页面开着，每个交易日收盘后（纽约时间 17:00 起）会自动更新。收盘前手动更新时，最后一天用的是当时的价格，收盘后会自动改正。',
   '这里只描述价格走势，不预测涨跌，也不是买卖建议。'];
 // 英文版：中文原文对应的英文
 const EN={
@@ -186,7 +186,7 @@ const RULES_EN=[
   'A small corner triangle means the status changed from the previous trading day.',
   'Ranking: funds are ranked by 20-day change, 60-day change and distance from their 60-day high, and the three ranks are averaged. The table shows the top eight and any you pinned.',
   'The original picture doesn’t publish its method. These rules are an approximation worked out from it: 112 of its 130 cells match, and the ranks won’t match exactly.',
-  'If you update before the US market closes, the last day uses the price at that moment. Update again after the close.',
+  'Once your key is saved, the map updates itself after each US trading day (from 5 pm New York time) whenever it is open. If you update before the close, the last day uses the price at that moment, and is corrected after the close.',
   'This only describes price trends. It doesn’t predict them, and it isn’t advice to buy or sell.'];
 </script>
 <script>
@@ -265,13 +265,16 @@ function place(el){
 addEventListener('click',e=>{if(held&&!held.contains(e.target)&&!$('#tip').contains(e.target)) hide()});
 addEventListener('keydown',e=>{if(e.key==='Escape') hide()}); for(const x of [$('#scroll'),window]) x.addEventListener('scroll',()=>held?place(held):hide());
 
-function load(p){ prices=p; R=p?compute(p):null; if(R) at=R.dates.length-1; draw(true); if(R) say() }
-function say(x){ $('#say').textContent=x??L(`收盘价截至 ${prices.dates.at(-1)}，共 ${Object.keys(R.rows).length} 个板块`,`Closing prices to ${prices.dates.at(-1)}, ${Object.keys(R.rows).length} sectors`) }
+function load(p){
+  const day=R&&at<R.dates.length-1?R.dates[at]:null; prices=p; R=p?compute(p):null; // keep an older day the reader is looking at
+  if(R){ const k=day?R.dates.indexOf(day):-1; at=k<0?R.dates.length-1:k } draw(true); if(R) say();
+}
+function say(x){ $('#say').textContent=x??L(`收盘价截至 ${prices.dates.at(-1)}，共 ${Object.keys(R.rows).length} 个板块。${store.get('key',null)?'打开时每天自动更新':'点“更新数据”填一次密钥，以后每天自动更新'}`,`Closing prices to ${prices.dates.at(-1)}, ${Object.keys(R.rows).length} sectors. ${store.get('key',null)?'Updates daily while open':'Click Update prices and add your key once for daily updates'}`) }
 
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function update(key){
   if(busy) return; busy=true; $('#update').disabled=true;
-  const want=['SPY',...FUNDS.map(f=>f.t)], got={}, bad=[];
+  const began=Date.now(), want=['SPY',...FUNDS.map(f=>f.t)], got={}, bad=[];
   try{
     for(let k=0;k<want.length;k+=8){
       const some=want.slice(k,k+8), t0=Date.now(); let j;
@@ -288,15 +291,27 @@ async function update(key){
     }
     if(!got.SPY) throw Error(L('没有取到 SPY，无法比较','SPY is missing, so the trading days can’t be lined up.'));
     const dates=[...got.SPY.keys()], close={}; for(const s in got) close[s]=dates.map(d=>got[s].get(d)??null);
-    const p={dates,close}; store.set('prices',p); store.set('tried',new Date().toDateString()); load(p);
+    const p={dates,close,at:began}; store.set('prices',p); store.set('failed',0); load(p);
     if(bad.length) say(L(`收盘价截至 ${dates.at(-1)}。没有取到：${bad.join('、')}`,`Closing prices to ${dates.at(-1)}. Not available: ${bad.join(', ')}`));
-  }catch(e){ say(e.message) } finally{ busy=false; $('#update').disabled=false }
+  }catch(e){ store.set('failed',Date.now()); say(e.message) } finally{ busy=false; $('#update').disabled=false }
 }
+// 最近一次美股收盘（纽约时间 17:00，留一小时等数据），周末不算；节假日最多多更新一次
+function lastClose(now){
+  const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',...o}).format(t);
+  for(let k=0;k<8;k++){
+    const t=now-k*864e5; if(/Sat|Sun/.test(ny(t,{weekday:'short'}))) continue;
+    const [m,d,y]=ny(t,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number); let c=Date.UTC(y,m-1,d,21); if(+ny(c,{hour:'numeric',hourCycle:'h23'})===16) c+=36e5;
+    if(c<=now) return c;
+  }
+  return 0;
+}
+function daily(){ const k=store.get('key',null), now=Date.now(); if(k&&!busy&&!document.hidden&&(prices?.at??0)<lastClose(now)&&now-store.get('failed',0)>36e5) update(k) }
+setInterval(daily,6e5); document.addEventListener('visibilitychange',daily);
 $('#update').onclick=()=>{const k=store.get('key',null); k?update(k):$('#ask').showModal()};
 $('#ask').onclose=()=>{const k=$('#key').value.trim(); $('#key').value=''; if($('#ask').returnValue==='ok'&&k){store.set('key',k); update(k)}};
 $('#all').onclick=()=>{all=!all; draw()}; $('#latest').onclick=()=>{at=R.dates.length-1; draw(true)};
 $('#lang').onclick=()=>{lang=L('en','zh'); store.set('lang',lang); hide(); words(); draw(); if(R&&!busy) say()};
-words(); load(prices);
+words(); load(prices); daily();
 </script>
 </body>
 </html>
