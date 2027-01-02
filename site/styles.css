@@ -141,12 +141,12 @@ td .bad, small.bad { color: var(--coral) }
 .facts small { display: block; font: 13px/1.35 Inter, system-ui, sans-serif; color: var(--soft) }
 .facts .bad { color: var(--coral) }
 .qhead { font-size: 14px; color: var(--soft); margin: 0 0 8px }
-.quarters { display: flex; align-items: flex-end; gap: 2px; height: 128px; border-bottom: 1px solid var(--ink) }
+.quarters { display: flex; align-items: flex-end; gap: 2px; height: 108px; border-bottom: 1px solid var(--ink) }
 .quarters div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center }
 .quarters i { display: block; width: min(100%, 44px); background: var(--pale); border-radius: 4px 4px 0 0; min-height: 2px }
 .quarters div:last-child i { background: var(--green) }
 .quarters div:hover i, .quarters div:focus-visible i { outline: 2px solid var(--coral) }
-.quarters b { font-size: 13px; white-space: nowrap; margin-bottom: 3px; font-weight: 600 }
+.qends b { color: var(--ink); font-weight: 600 }
 .qends { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); margin: 4px 0 18px }
 .widget { min-height: 220px }
 .widget iframe { color-scheme: light } /* keeps the embed see-through in dark mode */

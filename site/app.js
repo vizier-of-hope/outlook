@@ -101,15 +101,15 @@
     const q = c.quarters, max = Math.max(...q.map((x) => x.revenue));
     return [
       h("p", { class: "qhead" }, "Sales by quarter"),
-      h("div", { class: "quarters" }, q.map((x, i) =>
+      h("div", { class: "quarters" }, q.map((x) =>
         h("div", {
           tabindex: "0", role: "img",
           "aria-label": `Quarter ending ${quarter(x.end)}: ${money(x.revenue)}, ${pct(x.growth)} on a year ago`,
           ...tips(money(x.revenue), `Quarter ending ${quarter(x.end)}\n${x.growth == null ? "No year-ago figure" : pct(x.growth) + " on a year ago"}`),
         },
-        i === 0 || i === q.length - 1 ? h("b", {}, money(x.revenue)) : null,
-        h("i", { style: `height:${Math.max(0, x.revenue) / max * 82}%` })))),
-      h("div", { class: "qends" }, h("span", {}, quarter(q[0].end)), h("span", {}, quarter(q[q.length - 1].end))),
+        h("i", { style: `height:${Math.max(0, x.revenue) / max * 100}%` })))),
+      // Values go under the chart: above a bar, a taller neighbor would hide them on phones.
+      h("div", { class: "qends" }, [q[0], q[q.length - 1]].map((x) => h("span", {}, h("b", {}, money(x.revenue)), ` ${quarter(x.end)}`))),
     ];
   }
 
