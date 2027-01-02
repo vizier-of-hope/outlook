@@ -344,6 +344,11 @@ class History(unittest.TestCase):
         self.assertEqual(names, {"AAA": "A", "BBB": "B"})
         self.assertEqual(u.saved_days(None, None), ([], {}))
 
+    def test_a_corrected_day_beats_the_live_copy(self):
+        fixed = {"date": "2027-01-01", "top": [["AAA", 90]], "corrected": "2027-01-02"}
+        wrong = {"date": "2027-01-01", "top": [["BBB", 80]]}
+        self.assertEqual(u.saved_days({"days": [fixed]}, {"days": [wrong]})[0], [fixed])
+
     def test_unreadable_live_history_stops_publishing(self):
         def refuse(*_, **__):
             raise urllib.error.URLError("down")

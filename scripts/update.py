@@ -636,8 +636,10 @@ def judged(rows):
 
 def saved_days(local, live):
     """One entry a day from both copies of the history, oldest first. The live site
-    holds the days since the repository's copy was last committed."""
+    holds the days since the repository's copy was last committed, so it wins, except
+    over a day marked "corrected" here."""
     days = {d["date"]: d for h in (local, live) for d in (h or {}).get("days", [])}
+    days.update({d["date"]: d for d in (local or {}).get("days", []) if d.get("corrected")})
     names = {**(local or {}).get("names", {}), **(live or {}).get("names", {})}
     return [days[k] for k in sorted(days)], names
 

@@ -36,6 +36,8 @@ python3 scripts/update.py
 The workflow can't write to this repository, so new days of `history.json` live only on the
 published site. Every run copies them forward first, and stops if it can't read them. Commit
 the file now and then as a backup: `python3 scripts/update.py --history-only` fetches it.
+The live copy wins over this one, except for a day marked `corrected`. January 1, 2027 is marked:
+a bug dropped companies with odd financial years, so its list was restored from the days around it.
 
 ## Change what it follows
 

@@ -1,6 +1,14 @@
 {
  "days": [
-  {"date":"2026-12-23","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]}
+  {"date":"2026-12-23","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-24","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-25","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-28","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-29","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-30","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2026-12-31","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]},
+  {"date":"2027-01-01","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]],"corrected":"2027-01-02"},
+  {"date":"2027-01-02","top":[["URGN",100],["BBIO",100],["BKSY",100],["ETON",99],["LUNR",97],["SPCX",96],["DCTH",95],["SNDK",93],["SITM",93],["INSW",92],["AMBQ",92],["VSEC",92]]}
  ],
- "names": {"URGN": "UroGen Pharma", "BBIO": "BridgeBio", "BKSY": "BlackSky Technology", "ETON": "Eton Pharmaceuticals", "LUNR": "Intuitive Machines", "SPCX": "SpaceX", "DCTH": "Delcath Systems", "SNDK": "Sandisk", "SITM": "SiTime", "INSW": "International Seaways", "AMBQ": "Ambiq Micro", "VSEC": "VSE"}
+ "names": {"URGN": "UroGen Pharma", "BBIO": "BridgeBio", "BKSY": "BlackSky Technology", "ETON": "Eton Pharmaceuticals", "LUNR": "Intuitive Machines", "SPCX": "SpaceX", "DCTH": "Delcath Systems", "SNDK": "Sandisk", "SITM": "SiTime", "INSW": "International Seaways", "AMBQ": "Ambiq Micro", "VSEC": "VSE", "LSCC": "Lattice Semiconductor"}
 }
