@@ -65,26 +65,31 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 a{color:var(--link)}
 .empty{padding:36px 12px;color:var(--dim);border:1px dashed var(--line);border-radius:8px}
 @media (max-width:600px){thead .end{visibility:visible} :root{--cell:42px;--gap:4px;--name:128px} main{padding:10px 8px 24px} .legend{gap:4px 14px;font-size:13px} .name b{font-size:14px} .name em{margin-left:5px;font-size:11px} .name span{font-size:11px}}
+:lang(en) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root:lang(en){--name:196px}
+:lang(en) .cell{font-size:12.5px} :lang(en) .name b{font-size:14px}
+@media (max-width:600px){:root:lang(en){--name:134px} :lang(en) .cell{font-size:11.5px} :lang(en) .name b{font-size:12.5px}}
 </style>
 </head>
 <body>
 <main>
   <ul class="legend" id="legend"></ul>
   <div class="bar">
-    <button id="update">更新数据</button>
+    <button id="update" data-en="Update prices">更新数据</button>
     <button id="all" aria-pressed="false">显示全部</button>
-    <button id="latest" hidden>回到最新</button>
+    <button id="latest" data-en="Back to latest" hidden>回到最新</button>
+    <button id="lang">English</button>
     <span class="say" id="say" role="status"></span>
   </div>
-  <div class="scroll" id="scroll" tabindex="0" aria-label="板块结构表，可左右滚动"><div class="empty">还没有数据。点“更新数据”，填入 Twelve Data 的免费密钥即可。</div></div>
-  <details><summary>每个字是怎么算出来的</summary><div id="rules"></div></details>
+  <div class="scroll" id="scroll" tabindex="0" aria-label="板块结构表，可左右滚动"><div class="empty" data-en="No prices yet. Click Update prices and enter your free Twelve Data key.">还没有数据。点“更新数据”，填入 Twelve Data 的免费密钥即可。</div></div>
+  <details><summary data-en="How each status is worked out">每个字是怎么算出来的</summary><div id="rules"></div></details>
 </main>
 <div id="tip" hidden></div>
 <dialog id="ask"><form method="dialog">
-  <h2>Twelve Data 密钥</h2>
-  <p>在 <a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">twelvedata.com</a> 可以看到你的免费密钥。它只保存在这个浏览器里，只发给 Twelve Data。</p>
+  <h2 data-en="Twelve Data key">Twelve Data 密钥</h2>
+  <p><span data-en="Your free key is at ">你的免费密钥在 </span><a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">twelvedata.com</a><span data-en=". It is saved only in this browser and sent only to Twelve Data.">。它只保存在这个浏览器里，只发给 Twelve Data。</span></p>
   <input id="key" autocomplete="off" spellcheck="false" aria-label="密钥">
-  <div class="acts"><button value="no">取消</button><button value="ok">保存并更新</button></div>
+  <div class="acts"><button value="no" data-en="Cancel">取消</button><button value="ok" data-en="Save and update">保存并更新</button></div>
 </form></dialog>
 <script id="data" type="application/json">null</script>
 <script>
@@ -148,10 +153,47 @@ const RULES=[
   '原图没有公开算法，这些规则是对照原图推出来的近似。原图 130 格中有 112 格相同，名次不会完全一样。',
   '美股收盘前更新时，最后一天用的是当时的价格，收盘后再更新一次就准了。',
   '这里只描述价格走势，不预测涨跌，也不是买卖建议。'];
+// 英文版：中文原文对应的英文
+const EN={
+  网络安全:'Cybersecurity',防务科技:'Defense tech',房地产:'Real estate',公用事业:'Utilities',非必需消费:'Consumer discretionary',必需消费:'Consumer staples',医疗保健:'Health care',云计算:'Cloud computing',基因科技:'Genomics',半导体:'Semiconductors',
+  科技:'Technology',金融:'Financials',能源:'Energy',工业:'Industrials',原材料:'Materials',通信服务:'Communication services',软件:'Software',区域银行:'Regional banks',住宅建筑:'Homebuilders',零售:'Retail',运输:'Transport',航空公司:'Airlines',
+  太阳能:'Solar',锂电池:'Lithium batteries',铀与核能:'Uranium & nuclear',黄金矿业:'Gold miners',铜矿:'Copper miners',金属采矿:'Metals & mining',油田服务:'Oil services',油气开采:'Oil & gas producers',机器人:'Robotics',创新科技:'Innovation',金融科技:'Fintech',基础设施:'Infrastructure',太空:'Space',量子计算:'Quantum computing',
+  主:'Lead',升:'Rise',歧:'Mixed',缓:'Cool',损:'Weak',破:'Down',
+  中期主线:'Leading trend',结构改善:'Trend improving',结构分歧:'Mixed signals',主线降温:'Leader cooling',结构受损:'Trend damaged',结构破坏:'Trend broken',
+  '价格在 20 日和 50 日线上方，20 日线也高于 50 日线。':'The price is above its 20- and 50-day averages, and the 20-day is above the 50-day.',
+  '价格回到 20 日和 50 日线上方，但离 200 日线还差得多。':'The price is back above its 20- and 50-day averages, but still well below the 200-day.',
+  '价格跌破 20 日线，正贴着 200 日线，方向不明。':'The price is below its 20-day average and right at the 200-day, so the direction is unclear.',
+  '价格跌破 20 日线，但还在 50 日和 200 日线上方。':'The price is below its 20-day average, but still above the 50- and 200-day.',
+  '价格跌破 20 日和 200 日线，只剩 50 日线支撑。':'The price is below its 20- and 200-day averages, and only above the 50-day.',
+  '价格跌破 50 日线，但 20 日线仍高于 50 日线，长期趋势还在。':'The price is below its 50-day average, but the 20-day is still above the 50-day and the long-term trend holds.',
+  '价格跌破 50 日线，也略低于 200 日线。':'The price is below its 50-day average and slightly below the 200-day.',
+  '价格跌破 50 日线，并明显低于 200 日线。':'The price is below its 50-day average and clearly below the 200-day.',
+  '价格连续两天以上站在 20、50、200 日线上方。':'The price has been above its 20-, 50- and 200-day averages for at least two days.',
+  '价格刚站上 20、50、200 日线，还要再站稳一天。':'The price has just moved above its 20-, 50- and 200-day averages. It needs to hold one more day.',
+  '价格低于 20 日线，20 日线又低于 50 日线。':'The price is below its 20-day average, which is below the 50-day.',
+  '价格在 20 日线上方，20 日线开始上升。':'The price is above its 20-day average, which has started to rise.',
+  '价格在 20 日线上方，但 20 日线还在下降，也低于 50 日线。':'The price is above its 20-day average, but that average is still falling and below the 50-day.',
+  '20 日线还在下降，价格也低于 200 日线。':'The 20-day average is still falling, and the price is below the 200-day.',
+  '较 20 日线':'vs 20-day average','较 50 日线':'vs 50-day average','较 200 日线':'vs 200-day average','20 日线':'20-day average',上升:'Rising',下降:'Falling','近 20 天涨跌':'20-day change','近 60 天涨跌':'60-day change','离 60 天高点':'From 60-day high'
+};
+const RULES_EN=[
+  'Lead: the price is above its 20- and 50-day averages, the 20-day is above the 50-day, and the price is no more than 2% below the 200-day. Or the price has been above all three averages for two days in a row.',
+  'Rise: the price is above its 20-day average, which has started to rise. Or it is the first day above all three averages. Or the price is above its 20- and 50-day averages but still more than 2% below the 200-day.',
+  'Mixed: the signals conflict. The 20-day average is still above the 50-day, but the price is below the 50-day and above the 200-day, or is below the 20-day and within 0.5% of the 200-day.',
+  'Cool: the 20-day average is above the 50-day. The price is below the 20-day, but still above the 50- and 200-day.',
+  'Weak: the 20-day average is above the 50-day, but the price is below the 20- and 200-day, though not far enough for Down. Or the 20-day average is below the 50-day and still falling, and the price is above only the 20- and 200-day.',
+  'Down: the 20-day average is below the 50-day, and the price is below the 20-day. Or the 20-day average is below the 50-day and falling, and the price is below the 200-day. Or the price is below its 50-day average and more than 2% below the 200-day.',
+  'A small corner triangle means the status changed from the previous trading day.',
+  'Ranking: funds are ranked by 20-day change, 60-day change and distance from their 60-day high, and the three ranks are averaged. The table shows the top eight and any you pinned.',
+  'The original picture doesn’t publish its method. These rules are an approximation worked out from it: 112 of its 130 cells match, and the ranks won’t match exactly.',
+  'If you update before the US market closes, the last day uses the price at that moment. Update again after the close.',
+  'This only describes price trends. It doesn’t predict them, and it isn’t advice to buy or sell.'];
 </script>
 <script>
 const $=s=>document.querySelector(s), mk=(t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sectormap.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sectormap.'+k,JSON.stringify(v))}catch{}}};
+let lang=store.get('lang',/^zh/i.test(navigator.language)?'zh':'en');
+const L=(zh,en)=>lang==='en'?en:zh, word=x=>lang==='en'?EN[x]??x:x, MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), month=m=>L(`${m}月`,MON[m-1]);
 const SHOW=64, TOP=8;
 let watch=new Set(store.get('watch',['XLV','ARKG','SOXX'])), pinned=new Set(store.get('pin',['ARKG','SOXX']));
 let prices=newer(JSON.parse($('#data').textContent),store.get('prices',null)), R=null, at=null, all=false, busy=false;
@@ -159,35 +201,41 @@ let prices=newer(JSON.parse($('#data').textContent),store.get('prices',null)), R
 function newer(a,b){ const end=p=>p?.dates?.at(-1)??''; return end(b)>=end(a)&&b?b:a }
 const colour=s=>`var(--${s})`, sign=(x,d=1)=>x==null?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d)+'%';
 
+function words(){
+  document.documentElement.lang=L('zh-CN','en'); document.title=L('板块结构图','Sector map');
+  for(const e of document.querySelectorAll('[data-en]')){ e.dataset.zh??=e.textContent; e.textContent=L(e.dataset.zh,e.dataset.en) }
+  $('#scroll').setAttribute('aria-label',L('板块结构表，可左右滚动','Sector map, scrolls sideways')); $('#key').setAttribute('aria-label',L('密钥','Key'));
+  $('#lang').textContent=L('English','中文'); $('#lang').lang=L('en','zh-CN'); $('#legend').replaceChildren(); $('#rules').replaceChildren(); legend();
+}
 function legend(){
-  for(const [s,t] of Object.entries(STATES)){const li=mk('li'),i=mk('i'); i.style.setProperty('--c',colour(s)); li.append(i,`${s} · ${t}`); $('#legend').append(li)}
-  const li=mk('li','none'); li.append(mk('i'),'缺失'); $('#legend').append(li);
-  const ol=mk('ul'); for(const r of RULES) ol.append(mk('li',null,r)); $('#rules').append(ol);
+  for(const [s,t] of Object.entries(STATES)){const li=mk('li'),i=mk('i'); i.style.setProperty('--c',colour(s)); li.append(i,`${word(s)} · ${word(t)}`); $('#legend').append(li)}
+  const li=mk('li','none'); li.append(mk('i'),L('缺失','No data')); $('#legend').append(li);
+  const ol=mk('ul'); for(const r of L(RULES,RULES_EN)) ol.append(mk('li',null,r)); $('#rules').append(ol);
 }
 
 function draw(toEnd){
   $('#latest').hidden=!R||at===R.dates.length-1;
-  $('#all').setAttribute('aria-pressed',all); $('#all').textContent=all?'只看前八和固定':'显示全部';
+  $('#all').setAttribute('aria-pressed',all); $('#all').textContent=all?L('只看前八和固定','Top 8 and pinned'):L('显示全部','Show all');
   if(!R) return;
   const last=at, first=Math.max(R.start,last-SHOW+1), keep=$('#scroll').scrollLeft;
   const rows=FUNDS.filter(f=>R.rows[f.t]&&R.rows[f.t].rank[last]).sort((a,b)=>R.rows[a.t].rank[last]-R.rows[b.t].rank[last])
     .filter(f=>all||R.rows[f.t].rank[last]<=TOP||pinned.has(f.t));
-  const t=mk('table'), h=mk('tr'), hd=mk('thead'), tb=mk('tbody'); h.append(mk('th','name','板块 / 当前排名')); hd.append(h);
+  const t=mk('table'), h=mk('tr'), hd=mk('thead'), tb=mk('tbody'); h.append(mk('th','name',L('板块 / 当前排名','Sector / rank'))); hd.append(h);
   for(let i=first;i<=last;i++){
     const d=R.dates[i], th=mk('th'), b=mk('button',null,d.slice(8)); th.scope='col';
     const turn=i===first||d.slice(5,7)!==R.dates[i-1].slice(5,7);
-    th.append(mk('small',turn?'':'end',turn||i===last?`${+d.slice(5,7)}月`:''),b);
-    b.title=`把 ${d} 当作最后一天`; b.setAttribute('aria-label',`${d}，当作最后一天`); if(i===last) b.setAttribute('aria-current','date');
+    th.append(mk('small',turn?'':'end',turn||i===last?month(+d.slice(5,7)):''),b);
+    b.title=L(`把 ${d} 当作最后一天`,`Show the map as of ${d}`); b.setAttribute('aria-label',L(`${d}，当作最后一天`,`${d}, show the map as of this day`)); if(i===last) b.setAttribute('aria-current','date');
     b.onclick=()=>{at=i; draw(true)}; h.append(th);
   }
   for(const f of rows){
     const r=R.rows[f.t], tr=mk('tr'), th=mk('th','name'), b=mk('button'); th.scope='row';
-    const n=mk('b',null,f.n); b.append(n); if(watch.has(f.t)) b.append(mk('em',null,'关注'));
-    b.append(mk('span',null,`${f.t} · 第${r.rank[last]}${pinned.has(f.t)?' · 固定':''}`)); b.onclick=e=>tip(e.currentTarget,f,last,true); th.append(b); tr.append(th);
+    const n=mk('b',null,word(f.n)); b.append(n); if(watch.has(f.t)) b.append(mk('em',null,L('关注','Watch')));
+    b.append(mk('span',null,`${f.t} · ${L('第','#')}${r.rank[last]}${pinned.has(f.t)?L(' · 固定',' · Pinned'):''}`)); b.onclick=e=>tip(e.currentTarget,f,last,true); th.append(b); tr.append(th);
     for(let i=first;i<=last;i++){
-      const td=mk('td'), s=r.st[i], c=mk('button','cell'+(s?'':' none')+(s&&r.st[i-1]&&r.st[i-1]!==s?' new':''),s||'');
+      const td=mk('td'), s=r.st[i], c=mk('button','cell'+(s?'':' none')+(s&&r.st[i-1]&&r.st[i-1]!==s?' new':''),word(s||''));
       if(s) c.style.setProperty('--c',colour(s));
-      c.setAttribute('aria-label',`${f.n} ${R.dates[i]} ${s?STATES[s]:'缺失'}`);
+      c.setAttribute('aria-label',`${word(f.n)} ${R.dates[i]} ${s?word(STATES[s]):L('缺失','No data')}`);
       c.onmouseenter=e=>tip(e.currentTarget,f,i); c.onmouseleave=()=>{if(!held) hide()}; c.onclick=e=>tip(e.currentTarget,f,i,true); td.append(c); tr.append(td);
     }
     tb.append(tr);
@@ -200,11 +248,11 @@ function hide(){held=null; $('#tip').hidden=true}
 function tip(el,f,i,hold){
   if(held&&!hold) return; if(hold&&held===el) return hide(); held=hold?el:null;
   const r=R.rows[f.t], s=r.st[i], p=r.st[i-1], x=r.info[i], box=$('#tip'); box.replaceChildren();
-  box.append(mk('h3',null,`${f.n} ${f.t} · ${R.dates[i]}`));
-  box.append(mk('p',null,s?`${s} · ${STATES[s]}${p&&p!==s?`（前一天是“${p}”）`:''}`:'缺失：这一天没有足够的价格'));
-  if(s){ box.append(mk('p',null,x.why)); const dl=mk('dl'); for(const [k,v] of x.facts(sign)) dl.append(mk('dt',null,k),mk('dd',null,v)); box.append(dl) }
+  box.append(mk('h3',null,`${word(f.n)} ${f.t} · ${R.dates[i]}`));
+  box.append(mk('p',null,s?`${word(s)} · ${word(STATES[s])}${p&&p!==s?L(`（前一天是“${p}”）`,` (was ${word(p)} the day before)`):''}`:L('缺失：这一天没有足够的价格','No data: not enough prices for this day')));
+  if(s){ box.append(mk('p',null,word(x.why))); const dl=mk('dl'); for(const [k,v] of x.facts(sign)) dl.append(mk('dt',null,word(k)),mk('dd',null,word(v))); box.append(dl) }
   if(hold&&el.parentElement.classList.contains('name')){
-    const a=mk('div','acts'); for(const [set,key,on,off] of [[watch,'watch','取消关注','关注'],[pinned,'pin','取消固定','固定']]){
+    const a=mk('div','acts'); for(const [set,key,on,off] of [[watch,'watch',L('取消关注','Stop watching'),L('关注','Watch')],[pinned,'pin',L('取消固定','Unpin'),L('固定','Pin')]]){
       const b=mk('button',null,set.has(f.t)?on:off); b.onclick=()=>{set.has(f.t)?set.delete(f.t):set.add(f.t); store.set(key,[...set]); hide(); draw()}; a.append(b)}
     box.append(a);
   }
@@ -218,7 +266,7 @@ addEventListener('click',e=>{if(held&&!held.contains(e.target)&&!$('#tip').conta
 addEventListener('keydown',e=>{if(e.key==='Escape') hide()}); for(const x of [$('#scroll'),window]) x.addEventListener('scroll',()=>held?place(held):hide());
 
 function load(p){ prices=p; R=p?compute(p):null; if(R) at=R.dates.length-1; draw(true); if(R) say() }
-function say(x){ $('#say').textContent=x??`收盘价截至 ${prices.dates.at(-1)}，共 ${Object.keys(R.rows).length} 个板块` }
+function say(x){ $('#say').textContent=x??L(`收盘价截至 ${prices.dates.at(-1)}，共 ${Object.keys(R.rows).length} 个板块`,`Closing prices to ${prices.dates.at(-1)}, ${Object.keys(R.rows).length} sectors`) }
 
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function update(key){
@@ -227,27 +275,28 @@ async function update(key){
   try{
     for(let k=0;k<want.length;k+=8){
       const some=want.slice(k,k+8), t0=Date.now(); let j;
-      say(`正在更新 ${k}/${want.length}，免费密钥每分钟只能取 8 个…`);
+      say(L(`正在更新 ${k}/${want.length}，免费密钥每分钟只能取 8 个…`,`Updating ${k} of ${want.length}. A free key allows 8 a minute…`));
       for(let go=0;;go++){
         try{ j=await (await fetch(`https://api.twelvedata.com/time_series?symbol=${some}&interval=1day&outputsize=${DAYS}&order=ASC&apikey=${encodeURIComponent(key)}`)).json() }
-        catch{ if(go>1) throw Error('连不上 Twelve Data，请检查网络后再试'); await wait(4000); continue }
-        if(j.code===401){ store.set('key',null); throw Error('密钥不对，请重新填写') }
-        if(j.code===429){ if(/day/i.test(j.message)||go>2) throw Error('今天的免费次数用完了，明天再试'); await wait(61000); continue }
-        if(j.code) throw Error('Twelve Data 没有给出数据：'+j.message); break;
+        catch{ if(go>1) throw Error(L('连不上 Twelve Data，请检查网络后再试','Can’t reach Twelve Data. Check your connection and try again.')); await wait(4000); continue }
+        if(j.code===401){ store.set('key',null); throw Error(L('密钥不对，请重新填写','That key didn’t work. Click Update prices to enter it again.')) }
+        if(j.code===429){ if(/day/i.test(j.message)||go>2) throw Error(L('今天的免费次数用完了，明天再试','You’ve used today’s free requests. Try again tomorrow.')); await wait(61000); continue }
+        if(j.code) throw Error(L('Twelve Data 没有给出数据：','Twelve Data sent no prices: ')+j.message); break;
       }
       for(const s of some){const v=some.length===1&&j.values?j:j[s]; v?.values?got[s]=new Map(v.values.map(x=>[x.datetime,+x.close])):bad.push(s)}
       if(k+8<want.length) await wait(Math.max(0,61500-(Date.now()-t0)));
     }
-    if(!got.SPY) throw Error('没有取到 SPY，无法比较');
+    if(!got.SPY) throw Error(L('没有取到 SPY，无法比较','SPY is missing, so the trading days can’t be lined up.'));
     const dates=[...got.SPY.keys()], close={}; for(const s in got) close[s]=dates.map(d=>got[s].get(d)??null);
     const p={dates,close}; store.set('prices',p); store.set('tried',new Date().toDateString()); load(p);
-    if(bad.length) say(`收盘价截至 ${dates.at(-1)}。没有取到：${bad.join('、')}`);
+    if(bad.length) say(L(`收盘价截至 ${dates.at(-1)}。没有取到：${bad.join('、')}`,`Closing prices to ${dates.at(-1)}. Not available: ${bad.join(', ')}`));
   }catch(e){ say(e.message) } finally{ busy=false; $('#update').disabled=false }
 }
 $('#update').onclick=()=>{const k=store.get('key',null); k?update(k):$('#ask').showModal()};
 $('#ask').onclose=()=>{const k=$('#key').value.trim(); $('#key').value=''; if($('#ask').returnValue==='ok'&&k){store.set('key',k); update(k)}};
 $('#all').onclick=()=>{all=!all; draw()}; $('#latest').onclick=()=>{at=R.dates.length-1; draw(true)};
-legend(); load(prices);
+$('#lang').onclick=()=>{lang=L('en','zh'); store.set('lang',lang); hide(); words(); draw(); if(R&&!busy) say()};
+words(); load(prices);
 </script>
 </body>
 </html>

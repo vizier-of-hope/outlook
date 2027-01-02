@@ -152,7 +152,7 @@ for the live prices.
 
 `sector-map/sector-map.html` is a separate program, not part of the site. Open it in a browser: it
 shows a daily trend status for 36 US sector funds, worked out from their 20-, 50- and 200-day
-averages. "更新数据" fetches closing prices with your own free Twelve Data key, which stays in that
+averages, in English or Chinese. "Update prices" fetches closing prices with your own free Twelve Data key, which stays in that
 browser. Don't commit a copy with prices in it: they are for personal use, and this repository is public.
 
 ## Scoring
