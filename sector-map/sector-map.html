@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>板块结构图</title>
+<style>
+:root{
+  --bg:#1c2a3b; --panel:#1f2d3f; --line:#35465a; --ink:#eef3f9; --dim:#9fb0c3; --link:#7ea6f0;
+  --主:#74adf8; --升:#5fd0bd; --歧:#aab7c9; --缓:#e6c46c; --损:#f0a077; --破:#f08bab;
+  --cell:52px; --gap:5px; --name:178px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "PingFang SC","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+button[aria-pressed=true]{background:#2d4568;border-color:#4b6b9a}
+main{max-width:1240px;margin:0 auto;padding:14px 14px 28px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 14px;padding:0;list-style:none;color:#d3ddea}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:var(--c)}
+.legend .none i{background:none;border:1px dashed var(--dim)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.bar .say{color:var(--dim);margin-left:4px}
+.scroll{overflow-x:auto;scrollbar-color:#45586f transparent;padding-bottom:6px}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+th,td{padding:0;font-weight:400;text-align:center}
+thead th{vertical-align:bottom;height:44px;border-bottom:1px solid var(--line);color:#d3ddea}
+thead small{display:block;font-size:11px;color:var(--dim);line-height:1.2;height:14px;white-space:nowrap}
+thead .end{visibility:hidden}
+thead button{border:0;border-radius:4px;padding:1px 0 5px;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+thead button[aria-current=date]{color:#fff;font-weight:700}
+.name{position:sticky;left:0;z-index:2;width:var(--name);min-width:var(--name);background:var(--panel);text-align:left;border-bottom:1px solid #2a3a4e;padding:0 8px 0 4px}
+thead .name{border-bottom-color:var(--line);padding-bottom:7px;color:#c2cedd}
+.name button{border:0;padding:4px 0;width:100%;text-align:left;border-radius:4px;display:block;line-height:1.3}
+.name b{font-size:16px;font-weight:600}
+.name em{font-style:normal;font-size:12px;color:var(--link);margin-left:7px}
+.name span{display:block;font-size:12px;color:var(--dim)}
+td{width:calc(var(--cell) + var(--gap));min-width:calc(var(--cell) + var(--gap));padding:5px 0 5px var(--gap)}
+thead th:not(.name){width:calc(var(--cell) + var(--gap));min-width:calc(var(--cell) + var(--gap));padding-left:var(--gap)}
+.cell{position:relative;display:block;width:var(--cell);height:36px;padding:0;border-radius:5px;font-size:15px;font-weight:600;
+  color:var(--c);background:color-mix(in srgb,var(--c) 19%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 34%,var(--bg))}
+.cell:hover{border-color:var(--c)}
+.cell.new::after{content:"";position:absolute;top:2px;right:2px;border:solid transparent;border-width:0 0 7px 7px;border-top:0;border-right:0;
+  width:7px;height:7px;border:0;background:#e9eff7;clip-path:polygon(0 0,100% 0,100% 100%)}
+.cell.none{background:none;border:1px dashed var(--line);color:var(--dim)}
+#tip{position:fixed;z-index:9;max-width:290px;padding:10px 12px;border-radius:8px;background:#0f1a28;border:1px solid #46586e;box-shadow:0 8px 24px #0008;font-size:13px}
+#tip[hidden]{display:none}
+#tip h3{margin:0 0 4px;font-size:14px}
+#tip p{margin:4px 0;color:#d3ddea}
+#tip dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:6px 0 0;color:var(--dim)}
+#tip dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#tip .acts{display:flex;gap:6px;margin-top:9px}
+details{margin-top:16px;color:#c2cedd;max-width:780px}
+summary{cursor:pointer;color:var(--ink)}
+details li{margin:4px 0}
+dialog{background:#172436;color:var(--ink);border:1px solid #46586e;border-radius:10px;max-width:430px;padding:18px 20px}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog p{color:#c2cedd;margin:8px 0}
+dialog input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:#0f1a28}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+a{color:var(--link)}
+.empty{padding:36px 12px;color:var(--dim);border:1px dashed var(--line);border-radius:8px}
+@media (max-width:600px){thead .end{visibility:visible} :root{--cell:42px;--gap:4px;--name:128px} main{padding:10px 8px 24px} .legend{gap:4px 14px;font-size:13px} .name b{font-size:14px} .name em{margin-left:5px;font-size:11px} .name span{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <ul class="legend" id="legend"></ul>
+  <div class="bar">
+    <button id="update">更新数据</button>
+    <button id="all" aria-pressed="false">显示全部</button>
+    <button id="latest" hidden>回到最新</button>
+    <span class="say" id="say" role="status"></span>
+  </div>
+  <div class="scroll" id="scroll" tabindex="0" aria-label="板块结构表，可左右滚动"><div class="empty">还没有数据。点“更新数据”，填入 Twelve Data 的免费密钥即可。</div></div>
+  <details><summary>每个字是怎么算出来的</summary><div id="rules"></div></details>
+</main>
+<div id="tip" hidden></div>
+<dialog id="ask"><form method="dialog">
+  <h2>Twelve Data 密钥</h2>
+  <p>在 <a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">twelvedata.com</a> 可以看到你的免费密钥。它只保存在这个浏览器里，只发给 Twelve Data。</p>
+  <input id="key" autocomplete="off" spellcheck="false" aria-label="密钥">
+  <div class="acts"><button value="no">取消</button><button value="ok">保存并更新</button></div>
+</form></dialog>
+<script id="data" type="application/json">null</script>
+<script>
+// 计算部分：输入每天的收盘价，输出每个板块每天的状态和排名
+const FUNDS=Object.entries({HACK:'网络安全',SHLD:'防务科技',XLRE:'房地产',XLU:'公用事业',XLY:'非必需消费',XLP:'必需消费',XLV:'医疗保健',SKYY:'云计算',ARKG:'基因科技',SOXX:'半导体',
+  XLK:'科技',XLF:'金融',XLE:'能源',XLI:'工业',XLB:'原材料',XLC:'通信服务',IGV:'软件',KRE:'区域银行',ITB:'住宅建筑',XRT:'零售',IYT:'运输',JETS:'航空公司',
+  TAN:'太阳能',LIT:'锂电池',URA:'铀与核能',GDX:'黄金矿业',COPX:'铜矿',XME:'金属采矿',OIH:'油田服务',XOP:'油气开采',BOTZ:'机器人',ARKK:'创新科技',FINX:'金融科技',PAVE:'基础设施',UFO:'太空',QTUM:'量子计算'}).map(([t,n])=>({t,n}));
+const STATES={主:'中期主线',升:'结构改善',歧:'结构分歧',缓:'主线降温',损:'结构受损',破:'结构破坏'};
+const SET={near:.005,deep:.02,turn:3}, DAYS=330;
+
+function averages(c,n){ const o=Array(c.length).fill(null); let s=0; for(let i=0;i<c.length;i++){ s+=c[i]; if(i>=n) s-=c[i-n]; if(i>=n-1) o[i]=s/n } return o }
+
+// c 收盘价；a、b、l 是 20、50、200 日均线；up 表示 20 日线在上升；yes 表示前一天也站在三条线上方
+function status({c,a,b,l,up,before}){
+  const far=c/l-1, above=c>=a&&c>=b;
+  if(a>=b){
+    if(above) return far>=-SET.deep?['主','价格在 20 日和 50 日线上方，20 日线也高于 50 日线。']:['升','价格回到 20 日和 50 日线上方，但离 200 日线还差得多。'];
+    if(Math.abs(far)<=SET.near) return ['歧','价格跌破 20 日线，正贴着 200 日线，方向不明。'];
+    if(c>=b) return far>0?['缓','价格跌破 20 日线，但还在 50 日和 200 日线上方。']:['损','价格跌破 20 日和 200 日线，只剩 50 日线支撑。'];
+    if(far>0) return ['歧','价格跌破 50 日线，但 20 日线仍高于 50 日线，长期趋势还在。'];
+    return far>=-SET.deep?['损','价格跌破 50 日线，也略低于 200 日线。']:['破','价格跌破 50 日线，并明显低于 200 日线。'];
+  }
+  if(above&&far>0) return before?['主','价格连续两天以上站在 20、50、200 日线上方。']:['升','价格刚站上 20、50、200 日线，还要再站稳一天。'];
+  if(c<a) return ['破','价格低于 20 日线，20 日线又低于 50 日线。'];
+  if(up) return ['升','价格在 20 日线上方，20 日线开始上升。'];
+  return far>0?['损','价格在 20 日线上方，但 20 日线还在下降，也低于 50 日线。']:['破','20 日线还在下降，价格也低于 200 日线。'];
+}
+
+function compute({dates,close}){
+  const rows={}, N=dates.length;
+  for(const {t} of FUNDS){
+    if(!close[t]) continue;
+    const at=[], c=[]; close[t].forEach((v,i)=>{if(v!=null){at.push(i); c.push(v)}});
+    const A=averages(c,20),B=averages(c,50),L=averages(c,200), r=rows[t]={st:Array(N).fill(null),info:Array(N).fill(null),rank:Array(N).fill(null),by:Array(N).fill(null)};
+    const top=k=>k>=0&&L[k]!=null&&c[k]>=A[k]&&c[k]>=B[k]&&c[k]>L[k];
+    at.forEach((i,k)=>{
+      if(k>=60) r.by[i]=[c[k]/c[k-60]-1,c[k]/c[k-20]-1,c[k]/Math.max(...c.slice(k-59,k+1))-1];
+      if(L[k]==null||A[k-SET.turn]==null) return;
+      const [s,why]=status({c:c[k],a:A[k],b:B[k],l:L[k],up:A[k]>A[k-SET.turn],before:top(k-1)});
+      r.st[i]=s; r.info[i]={why,facts:f=>[['较 20 日线',f(c[k]/A[k]-1)],['较 50 日线',f(c[k]/B[k]-1)],['较 200 日线',f(c[k]/L[k]-1)],['20 日线',A[k]>A[k-SET.turn]?'上升':'下降'],['近 20 天涨跌',f(r.by[i][1])],['近 60 天涨跌',f(r.by[i][0])],['离 60 天高点',f(r.by[i][2])]]};
+    });
+  }
+  let start=N-1;
+  for(let i=0;i<N;i++){
+    const on=Object.keys(rows).filter(t=>rows[t].by[i]), sum={}; for(const t of on) sum[t]=0;
+    for(const m of [0,1,2]) [...on].sort((a,b)=>rows[b].by[i][m]-rows[a].by[i][m]).forEach((t,k)=>{sum[t]+=k});
+    on.sort((a,b)=>sum[a]-sum[b]||rows[b].by[i][0]-rows[a].by[i][0]).forEach((t,k)=>{rows[t].rank[i]=k+1});
+    if(start===N-1&&Object.values(rows).some(r=>r.st[i])) start=i;
+  }
+  return {dates,rows,start};
+}
+const RULES=[
+  '主：价格在 20 日和 50 日线上方，20 日线也高于 50 日线，而且没有比 200 日线低 2% 以上；或者连续两天站在 20、50、200 日线上方。',
+  '升：价格在 20 日线上方，20 日线开始上升；或者刚站上三条线的第一天；或者站上 20 日和 50 日线，但仍比 200 日线低 2% 以上。',
+  '歧：信号互相矛盾。20 日线仍高于 50 日线，但价格跌破 50 日线而还在 200 日线上方，或者跌破 20 日线后正贴着 200 日线（相差 0.5% 以内）。',
+  '缓：20 日线高于 50 日线，价格跌破 20 日线，但还在 50 日和 200 日线上方。',
+  '损：20 日线高于 50 日线，但价格跌破 20 日和 200 日线，程度还没到“破”；或者 20 日线低于 50 日线而且还在下降，价格只站上了 20 日线和 200 日线。',
+  '破：20 日线低于 50 日线，价格又低于 20 日线；或者 20 日线低于 50 日线并在下降，价格也低于 200 日线；或者价格跌破 50 日线，并比 200 日线低 2% 以上。',
+  '右上角的小三角表示状态和前一个交易日不同。',
+  '排名：把近 20 天涨跌、近 60 天涨跌、离 60 天高点的距离各排一次名，再取平均。默认显示前八名和固定的板块。',
+  '原图没有公开算法，这些规则是对照原图推出来的近似。原图 130 格中有 112 格相同，名次不会完全一样。',
+  '美股收盘前更新时，最后一天用的是当时的价格，收盘后再更新一次就准了。',
+  '这里只描述价格走势，不预测涨跌，也不是买卖建议。'];
+</script>
+<script>
+const $=s=>document.querySelector(s), mk=(t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sectormap.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sectormap.'+k,JSON.stringify(v))}catch{}}};
+const SHOW=64, TOP=8;
+let watch=new Set(store.get('watch',['XLV','ARKG','SOXX'])), pinned=new Set(store.get('pin',['ARKG','SOXX']));
+let prices=newer(JSON.parse($('#data').textContent),store.get('prices',null)), R=null, at=null, all=false, busy=false;
+
+function newer(a,b){ const end=p=>p?.dates?.at(-1)??''; return end(b)>=end(a)&&b?b:a }
+const colour=s=>`var(--${s})`, sign=(x,d=1)=>x==null?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d)+'%';
+
+function legend(){
+  for(const [s,t] of Object.entries(STATES)){const li=mk('li'),i=mk('i'); i.style.setProperty('--c',colour(s)); li.append(i,`${s} · ${t}`); $('#legend').append(li)}
+  const li=mk('li','none'); li.append(mk('i'),'缺失'); $('#legend').append(li);
+  const ol=mk('ul'); for(const r of RULES) ol.append(mk('li',null,r)); $('#rules').append(ol);
+}
+
+function draw(toEnd){
+  $('#latest').hidden=!R||at===R.dates.length-1;
+  $('#all').setAttribute('aria-pressed',all); $('#all').textContent=all?'只看前八和固定':'显示全部';
+  if(!R) return;
+  const last=at, first=Math.max(R.start,last-SHOW+1), keep=$('#scroll').scrollLeft;
+  const rows=FUNDS.filter(f=>R.rows[f.t]&&R.rows[f.t].rank[last]).sort((a,b)=>R.rows[a.t].rank[last]-R.rows[b.t].rank[last])
+    .filter(f=>all||R.rows[f.t].rank[last]<=TOP||pinned.has(f.t));
+  const t=mk('table'), h=mk('tr'), hd=mk('thead'), tb=mk('tbody'); h.append(mk('th','name','板块 / 当前排名')); hd.append(h);
+  for(let i=first;i<=last;i++){
+    const d=R.dates[i], th=mk('th'), b=mk('button',null,d.slice(8)); th.scope='col';
+    const turn=i===first||d.slice(5,7)!==R.dates[i-1].slice(5,7);
+    th.append(mk('small',turn?'':'end',turn||i===last?`${+d.slice(5,7)}月`:''),b);
+    b.title=`把 ${d} 当作最后一天`; b.setAttribute('aria-label',`${d}，当作最后一天`); if(i===last) b.setAttribute('aria-current','date');
+    b.onclick=()=>{at=i; draw(true)}; h.append(th);
+  }
+  for(const f of rows){
+    const r=R.rows[f.t], tr=mk('tr'), th=mk('th','name'), b=mk('button'); th.scope='row';
+    const n=mk('b',null,f.n); b.append(n); if(watch.has(f.t)) b.append(mk('em',null,'关注'));
+    b.append(mk('span',null,`${f.t} · 第${r.rank[last]}${pinned.has(f.t)?' · 固定':''}`)); b.onclick=e=>tip(e.currentTarget,f,last,true); th.append(b); tr.append(th);
+    for(let i=first;i<=last;i++){
+      const td=mk('td'), s=r.st[i], c=mk('button','cell'+(s?'':' none')+(s&&r.st[i-1]&&r.st[i-1]!==s?' new':''),s||'');
+      if(s) c.style.setProperty('--c',colour(s));
+      c.setAttribute('aria-label',`${f.n} ${R.dates[i]} ${s?STATES[s]:'缺失'}`);
+      c.onmouseenter=e=>tip(e.currentTarget,f,i); c.onmouseleave=()=>{if(!held) hide()}; c.onclick=e=>tip(e.currentTarget,f,i,true); td.append(c); tr.append(td);
+    }
+    tb.append(tr);
+  }
+  t.append(hd,tb); $('#scroll').replaceChildren(t); $('#scroll').scrollLeft=toEnd?1e6:keep;
+}
+
+let held=null;
+function hide(){held=null; $('#tip').hidden=true}
+function tip(el,f,i,hold){
+  if(held&&!hold) return; if(hold&&held===el) return hide(); held=hold?el:null;
+  const r=R.rows[f.t], s=r.st[i], p=r.st[i-1], x=r.info[i], box=$('#tip'); box.replaceChildren();
+  box.append(mk('h3',null,`${f.n} ${f.t} · ${R.dates[i]}`));
+  box.append(mk('p',null,s?`${s} · ${STATES[s]}${p&&p!==s?`（前一天是“${p}”）`:''}`:'缺失：这一天没有足够的价格'));
+  if(s){ box.append(mk('p',null,x.why)); const dl=mk('dl'); for(const [k,v] of x.facts(sign)) dl.append(mk('dt',null,k),mk('dd',null,v)); box.append(dl) }
+  if(hold&&el.parentElement.classList.contains('name')){
+    const a=mk('div','acts'); for(const [set,key,on,off] of [[watch,'watch','取消关注','关注'],[pinned,'pin','取消固定','固定']]){
+      const b=mk('button',null,set.has(f.t)?on:off); b.onclick=()=>{set.has(f.t)?set.delete(f.t):set.add(f.t); store.set(key,[...set]); hide(); draw()}; a.append(b)}
+    box.append(a);
+  }
+  box.hidden=false; place(el);
+}
+function place(el){
+  const box=$('#tip'), q=el.getBoundingClientRect(), w=box.offsetWidth, g=box.offsetHeight;
+  box.style.left=Math.max(6,Math.min(q.left,innerWidth-w-6))+'px'; box.style.top=(q.bottom+g+8<innerHeight?q.bottom+6:Math.max(6,q.top-g-6))+'px';
+}
+addEventListener('click',e=>{if(held&&!held.contains(e.target)&&!$('#tip').contains(e.target)) hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape') hide()}); for(const x of [$('#scroll'),window]) x.addEventListener('scroll',()=>held?place(held):hide());
+
+function load(p){ prices=p; R=p?compute(p):null; if(R) at=R.dates.length-1; draw(true); if(R) say() }
+function say(x){ $('#say').textContent=x??`收盘价截至 ${prices.dates.at(-1)}，共 ${Object.keys(R.rows).length} 个板块` }
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function update(key){
+  if(busy) return; busy=true; $('#update').disabled=true;
+  const want=['SPY',...FUNDS.map(f=>f.t)], got={}, bad=[];
+  try{
+    for(let k=0;k<want.length;k+=8){
+      const some=want.slice(k,k+8), t0=Date.now(); let j;
+      say(`正在更新 ${k}/${want.length}，免费密钥每分钟只能取 8 个…`);
+      for(let go=0;;go++){
+        try{ j=await (await fetch(`https://api.twelvedata.com/time_series?symbol=${some}&interval=1day&outputsize=${DAYS}&order=ASC&apikey=${encodeURIComponent(key)}`)).json() }
+        catch{ if(go>1) throw Error('连不上 Twelve Data，请检查网络后再试'); await wait(4000); continue }
+        if(j.code===401){ store.set('key',null); throw Error('密钥不对，请重新填写') }
+        if(j.code===429){ if(/day/i.test(j.message)||go>2) throw Error('今天的免费次数用完了，明天再试'); await wait(61000); continue }
+        if(j.code) throw Error('Twelve Data 没有给出数据：'+j.message); break;
+      }
+      for(const s of some){const v=some.length===1&&j.values?j:j[s]; v?.values?got[s]=new Map(v.values.map(x=>[x.datetime,+x.close])):bad.push(s)}
+      if(k+8<want.length) await wait(Math.max(0,61500-(Date.now()-t0)));
+    }
+    if(!got.SPY) throw Error('没有取到 SPY，无法比较');
+    const dates=[...got.SPY.keys()], close={}; for(const s in got) close[s]=dates.map(d=>got[s].get(d)??null);
+    const p={dates,close}; store.set('prices',p); store.set('tried',new Date().toDateString()); load(p);
+    if(bad.length) say(`收盘价截至 ${dates.at(-1)}。没有取到：${bad.join('、')}`);
+  }catch(e){ say(e.message) } finally{ busy=false; $('#update').disabled=false }
+}
+$('#update').onclick=()=>{const k=store.get('key',null); k?update(k):$('#ask').showModal()};
+$('#ask').onclose=()=>{const k=$('#key').value.trim(); $('#key').value=''; if($('#ask').returnValue==='ok'&&k){store.set('key',k); update(k)}};
+$('#all').onclick=()=>{all=!all; draw()}; $('#latest').onclick=()=>{at=R.dates.length-1; draw(true)};
+legend(); load(prices);
+</script>
+</body>
+</html>
